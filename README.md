@@ -1,10 +1,11 @@
 # taka-tuka website
 
-Needs Node.js.
+Needs Node.js (version in `.nvmrc`) and pnpm.
 
 ```sh
-npm install
-npm run dev      # dev server
-npm test         # tests
-npm run build    # production build in dist/
+nvm install      # Node version from .nvmrc
+pnpm install
+pnpm dev         # dev server
+pnpm test        # tests
+pnpm build       # production build in dist/
 ```
