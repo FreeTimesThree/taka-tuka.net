@@ -8,11 +8,6 @@ What is not done or not decided yet. What the website does today is described in
 - The text in the dialog of the "free × 3" sign should explain why the organisation was founded.
 - The address of the organisation will probably change (`src/sign/sign.js`).
 
-## Before going live
-
-- Privacy policy: add how long the server logs are kept at STRATO.
-- Privacy policy: confirm the data processing agreement with STRATO and remove the marks.
-
 ## Looks
 
 - The treasure chest is to get more detail.
