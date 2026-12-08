@@ -1,10 +1,10 @@
-import { startAnimals } from './animals.js';
-import { currentDate, currentHour } from './clock.js';
-import { applyDarkness, collectColors, darkness } from './darkness.js';
-import { drawMoon, moonPhase } from './moon.js';
-import { setupPirate } from './pirate.js';
-import { drawSky } from './sky.js';
-import { playTransition } from './transition.js';
+import { startAnimals } from './animals/animals.js';
+import { currentDate, currentHour } from './sky/clock.js';
+import { applyDarkness, collectColors, darkness } from './sky/darkness.js';
+import { drawMoon, moonPhase } from './sky/moon.js';
+import { setupPirate } from './pirate/pirate.js';
+import { drawSky } from './sky/sky.js';
+import { playTransition } from './sky/transition.js';
 
 const colors = collectColors(document.getElementById('pirate-island'));
 

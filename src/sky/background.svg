@@ -1,0 +1,3 @@
+  <rect width="100%" height="40.5%" fill="url(#pi-sky)"/>
+  <!-- horizon behind sun and moon; both set behind the sea, which starts at 43% -->
+  <rect y="40%" width="100%" height="60%" fill="#ffffff" data-night="#2a3f66"/>

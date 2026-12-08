@@ -2,14 +2,15 @@
 // Checks that markup and scripts fit together.
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { includeFragments } from '../vite-include.js';
 
-const html = readFileSync('src/index.html', 'utf8');
+const html = includeFragments(readFileSync('src/index.html', 'utf8'));
 const page = new DOMParser().parseFromString(html, 'text/html');
 
 describe('index.html', () => {
-  const scripts = readdirSync('src/js')
-    .filter((name) => !name.endsWith('.test.js'))
-    .map((name) => readFileSync(`src/js/${name}`, 'utf8'))
+  const scripts = readdirSync('src', { recursive: true })
+    .filter((name) => name.endsWith('.js') && !name.endsWith('.test.js'))
+    .map((name) => readFileSync(`src/${name}`, 'utf8'))
     .join('\n');
   const ids = [...new Set(scripts.match(/(?<=['#])(pirate-island|pi-(?!lying)[a-z0-9-]+)/g))];
 

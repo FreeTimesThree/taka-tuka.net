@@ -1,0 +1,5 @@
+    <!-- sky: white at the bottom (top wave row), bluer towards the top -->
+    <linearGradient id="pi-sky" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ffffff" data-night="#2a3f66"/>
+      <stop offset="1" stop-color="#2f80d8" data-night="#050b24"/>
+    </linearGradient>

@@ -1,0 +1,8 @@
+    .pi-l { animation: pi-left linear infinite; }
+    .pi-r { animation: pi-right linear infinite; }
+    .pi-bob { animation: pi-bob 4s ease-in-out infinite alternate; }
+    /* 318 = width of exactly one wave, which makes the loop seamless */
+    @keyframes pi-left  { to { transform: translateX(-318px); } }
+    @keyframes pi-right { to { transform: translateX(318px); } }
+    @keyframes pi-bob    { from { transform: translateY(-1.5px); } to { transform: translateY(2px); } }
+    @media (prefers-reduced-motion: reduce) { .pi-l, .pi-r, .pi-bob { animation: none; } }

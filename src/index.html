@@ -12,123 +12,25 @@
   main * { pointer-events: auto; }
   /* only the palm tree reacts inside the scene */
   #pirate-island * { pointer-events: none; }
-  #pirate-island #pi-palm * { pointer-events: visiblePainted; cursor: pointer; }
-  /* hidden: upright behind the trunk / lying: rolled 90 degrees to the right */
-  #pi-pirate { transform: translate(240px, 365px) rotate(0deg) scale(0.7); transition: transform 1.2s ease-in-out; }
-  #pi-pirate.pi-lying { transform: translate(385px, 382px) rotate(90deg) scale(0.7); }
-  @media (prefers-reduced-motion: reduce) { #pi-pirate { transition: none; } }
+  /* include: pirate/pirate.css */
 </style>
 </head>
 <body>
 
 <svg xmlns="http://www.w3.org/2000/svg" id="pirate-island" width="100%" height="100%" aria-hidden="true" focusable="false">
   <style>
-    .pi-l { animation: pi-left linear infinite; }
-    .pi-r { animation: pi-right linear infinite; }
-    .pi-bob { animation: pi-bob 4s ease-in-out infinite alternate; }
-    /* 318 = width of exactly one wave, which makes the loop seamless */
-    @keyframes pi-left  { to { transform: translateX(-318px); } }
-    @keyframes pi-right { to { transform: translateX(318px); } }
-    @keyframes pi-bob    { from { transform: translateY(-1.5px); } to { transform: translateY(2px); } }
-    @media (prefers-reduced-motion: reduce) { .pi-l, .pi-r, .pi-bob { animation: none; } }
+    /* include: sea/sea.css */
   </style>
 
   <defs>
-    <!-- sky: white at the bottom (top wave row), bluer towards the top -->
-    <linearGradient id="pi-sky" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0" stop-color="#ffffff" data-night="#2a3f66"/>
-      <stop offset="1" stop-color="#2f80d8" data-night="#050b24"/>
-    </linearGradient>
-    <linearGradient id="pi-wave-fill" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#8fd3ff"/>
-      <stop offset="1" stop-color="#0a5cc2"/>
-    </linearGradient>
-
-    <!-- one wave: base 0..318, the tip reaches to 360 -->
-    <path id="pi-wave" d="M0 322 C43 114 183 16 360 0 C283 54 251 114 251 171 C251 224 278 274 318 322"
-          fill="url(#pi-wave-fill)" stroke="#0047ab" stroke-width="12"
-          stroke-linejoin="round" stroke-linecap="round"/>
-
-    <!-- tile; the second copy provides the overhanging tip of the left neighbor wave -->
-    <pattern id="pi-row" patternUnits="userSpaceOnUse" x="0" y="-10" width="318" height="342">
-      <g transform="translate(0 10)">
-        <use href="#pi-wave" x="-318"/>
-        <use href="#pi-wave"/>
-      </g>
-    </pattern>
+    <!-- include: sky/gradient.svg -->
+    <!-- include: sea/waves.svg -->
   </defs>
 
-  <rect width="100%" height="40.5%" fill="url(#pi-sky)"/>
-  <!-- horizon behind sun and moon; both set behind the sea, which starts at 43% -->
-  <rect y="40%" width="100%" height="60%" fill="#ffffff" data-night="#2a3f66"/>
-  <!-- sun -->
-  <svg id="pi-sun" x="72%" y="7%" width="20%" height="18%" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid meet">
-    <defs>
-      <radialGradient id="pi-glow" gradientUnits="userSpaceOnUse" cx="400" cy="400" r="330">
-        <stop offset="0.55" stop-color="#fff23c"/>
-        <stop offset="1" stop-color="#fed428"/>
-      </radialGradient>
-    </defs>
-    <path d="M413.9 134.4Q442.0 57.6 496.8 11.9Q500.9 70.1 537.0 172.0L544.9 176.9Q607.6 124.5 677.9 112.3Q652.3 164.7 632.6 271.0L637.0 279.2Q717.6 265.2 784.5 289.7Q736.2 322.4 666.0 404.6L665.6 413.9Q742.4 442.0 788.1 496.8Q729.9 500.9 628.0 537.0L623.1 544.9Q675.5 607.6 687.7 677.9Q635.3 652.3 529.0 632.6L520.8 637.0Q534.8 717.6 510.3 784.5Q477.6 736.2 395.4 666.0L386.1 665.6Q358.0 742.4 303.2 788.1Q299.1 729.9 263.0 628.0L255.1 623.1Q192.4 675.5 122.1 687.7Q147.7 635.3 167.4 529.0L163.0 520.8Q82.4 534.8 15.5 510.3Q63.8 477.6 134.0 395.4L134.4 386.1Q57.6 358.0 11.9 303.2Q70.1 299.1 172.0 263.0L176.9 255.1Q124.5 192.4 112.3 122.1Q164.7 147.7 271.0 167.4L279.2 163.0Q265.2 82.4 289.7 15.5Q322.4 63.8 404.6 134.0Z" fill="#ffe83a"/>
-    <path d="M344.7 139.8Q352.0 58.4 393.0 0.1Q412.0 55.2 473.3 144.3L482.2 147.0Q529.2 80.1 593.9 50.2Q582.8 107.4 591.3 215.2L597.7 222.0Q671.9 187.6 742.9 194.0Q704.6 238.0 658.1 335.6L660.2 344.7Q741.6 352.0 799.9 393.0Q744.8 412.0 655.7 473.3L653.0 482.2Q719.9 529.2 749.8 593.9Q692.6 582.8 584.8 591.3L578.0 597.7Q612.4 671.9 606.0 742.9Q562.0 704.6 464.4 658.1L455.3 660.2Q448.0 741.6 407.0 799.9Q388.0 744.8 326.7 655.7L317.8 653.0Q270.8 719.9 206.1 749.8Q217.2 692.6 208.7 584.8L202.3 578.0Q128.1 612.4 57.1 606.0Q95.4 562.0 141.9 464.4L139.8 455.3Q58.4 448.0 0.1 407.0Q55.2 388.0 144.3 326.7L147.0 317.8Q80.1 270.8 50.2 206.1Q107.4 217.2 215.2 208.7L222.0 202.3Q187.6 128.1 194.0 57.1Q238.0 95.4 335.6 141.9Z" fill="url(#pi-glow)"/>
-    <circle cx="400" cy="400" r="207" fill="#fff23e"/>
-  </svg>
+  <!-- include: sky/background.svg -->
+  <!-- include: sky/sun.svg -->
 
-  <!-- moon (behind the water, like the sun); the script sets the phase -->
-  <svg id="pi-moon" x="72%" y="7%" width="20%" height="16%" viewBox="0 0 100 100" display="none">
-    <defs>
-      <clipPath id="pi-moon-disc"><circle cx="50" cy="50" r="44"/></clipPath>
-      <!-- lit part as a mask, blurred for a soft terminator -->
-      <filter id="pi-moon-edge" filterUnits="userSpaceOnUse" x="-30" y="-30" width="160" height="160"><feGaussianBlur id="pi-moon-blur" stdDeviation="0"/></filter>
-      <mask id="pi-moon-light" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
-        <path id="pi-moon-shape" d="M-20 -20 H120 V120 H-20 Z" fill="#ffffff" filter="url(#pi-moon-edge)"/>
-      </mask>
-      <radialGradient id="pi-moon-surface" cx="0.45" cy="0.42" r="0.6">
-        <stop offset="0.55" stop-color="#f7f4d8"/><stop offset="1" stop-color="#e6e2bc"/>
-      </radialGradient>
-      <filter id="pi-moon-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.3"/></filter>
-    </defs>
-    <g clip-path="url(#pi-moon-disc)">
-    <!-- pale full moon around new moon, cross-fades with the lit part -->
-    <use id="pi-moon-pale" href="#pi-moon-face" opacity="0"/>
-    <g id="pi-moon-lit" mask="url(#pi-moon-light)">
-    <g id="pi-moon-face">
-      <circle cx="50" cy="50" r="44" fill="url(#pi-moon-surface)"/>
-      <!-- lunar maria -->
-      <g fill="#9c9773" fill-opacity="0.2" filter="url(#pi-moon-soft)">
-        <ellipse cx="34" cy="30" rx="15" ry="11" transform="rotate(-25 34 30)"/>
-        <ellipse cx="56" cy="27" rx="10" ry="9" transform="rotate(0 56 27)"/>
-        <ellipse cx="66" cy="42" rx="11" ry="9" transform="rotate(30 66 42)"/>
-        <ellipse cx="74" cy="56" rx="7" ry="10" transform="rotate(-15 74 56)"/>
-        <ellipse cx="28" cy="50" rx="9" ry="17" transform="rotate(12 28 50)"/>
-        <ellipse cx="42" cy="66" rx="11" ry="8" transform="rotate(-10 42 66)"/>
-        <ellipse cx="47" cy="45" rx="7" ry="5" transform="rotate(40 47 45)"/>
-        <ellipse cx="82" cy="36" rx="4" ry="6" transform="rotate(20 82 36)"/>
-      </g>
-      <!-- craters: dark hollows with a bright rim at the bottom right -->
-      <g fill="#8f8a68" fill-opacity="0.16">
-        <circle cx="46" cy="81" r="5.5"/>
-        <circle cx="34" cy="45" r="3.6"/>
-        <circle cx="24" cy="36" r="2.2"/>
-        <circle cx="62" cy="70" r="3.2"/>
-        <circle cx="71" cy="74" r="2"/>
-        <circle cx="57" cy="84" r="2.4"/>
-        <circle cx="30" cy="72" r="2.8"/>
-        <circle cx="68" cy="20" r="2.4"/>
-        <circle cx="45" cy="15" r="1.8"/>
-        <circle cx="80" cy="66" r="1.6"/>
-        <circle cx="53" cy="59" r="1.5"/>
-        <circle cx="18" cy="60" r="1.9"/>
-        <circle cx="39" cy="87" r="1.5"/>
-        <circle cx="60" cy="52" r="1.1"/>
-        <circle cx="76" cy="28" r="1.3"/>
-        <circle cx="51" cy="74" r="1.2"/>
-      </g>
-      <path d="M51.5 81A5.5 5.5 0 0 1 46 86.5 M37.6 45A3.6 3.6 0 0 1 34 48.6 M26.2 36A2.2 2.2 0 0 1 24 38.2 M65.2 70A3.2 3.2 0 0 1 62 73.2 M73 74A2 2 0 0 1 71 76 M59.4 84A2.4 2.4 0 0 1 57 86.4 M32.8 72A2.8 2.8 0 0 1 30 74.8 M70.4 20A2.4 2.4 0 0 1 68 22.4 M46.8 15A1.8 1.8 0 0 1 45 16.8 M81.6 66A1.6 1.6 0 0 1 80 67.6 M54.5 59A1.5 1.5 0 0 1 53 60.5 M19.9 60A1.9 1.9 0 0 1 18 61.9 M40.5 87A1.5 1.5 0 0 1 39 88.5 M61.1 52A1.1 1.1 0 0 1 60 53.1 M77.3 28A1.3 1.3 0 0 1 76 29.3 M52.2 74A1.2 1.2 0 0 1 51 75.2" fill="none" stroke="#fffef0" stroke-width="0.7" stroke-opacity="0.8"/>
-    </g>
-    </g>
-    </g>
-  </svg>
+  <!-- include: sky/moon.svg -->
 
   <rect y="43%" width="100%" height="57%" fill="#0a5cc2"/>
 
@@ -165,14 +67,7 @@
       </g>
     </svg>
   </g>
-  <!-- PLACEHOLDER fish 1 -->
-  <svg id="pi-fish1" x="20%" y="45.5%" width="30%" height="10%" viewBox="0 0 200 200" overflow="visible">
-    <g opacity="0">
-      <path d="M-22 0 L-46 -20 L-40 0 L-46 20 Z M-6 -16 L8 -30 L14 -15 Z" fill="#e0600a"/>
-      <path d="M-28 0 C-10 -24 22 -22 38 0 C22 22 -10 24 -28 0 Z" fill="#ff8a1f"/>
-      <circle cx="22" cy="-5" r="5" fill="#ffffff"/><circle cx="23" cy="-5" r="2.5" fill="#1a1a1a"/>
-    </g>
-  </svg>
+  <!-- include: animals/fish1.svg -->
 
   <!-- row 5 -->
   <g class="pi-bob" style="animation-delay:-3.5s">
@@ -182,12 +77,7 @@
       </g>
     </svg>
   </g>
-  <!-- PLACEHOLDER shark fin 1 -->
-  <svg id="pi-fin1" x="46%" y="54.3%" width="60%" height="5%" viewBox="0 0 280 100" preserveAspectRatio="xMidYMax meet">
-    <g opacity="0">
-      <path d="M80 100 C70 54 44 18 0 4 C16 32 18 66 4 100 Z" fill="#6a7683" stroke="#4a5561" stroke-width="3"/>
-    </g>
-  </svg>
+  <!-- include: animals/fin1.svg -->
 
   <!-- row 6 -->
   <g class="pi-bob" style="animation-delay:-4.2s">
@@ -213,44 +103,7 @@
       </g>
     </svg>
   </g>
-  <!-- island with palm tree: rows above are behind it, rows below are in front -->
-  <svg y="35.86%" width="100%" height="38%" viewBox="0 0 600 520" preserveAspectRatio="xMidYMax meet" overflow="visible">
-    <path d="M0 520 A300 130 0 0 1 600 520 Z" fill="#ffeb9a"/>
-    <!-- the pirate's skull: peeks out from behind the palm tree -->
-    <!-- left of the trunk center and below its foot the skull stays invisible -->
-    <clipPath id="pi-behind-trunk"><path d="M300 0 H700 V520 H338 V398 L335 400 L310 404 L300 407 Z"/></clipPath>
-    <g clip-path="url(#pi-behind-trunk)">
-      <g id="pi-pirate">
-        <!-- hat -->
-        <path d="M-60 -14 C-48 -18 -44 -24 -40 -32 C-34 -48 -24 -58 -12 -60 C-13 -46 -8 -40 0 -40 C8 -40 13 -46 12 -60 C24 -58 34 -48 40 -32 C44 -24 48 -18 60 -14 C46 4 30 8 0 8 C-30 8 -46 4 -60 -14 Z" fill="#4a64c0" stroke="#e0a93f" stroke-width="4" stroke-linejoin="round"/>
-        <!-- skull -->
-        <path d="M-27 -4 C-27 -24 27 -24 27 -4 L27 14 C27 24 19 25 18 31 L16 46 C10 54 -10 54 -16 46 L-18 31 C-19 25 -27 24 -27 14 Z" fill="#ded3a8" stroke="#8a7d5a" stroke-width="1.5"/>
-        <path d="M-29 -2 C-28 -28 28 -28 29 -2 C14 -11 -14 -11 -29 -2 Z" fill="#b3202a"/>
-        <ellipse cx="-12" cy="7" rx="9" ry="8" fill="#3a2f24"/>
-        <ellipse cx="12" cy="7" rx="9" ry="8" fill="#3a2f24"/>
-        <path d="M0 14 L-5 25 L5 25 Z" fill="#3a2f24"/>
-        <rect x="-14" y="31" width="28" height="11" rx="3" fill="#ffffff" stroke="#6b5f47" stroke-width="1.2"/>
-        <path d="M-14 36.5 H14 M-7 31 V42 M0 31 V42 M7 31 V42" fill="none" stroke="#6b5f47" stroke-width="1.2"/>
-        <!-- string of beads -->
-        <path d="M-23 -9 Q-29 12 -28 44" fill="none" stroke="#b3202a" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="-28" cy="21" r="4" fill="#e8d44a"/>
-        <circle cx="-28" cy="28" r="3" fill="#2fb350"/>
-        <circle cx="-28" cy="35" r="4.5" fill="#3fd0d6"/>
-      </g>
-    </g>
-    <g id="pi-palm" transform="translate(208.2 -17.9) scale(0.34)">
-      <!-- trunk -->
-      <path fill="#8b5a2b" d="M345 530 C300 610 250 750 210 860 C185 950 163 1080 159 1180 L162 1278 C230 1258 300 1241 372 1230 L381 1222 C376 1130 376 1010 379 945 C392 800 430 610 468 535 L480 420 L370 420 Z"/>
-      <!-- leaves -->
-      <path fill="#2e8b3a" d="M327 410 C315 398 270 392 245 390 C215 394 190 392 150 407 C95 432 40 462 0 493 C0 465 1 430 5 413 C35 360 70 315 115 262 C150 225 215 183 255 176 C275 170 310 173 335 170 C330 145 320 120 312 108 C295 80 270 58 253 40 C255 33 270 33 300 33 C370 33 430 48 460 70 C478 80 485 86 494 84 C510 72 525 55 548 43 C580 25 630 4 647 0 C640 35 625 80 620 112 C620 124 630 124 660 128 C710 133 750 150 778 168 C840 210 885 260 922 315 C905 318 890 309 850 309 C820 309 795 310 791 316 C800 322 830 355 848 380 C880 425 905 485 917 525 C927 565 928 600 927 640 C925 720 900 800 862 866 L857 750 C845 700 825 660 790 605 C765 575 740 555 733 556 C740 590 741 620 740 700 C740 740 735 760 725 815 C710 890 690 930 658 983 C652 975 655 950 645 880 C635 810 625 760 615 715 C600 665 575 605 555 580 C530 550 505 530 480 528 C455 500 420 465 390 445 C370 430 345 420 327 410 Z"/>
-      <!-- coconuts -->
-      <g fill="#c8915a" stroke="#8b5a2b" stroke-width="8">
-        <circle cx="415" cy="452" r="58"/>
-        <circle cx="349" cy="495" r="62"/>
-        <circle cx="433" cy="522" r="60"/>
-      </g>
-    </g>
-  </svg>
+  <!-- include: island/island.svg -->
   <!-- row 9 -->
   <g class="" style="animation-delay:-6.3s">
     <svg y="68.62%" width="100%" height="5.97%" viewBox="0 -20 318 362" preserveAspectRatio="xMinYMid meet" overflow="visible">
@@ -267,25 +120,7 @@
       </g>
     </svg>
   </g>
-  <!-- shark: bent onto a circular arc, rotates around its center (0 0) when surfacing.
-       The bottom edge of the viewBox cuts off whatever is under water. -->
-  <svg id="pi-shark" x="55%" y="67.8%" width="40%" height="15.2%" viewBox="-230 -270 460 190" preserveAspectRatio="xMidYMax meet">
-    <g opacity="0">
-      <path d="M-18.0 -203.2L-17.2 -209.6L-16.8 -215.6L-16.9 -221.1L-17.4 -226.4L-18.4 -231.3L-20.0 -235.9L-22.2 -240.3L-24.9 -244.4L-28.4 -248.2L-32.5 -251.9L-37.4 -255.3L-43.0 -258.5L-30.0 -257.5L-17.8 -255.4L-6.5 -252.3L3.8 -248.3L13.1 -243.6L21.4 -238.3L28.7 -232.5L35.0 -226.3L40.2 -219.8L44.5 -213.2L47.9 -206.5L50.4 -199.7Z" fill="#7d8a97" stroke="#4a5561" stroke-width="2.5" stroke-linejoin="round"/>
-      <path d="M32.4 -142.4L30.5 -137.9L28.8 -133.9L27.1 -130.3L25.6 -127.0L24.1 -124.1L22.6 -121.4L21.1 -119.0L19.6 -116.8L18.0 -114.8L16.4 -112.9L14.7 -111.0L12.9 -109.2L17.2 -110.3L21.4 -111.6L25.4 -113.0L29.4 -114.6L33.2 -116.3L36.9 -118.1L40.5 -120.0L43.9 -122.1L47.1 -124.2L50.1 -126.3L52.8 -128.5L55.3 -130.8Z" fill="#4a5561" stroke="#4a5561" stroke-width="2.5" stroke-linejoin="round"/>
-      <path d="M-102.2 -145.7L-108.2 -146.0L-114.2 -146.3L-120.4 -146.7L-126.7 -147.2L-133.1 -147.7L-139.6 -148.1L-146.1 -148.4L-152.7 -148.6L-159.4 -148.6L-166.0 -148.5L-172.6 -148.1L-179.2 -147.4L-170.8 -148.6L-163.1 -148.8L-155.9 -148.1L-149.3 -146.8L-143.3 -144.8L-137.9 -142.4L-133.1 -139.8L-128.9 -136.9L-125.2 -133.9L-122.1 -131.0L-119.6 -128.2L-117.6 -125.5L-115.7 -122.6L-113.9 -119.6L-112.2 -116.7L-110.6 -113.7L-109.2 -110.8L-107.8 -107.8L-106.5 -104.9L-105.3 -102.1L-104.1 -99.3L-103.0 -96.5L-101.9 -93.9L-100.8 -91.3L-100.2 -95.0L-99.6 -98.8L-99.0 -102.6L-98.4 -106.5L-97.8 -110.3L-97.1 -114.0L-96.5 -117.6L-95.8 -121.0L-95.1 -124.3L-94.4 -127.3L-93.7 -130.1L-93.0 -132.6Z" fill="#7d8a97" stroke="#4a5561" stroke-width="2.5" stroke-linejoin="round"/>
-      <path d="M134.6 -113.4L133.5 -114.3L130.3 -116.8L125.4 -120.3L119.2 -124.5L112.0 -128.8L104.2 -133.0L96.3 -136.7L88.8 -139.8L82.0 -142.2L76.6 -143.9L73.0 -144.9L71.7 -145.2L72.5 -144.3L74.6 -141.6L77.6 -137.5L81.2 -132.3L84.9 -126.4L88.4 -119.9L91.6 -113.4L94.1 -107.3L96.1 -101.8L97.6 -97.5L98.4 -94.6L98.7 -93.6L100.7 -96.5L102.9 -99.3L105.2 -101.9L107.6 -104.4L110.3 -106.6L113.1 -108.5L116.1 -110.2L119.3 -111.6L122.8 -112.7L126.5 -113.4L130.4 -113.6L134.6 -113.4Z" fill="#7a1f2b"/>
-      <path d="M-107.9 -142.8L-99.1 -153.0L-89.8 -162.7L-80.0 -171.6L-69.6 -179.8L-58.7 -187.2L-47.2 -193.7L-35.2 -199.2L-22.7 -203.6L-9.8 -206.8L3.5 -208.6L17.1 -208.9L30.8 -207.7L47.1 -204.3L62.4 -199.2L76.4 -192.6L89.0 -184.9L100.1 -176.2L109.6 -167.0L117.6 -157.4L124.0 -147.7L128.9 -138.1L132.5 -128.8L134.8 -120.0L135.9 -111.8L134.8 -112.8L131.6 -115.3L126.6 -119.1L120.3 -123.4L113.0 -128.0L105.0 -132.4L96.9 -136.3L89.2 -139.6L82.3 -142.1L76.8 -143.8L73.1 -144.9L71.7 -145.2L72.6 -144.3L74.7 -141.6L77.9 -137.4L81.6 -132.1L85.4 -126.0L89.1 -119.4L92.4 -112.8L95.1 -106.5L97.2 -100.9L98.6 -96.4L99.5 -93.5L99.8 -92.4L97.8 -91.0L95.9 -89.7L94.1 -88.7L92.3 -87.8L90.6 -87.2L88.9 -86.8L87.4 -86.5L85.9 -86.5L84.6 -86.7L83.3 -87.1L82.1 -87.7L81.0 -88.5L78.2 -91.9L75.2 -95.7L72.0 -99.9L68.4 -104.3L64.2 -109.1L59.3 -114.0L53.6 -119.0L46.9 -124.0L39.1 -128.8L30.1 -133.2L19.8 -137.0L8.2 -139.8L-1.9 -141.6L-11.9 -142.9L-21.8 -143.7L-31.6 -144.0L-41.1 -143.8L-50.3 -143.0L-59.2 -141.8L-67.8 -140.0L-75.9 -137.8L-83.5 -135.1L-90.6 -132.0L-97.1 -128.5Z" fill="#7d8a97" stroke="#4a5561" stroke-width="2.5" stroke-linejoin="round"/>
-      <path d="M-85.9 -137.4L-76.2 -143.0L-65.3 -148.2L-53.4 -152.9L-40.6 -156.8L-26.9 -159.7L-12.7 -161.4L1.8 -161.8L16.5 -160.9L31.0 -158.6L45.1 -155.0L58.6 -150.2L71.3 -144.3L72.1 -143.4L74.2 -140.7L77.2 -136.7L80.7 -131.5L84.3 -125.5L87.8 -119.1L90.9 -112.7L93.5 -106.5L95.5 -101.1L96.8 -96.8L97.7 -93.9L97.9 -92.9L96.4 -91.8L94.8 -90.8L93.3 -89.9L91.9 -89.3L90.4 -88.7L89.1 -88.4L87.7 -88.3L86.5 -88.3L85.2 -88.6L84.1 -89.0L82.9 -89.6L81.8 -90.5L79.1 -93.8L76.1 -97.5L72.8 -101.6L69.1 -105.9L64.9 -110.6L59.9 -115.4L54.1 -120.3L47.3 -125.2L39.4 -129.9L30.3 -134.3L20.0 -138.0L8.3 -140.8L-0.9 -142.6L-9.9 -143.9L-18.7 -144.8L-27.4 -145.2L-35.8 -145.3L-43.9 -145.0L-51.8 -144.4L-59.3 -143.4L-66.5 -142.2L-73.4 -140.8L-79.8 -139.2L-85.9 -137.4Z" fill="#e8edf2"/>
-      <path d="M131.8 -115.1L131.6 -115.0L131.0 -114.9L130.0 -114.6L128.8 -114.2L127.5 -113.8L126.0 -113.3L124.6 -112.9L123.3 -112.4L122.1 -112.0L121.2 -111.7L120.6 -111.5L120.4 -111.4L120.4 -111.6L120.6 -112.1L120.9 -112.9L121.2 -113.9L121.6 -115.0L122.0 -116.2L122.4 -117.4L122.7 -118.6L123.0 -119.6L123.3 -120.4L123.5 -120.9L123.5 -121.1ZM123.5 -121.1L123.3 -121.1L122.7 -120.8L121.7 -120.5L120.6 -120.0L119.3 -119.5L117.9 -119.0L116.5 -118.5L115.2 -117.9L114.1 -117.5L113.1 -117.1L112.5 -116.8L112.3 -116.7L112.4 -116.9L112.5 -117.5L112.8 -118.3L113.1 -119.3L113.4 -120.4L113.7 -121.6L114.0 -122.9L114.3 -124.0L114.6 -125.0L114.8 -125.9L114.9 -126.4L115.0 -126.6ZM115.0 -126.6L114.7 -126.5L114.1 -126.2L113.2 -125.8L112.1 -125.3L110.8 -124.7L109.5 -124.1L108.1 -123.5L106.9 -122.9L105.8 -122.3L104.9 -121.9L104.3 -121.6L104.1 -121.5L104.1 -121.7L104.3 -122.2L104.5 -123.1L104.7 -124.1L104.9 -125.2L105.2 -126.5L105.5 -127.7L105.7 -128.9L105.9 -129.9L106.1 -130.7L106.2 -131.3L106.2 -131.5ZM106.2 -131.5L106.0 -131.4L105.4 -131.1L104.5 -130.6L103.4 -130.0L102.2 -129.4L100.9 -128.7L99.6 -128.0L98.4 -127.3L97.3 -126.7L96.4 -126.2L95.9 -125.9L95.7 -125.7L95.7 -125.9L95.8 -126.5L96.0 -127.3L96.1 -128.3L96.3 -129.5L96.5 -130.7L96.7 -132.0L96.9 -133.1L97.0 -134.2L97.1 -135.0L97.2 -135.6L97.2 -135.8ZM97.2 -135.8L97.0 -135.6L96.5 -135.3L95.6 -134.8L94.6 -134.2L93.4 -133.4L92.1 -132.6L90.9 -131.8L89.7 -131.1L88.7 -130.4L87.9 -129.9L87.3 -129.5L87.1 -129.4L87.2 -129.6L87.2 -130.1L87.3 -131.0L87.5 -132.0L87.6 -133.2L87.7 -134.4L87.8 -135.7L87.9 -136.8L88.0 -137.9L88.1 -138.7L88.2 -139.3L88.2 -139.5ZM88.2 -139.5L88.0 -139.3L87.4 -139.0L86.6 -138.4L85.6 -137.7L84.5 -136.9L83.3 -136.0L82.1 -135.2L81.0 -134.3L80.0 -133.6L79.2 -133.0L78.7 -132.6L78.5 -132.5L78.5 -132.7L78.5 -133.2L78.6 -134.1L78.7 -135.1L78.7 -136.3L78.8 -137.5L78.9 -138.8L78.9 -140.0L78.9 -141.0L79.0 -141.8L79.0 -142.4L79.0 -142.6ZM97.1 -96.6L97.3 -96.8L97.6 -97.4L98.1 -98.4L98.6 -99.5L99.3 -100.9L100.0 -102.3L100.7 -103.7L101.3 -105.1L101.9 -106.3L102.3 -107.2L102.6 -107.8L102.7 -108.1L102.6 -108.0L102.1 -107.9L101.4 -107.6L100.5 -107.3L99.5 -107.0L98.5 -106.6L97.5 -106.2L96.5 -105.9L95.6 -105.5L95.0 -105.3L94.5 -105.1L94.3 -105.1ZM94.3 -105.1L94.4 -105.3L94.7 -105.9L95.1 -106.9L95.7 -108.1L96.2 -109.5L96.8 -110.9L97.4 -112.4L98.0 -113.8L98.5 -115.0L98.8 -116.0L99.1 -116.7L99.2 -116.9L99.0 -116.8L98.5 -116.7L97.9 -116.4L97.0 -116.1L96.0 -115.7L95.0 -115.2L94.0 -114.8L93.0 -114.4L92.2 -114.0L91.5 -113.8L91.1 -113.6L90.9 -113.5ZM90.9 -113.5L91.0 -113.7L91.2 -114.4L91.6 -115.4L92.0 -116.6L92.5 -118.0L93.0 -119.5L93.5 -121.0L94.0 -122.5L94.4 -123.7L94.7 -124.8L94.9 -125.4L94.9 -125.7L94.8 -125.6L94.3 -125.4L93.7 -125.1L92.8 -124.7L91.8 -124.3L90.8 -123.8L89.8 -123.3L88.9 -122.9L88.0 -122.5L87.4 -122.2L86.9 -121.9L86.8 -121.9ZM86.8 -121.9L86.8 -122.1L87.0 -122.8L87.3 -123.8L87.7 -125.1L88.1 -126.5L88.5 -128.0L88.9 -129.6L89.3 -131.1L89.6 -132.3L89.8 -133.4L90.0 -134.1L90.0 -134.3L89.9 -134.2L89.4 -134.0L88.8 -133.7L87.9 -133.3L87.0 -132.8L86.0 -132.3L85.0 -131.7L84.1 -131.2L83.2 -130.8L82.6 -130.4L82.2 -130.2L82.0 -130.1ZM82.0 -130.1L82.1 -130.4L82.2 -131.0L82.4 -132.1L82.7 -133.4L83.0 -134.9L83.3 -136.4L83.6 -138.0L83.9 -139.5L84.1 -140.8L84.3 -141.8L84.4 -142.5L84.5 -142.8L84.3 -142.7L83.9 -142.5L83.2 -142.1L82.4 -141.6L81.4 -141.1L80.5 -140.5L79.5 -140.0L78.6 -139.4L77.8 -138.9L77.1 -138.6L76.7 -138.3L76.6 -138.2Z" fill="#ffffff"/>
-      <path d="M50.3 -181.2L47.6 -179.2L45.4 -177.1L43.5 -174.8L42.0 -172.4L40.8 -169.9L40.0 -167.3L39.4 -164.6L39.2 -161.8L39.2 -159.1L39.5 -156.2L40.0 -153.4L40.8 -150.6" fill="none" stroke="#4a5561" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M61.9 -177.5L59.1 -175.8L56.8 -173.8L54.8 -171.7L53.1 -169.4L51.7 -166.9L50.7 -164.4L50.0 -161.7L49.6 -159.0L49.4 -156.2L49.5 -153.4L49.9 -150.5L50.5 -147.6" fill="none" stroke="#4a5561" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M73.2 -173.2L70.4 -171.6L67.9 -169.8L65.7 -167.8L63.9 -165.6L62.4 -163.2L61.2 -160.7L60.3 -158.1L59.7 -155.4L59.4 -152.7L59.3 -149.8L59.5 -147.0L59.9 -144.0" fill="none" stroke="#4a5561" stroke-width="2.5" stroke-linecap="round"/>
-      <path d="M20.4 -156.7L18.4 -149.6L16.3 -143.0L14.2 -136.9L11.9 -131.1L9.6 -125.7L7.3 -120.5L4.9 -115.7L2.6 -111.0L0.2 -106.5L-2.1 -102.2L-4.4 -97.9L-6.6 -93.8L-1.9 -96.7L2.9 -99.9L7.6 -103.3L12.3 -107.0L17.1 -110.9L21.9 -114.9L26.7 -119.2L31.6 -123.7L36.5 -128.3L41.3 -133.1L46.1 -138.1L50.9 -143.2Z" fill="#7d8a97" stroke="#4a5561" stroke-width="2.5" stroke-linejoin="round"/>
-      <circle cx="109.2" cy="-148.1" r="6" fill="#111111"/>
-      <circle cx="112.1" cy="-148.4" r="1.8" fill="#ffffff"/>
-    </g>
-  </svg>
+  <!-- include: animals/shark.svg -->
 
   <!-- row 11 -->
   <g class="pi-bob" style="animation-delay:-7.7s">
@@ -303,21 +138,9 @@
       </g>
     </svg>
   </g>
-  <!-- PLACEHOLDER fish 2 -->
-  <svg id="pi-fish2" x="20%" y="78%" width="30%" height="18%" viewBox="0 0 200 200" overflow="visible">
-    <g opacity="0">
-      <path d="M-22 0 L-46 -20 L-40 0 L-46 20 Z M-6 -16 L8 -30 L14 -15 Z" fill="#e8554e"/>
-      <path d="M-28 0 C-10 -24 22 -22 38 0 C22 22 -10 24 -28 0 Z" fill="#ffd23f"/>
-      <circle cx="22" cy="-5" r="5" fill="#ffffff"/><circle cx="23" cy="-5" r="2.5" fill="#1a1a1a"/>
-    </g>
-  </svg>
+  <!-- include: animals/fish2.svg -->
 
-  <!-- PLACEHOLDER shark fin 2 -->
-  <svg id="pi-fin2" x="8%" y="85.9%" width="60%" height="9%" viewBox="0 0 280 100" preserveAspectRatio="xMidYMax meet">
-    <g opacity="0">
-      <path d="M80 100 C70 54 44 18 0 4 C16 32 18 66 4 100 Z" fill="#6a7683" stroke="#4a5561" stroke-width="3"/>
-    </g>
-  </svg>
+  <!-- include: animals/fin2.svg -->
 
   <!-- row 13 -->
   <g class="pi-bob" style="animation-delay:-9.1s">
@@ -341,7 +164,7 @@
   <!-- page content goes here -->
 </main>
 
-<script type="module" src="./js/main.js"></script>
+<script type="module" src="./main.js"></script>
 
 </body>
 </html>

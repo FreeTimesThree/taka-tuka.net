@@ -8,7 +8,8 @@ An animated pirate island as a full-screen background, with a day-night cycle, a
 
 ## Technology
 
-- One HTML page with inline SVG and CSS; the JavaScript lives in ES modules in `src/js/`.
+- One HTML page with inline SVG and CSS; the JavaScript lives in ES modules.
+- The code is organized by feature: one folder per feature in `src/` holds its modules, tests, SVG and CSS. A small Vite plugin of our own (`vite-include.js`) puts the SVG and CSS fragments into `index.html`, so the delivered page is still one HTML file with everything inline. `index.html` keeps the order of the layers.
 - No runtime dependencies. Vite is the dev server and build tool, Vitest runs the tests.
 - The scene (`#pirate-island`) is fixed behind `<main>`. Empty areas of `<main>` let clicks through to the scene.
 - Only the palm tree reacts to input inside the scene.
