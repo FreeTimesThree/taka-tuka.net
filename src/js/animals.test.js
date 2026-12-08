@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { createScheduler, SHARK_GAP } from '../src/js/animals.js';
+import { createScheduler, SHARK_GAP } from './animals.js';
 
 // minimal stand-in for the document that records every appearance
 function fakeDocument(log) {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { arcCenter, skyState } from '../src/js/sky.js';
+import { arcCenter, skyState } from './sky.js';
 
 const at = (h, m = 0) => skyState(h + m / 60);
 

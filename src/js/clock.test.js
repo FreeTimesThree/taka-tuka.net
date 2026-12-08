@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { currentDate, currentHour } from '../src/js/clock.js';
+import { currentDate, currentHour } from './clock.js';
 
 const now = new Date(2026, 11, 8, 14, 45);
 

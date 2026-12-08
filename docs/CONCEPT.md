@@ -74,8 +74,8 @@ The shark is drawn in side view, with an open mouth and its body curved along th
 ## Hidden pirate
 
 - A skull with a hat is hidden behind the palm trunk.
-- Mouse: hovering over the palm tree makes it roll out to the right, a click rolls it back.
-- Touch and pen: every tap toggles the state.
+- Every click or tap on the palm tree rolls it out to the right or back again.
+- Mouse: hovering over the palm tree rolls it out as well.
 
 ## Accessibility
 

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
-import { applyDarkness, blend, collectColors, darkness, toHex, toRgb } from '../src/js/darkness.js';
+import { applyDarkness, blend, collectColors, darkness, toHex, toRgb } from './darkness.js';
 
 describe('darkness', () => {
   it.each([[12, 0], [7, 0], [17, 0], [6, 0.5], [18, 0.5], [5, 1], [19, 1], [0, 1]])(

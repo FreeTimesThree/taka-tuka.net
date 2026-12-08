@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { between, playIntro } from '../src/js/intro.js';
+import { between, playIntro } from './intro.js';
 
 describe('between', () => {
   const from = { hour: 22, phase: 0.9 };

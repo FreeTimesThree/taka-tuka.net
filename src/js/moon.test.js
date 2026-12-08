@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CYCLE, moonPhase, moonShape } from '../src/js/moon.js';
+import { CYCLE, moonPhase, moonShape } from './moon.js';
 
 const noon = (iso) => new Date(`${iso}T12:00:00Z`);
 
