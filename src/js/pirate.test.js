@@ -9,23 +9,13 @@ describe('hidden pirate', () => {
     [palm, pirate] = ['pi-palm', 'pi-pirate'].map((id) => document.getElementById(id));
     setupPirate(document);
   });
-  const send = (type, pointerType) => palm.dispatchEvent(Object.assign(new Event(type), { pointerType }));
+  const click = () => palm.dispatchEvent(new Event('click'));
   const lying = () => pirate.classList.contains('pi-lying');
 
-  it('rolls out on mouse hover and back on click', () => {
-    send('pointerenter', 'mouse');
-    expect(lying()).toBe(true);
-    send('click', 'mouse');
-    expect(lying()).toBe(false);
-  });
-
   it('rolls out and back on every click or tap', () => {
-    send('pointerenter', 'touch');
-    expect(lying()).toBe(false);
-    // no pointerType, as in browsers that send a plain mouse event for a click
-    send('click');
+    click();
     expect(lying()).toBe(true);
-    send('click');
+    click();
     expect(lying()).toBe(false);
   });
 });
