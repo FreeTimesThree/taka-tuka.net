@@ -3,6 +3,8 @@
     <clipPath id="pi-behind-trunk"><path d="M300 0 H700 V520 H338 V398 L335 400 L310 404 L300 407 Z"/></clipPath>
     <g clip-path="url(#pi-behind-trunk)">
       <g id="pi-pirate">
+        <!-- clickable once it has rolled out; not focusable, as the scene is hidden from screen readers -->
+        <a href="https://dschopper.de/" target="_blank" rel="noopener" tabindex="-1">
         <!-- hat -->
         <path d="M-60 -14 C-48 -18 -44 -24 -40 -32 C-34 -48 -24 -58 -12 -60 C-13 -46 -8 -40 0 -40 C8 -40 13 -46 12 -60 C24 -58 34 -48 40 -32 C44 -24 48 -18 60 -14 C46 4 30 8 0 8 C-30 8 -46 4 -60 -14 Z" fill="#4a64c0" stroke="#e0a93f" stroke-width="4" stroke-linejoin="round"/>
         <!-- skull -->
@@ -18,5 +20,6 @@
         <circle cx="-28" cy="21" r="4" fill="#e8d44a"/>
         <circle cx="-28" cy="28" r="3" fill="#2fb350"/>
         <circle cx="-28" cy="35" r="4.5" fill="#3fd0d6"/>
+        </a>
       </g>
     </g>

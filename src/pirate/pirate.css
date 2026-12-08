@@ -1,4 +1,5 @@
-  #pirate-island #pi-palm * { pointer-events: visiblePainted; cursor: pointer; }
+  #pirate-island #pi-palm *,
+  #pirate-island #pi-pirate.pi-lying * { pointer-events: visiblePainted; cursor: pointer; }
   /* hidden: upright behind the trunk / lying: rolled 90 degrees to the right */
   #pi-pirate { transform: translate(240px, 365px) rotate(0deg) scale(0.7); transition: transform 1.2s ease-in-out; }
   #pi-pirate.pi-lying { transform: translate(385px, 382px) rotate(90deg) scale(0.7); }
