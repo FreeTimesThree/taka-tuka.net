@@ -1,124 +1,28 @@
 # Concept: Pirate Island (taka-tuka.net)
 
-> **Draft.** This document was reconstructed from `src/index.html`. It describes what is implemented; anything planned is marked as such. Reasoning, rejected alternatives and not-yet-implemented decisions from the original discussion are missing.
+What is not done or not decided yet. What the website does today is described in the [README](../README.md).
 
-## Idea
-
-An animated pirate island as a full-screen background, with a day-night cycle, animals showing up now and then, and a hidden pirate skull.
-
-## Technology
-
-- One HTML page with inline SVG and CSS; the JavaScript lives in ES modules.
-- The code is organized by feature: one folder per feature in `src/` holds its modules, tests, SVG and CSS. A small Vite plugin of our own (`vite-include.js`) puts the SVG and CSS fragments into `index.html`, so the delivered page is still one HTML file with everything inline. `index.html` keeps the order of the layers.
-- No runtime dependencies. Vite is the dev server and build tool, Vitest runs the tests.
-- The scene (`#pirate-island`) is fixed behind `<main>`. Empty areas of `<main>` let clicks through to the scene.
-- Inside the scene only the palm tree and the rolled out skull react to input. The treasure chest, its things and the sign are operated through buttons lying on top of them.
-- The scene is decorative (`aria-hidden`).
-- IDs and classes inside the scene have the prefix `pi-`. Everything is written in English.
-
-## Scene
-
-From back to front:
-
-1. Sky with a gradient: white at the horizon, bluer towards the top.
-2. Sun or moon, both behind the water.
-3. Sea made of 14 wave rows.
-4. Island with palm tree and coconuts, between row 8 and row 9.
-
-### Waves
-
-- A single wave shape, tiled as a pattern (width 318, which makes the loop seamless).
-- The rows move alternately left and right.
-- Depth effect: towards the front the rows get taller, and from row 8 on they also move faster across the screen.
-- Rows 1 to 8 move at about the same speed, faster than perspective would suggest, because Firefox shows very slow movements as visible steps.
-- A slight bobbing on top. The exception is row 9, directly in front of the island.
-
-## Day and night
-
-- Based on the local time in the browser, updated every minute.
-- Sun from 6 to 18 h, moon otherwise. Both travel in an arc from left to right.
-- From 5:55 to 6:05 and from 17:55 to 18:05 both are in the sky: one sets on the right while the other rises on the left.
-- They rise and set at the base line of the top wave row, behind the waves. Within these ten minutes one moves from fully hidden to resting on the horizon and the other the opposite way, so at 6:00 and 18:00 both are half visible.
-- Soft twilight from 5 to 7 h and from 17 to 19 h.
-- At night, sea, island and animals are darkened by 65 % towards `#031030`. Sky and horizon have their own night colors (`data-night`). Sun and moon stay bright.
-- For testing: `index.html#time=21:30`.
-- With `#time=` or `#date=` the sky moves from the real time to the requested one in 3 seconds when the page loads: sun, moon, darkness and moon phase. It only moves forward, at most one day and one lunar cycle. With reduced motion it jumps straight there.
-- Time and date are in the URL fragment, so changing them does not reload the page: the sky moves on from what it currently shows. Removing them leads back to the real time.
-
-## Moon
-
-- Pale crater structure: soft dark patches (lunar maria) and small craters with a bright rim.
-- Slightly smaller than the sun.
-- It shows the current phase, calculated in the browser from date and time, without a library or server request. The time zone is not needed, because the phase is the same worldwide.
-- An approximation with a uniform lunar cycle (29.53 days) is good enough.
-- **At new moon (about a day before and after) a very faded full moon is shown**, so that the night sky is not empty. Up to two days away it cross-fades with the crescent.
-- Orientation is always as seen from the northern hemisphere.
-- The terminator is soft, most of all at half moon. The outer edge stays sharp.
-- For testing: `index.html#date=2026-12-24&time=23:00`.
-
-## Animals
-
-They appear at random intervals:
-
-| Element | Movement | Duration | Pause | Position |
-|---|---|---|---|---|
-| Fish 1 | jump in an arc | 1.6 s | 4–14 s | random |
-| Fish 2 | jump in an arc | 1.9 s | 7–22 s | random |
-| Shark fin 1 | surface, swim, dive | 5 s | 6–20 s | fixed |
-| Shark fin 2 | surface, swim, dive | 6 s | 12–30 s | fixed |
-| Shark | flat arc, only just above the waves | 3.2 s | 20–45 s | fixed |
-
-The shark and the front fin (shark fin 2) never appear at the same time: there are at least 10 seconds between the end of one and the start of the other.
-
-No new appearances start in a background tab.
-
-The shark is drawn in side view, with an open mouth and its body curved along the arc.
-
-## Hidden pirate
-
-- A skull with a hat is hidden behind the palm trunk.
-- Every click or tap on the palm tree rolls it out to the right or back again.
-- Once it has rolled out, a click on the skull opens https://dschopper.de/ in a new tab.
-
-## Treasure chest
-
-The treasure chest on the island is the menu of the website.
-
-- A closed chest stands on the sand left of the palm tree.
-- A click opens it: one thing per project tips over the edge, drops onto the sand and rolls to its place. Another click takes them back in.
-- The things have no labels. A click on a thing opens a dialog with a short text and the links to the website and the repository.
-- The things are part of the scene: the front waves run in front of them and they get dark at night.
-- A dagger sticks in the open chest as decoration.
-
-| Thing | Project |
-|---|---|
-| Treasure map | fest-plan |
-| Orb | carb-me |
-| Hourglass | Conway's Game of Life |
-| Goblet | Recipes |
-| Die | mindwhile |
-| Scroll | Presentations (several in one dialog) |
-
-The entries are in `src/treasure/projects.js`, the drawings in `src/treasure/things.svg`.
-
-## Sign "free × 3"
-
-A wooden sign nailed to the palm trunk stands for the organisation freetimesthree. A click opens a dialog that explains the three "free" (free and open source, free of tracking, free of ads) and links to https://codeberg.org/freetimesthree. The address will probably change.
-
-The sign is lettered in Short Stack (SIL Open Font License). The font file is part of the site, nothing is loaded from Google.
-
-## Accessibility
-
-With `prefers-reduced-motion: reduce` the waves stand still, the animals do not appear, the pirate changes position without a transition and the things from the chest appear without moving.
-
-The scene is hidden from screen readers. Chest and things therefore have real buttons, usable with the keyboard, which carry the project names.
-
-## Open points
-
-Derived from the code, still to be confirmed:
+## Content
 
 - `<main>` is empty; the projects are reached through the treasure chest.
-- The treasure chest is to get more detail later.
-- The things are small (about 30 px), which makes them hard to tap on a phone.
+- The text in the dialog of the "free × 3" sign should explain why the organisation was founded.
+- The address of the organisation will probably change (`src/sign/sign.js`).
+
+## Before going live
+
+- Privacy policy: add how long the server logs are kept at STRATO.
+- Privacy policy: confirm the data processing agreement with STRATO and remove the marks.
+
+## Looks
+
+- The treasure chest is to get more detail.
 - Fish and shark fins are marked as `PLACEHOLDER` in the code.
+
+## Usability
+
+- The things from the chest are small (about 30 px), which makes them hard to tap on a phone.
+- The palm tree and the skull cannot be operated with the keyboard.
+
+## Questions
+
 - Is it intentional that row 9 does not bob up and down?

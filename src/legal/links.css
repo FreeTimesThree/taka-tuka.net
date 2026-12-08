@@ -1,0 +1,8 @@
+  #legal { position: fixed; z-index: 1; right: 8px; bottom: 10px; display: flex; gap: 8px; font: 13px/1.8 system-ui, sans-serif; }
+  /* each link floats on the water by itself and holds still to be clicked */
+  #legal a { padding: 2px 10px; border-radius: 99px; background: #fff6d5cc; color: #3a2f24; animation: legal-float 4s ease-in-out infinite alternate; }
+  #legal a:nth-child(2) { animation-delay: -1.4s; }
+  #legal a:nth-child(3) { animation-delay: -2.8s; }
+  #legal a:hover, #legal a:focus-visible { animation-play-state: paused; }
+  @keyframes legal-float { from { transform: translateY(-3px) rotate(-2deg); } to { transform: translateY(3px) rotate(2deg); } }
+  @media (prefers-reduced-motion: reduce) { #legal a { animation: none; } }

@@ -1,0 +1,7 @@
+  body { margin: 0 auto; max-width: 42rem; padding: 1.5rem; background: #fff6d5; color: #3a2f24; font: 16px/1.6 system-ui, sans-serif; overflow-wrap: break-word; }
+  a { color: #8b5a2b; }
+  h1 { line-height: 1.2; }
+  h2 { margin-top: 2rem; font-size: 1.15rem; }
+  section + section { margin-top: 3rem; border-top: 2px solid #c8915a; }
+  pre { white-space: pre-wrap; font-size: 0.8rem; }
+  summary { cursor: pointer; }
