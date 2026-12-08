@@ -10,27 +10,35 @@ export function moonPhase(date) {
   return (p + 1) % 1;
 }
 
+// 1 within a day of new moon, fading to 0 until two days away
+function paleness(phase) {
+  const days = Math.min(phase, 1 - phase) * CYCLE;
+  return Math.min(1, Math.max(0, 2 - days));
+}
+
 // how to draw a phase (as seen from the northern hemisphere)
 export function moonShape(phase) {
-  // about a day around new moon: a very pale full moon
-  const isNew = Math.min(phase, 1 - phase) < 1 / CYCLE;
-  const c = isNew ? -1 : Math.cos(2 * Math.PI * phase);
+  const c = Math.cos(2 * Math.PI * phase);
+  const pale = paleness(phase);
   return {
     // rectangle reaching beyond the disc, so that only the terminator gets soft
     path: `M50 6 V-20 H120 V120 H50 V94 A${44 * Math.abs(c)} 44 0 0 ${c > 0 ? 0 : 1} 50 6 Z`,
     // softest at half moon, sharp at full moon
-    blur: isNew ? 0 : SOFTNESS * Math.abs(Math.sin(2 * Math.PI * phase)),
+    blur: SOFTNESS * Math.abs(Math.sin(2 * Math.PI * phase)),
     // waxing is lit on the right, waning is mirrored
     transform: phase > 0.5 ? 'translate(100 0) scale(-1 1)' : '',
-    opacity: isNew ? 0.16 : 1,
+    litOpacity: 1 - pale,
+    // a very pale full moon, so that the sky is not empty at new moon
+    paleOpacity: 0.16 * pale,
   };
 }
 
 export function drawMoon(doc, phase) {
-  const { path, blur, transform, opacity } = moonShape(phase);
+  const { path, blur, transform, litOpacity, paleOpacity } = moonShape(phase);
   const shape = doc.getElementById('pi-moon-shape');
   shape.setAttribute('d', path);
   shape.setAttribute('transform', transform);
   doc.getElementById('pi-moon-blur').setAttribute('stdDeviation', blur);
-  doc.getElementById('pi-moon-image').setAttribute('opacity', opacity);
+  doc.getElementById('pi-moon-lit').setAttribute('opacity', litOpacity);
+  doc.getElementById('pi-moon-pale').setAttribute('opacity', paleOpacity);
 }

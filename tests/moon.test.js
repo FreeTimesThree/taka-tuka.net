@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { moonPhase, moonShape } from '../src/js/moon.js';
+import { CYCLE, moonPhase, moonShape } from '../src/js/moon.js';
 
 const noon = (iso) => new Date(`${iso}T12:00:00Z`);
 
@@ -18,10 +18,16 @@ describe('moonPhase', () => {
 });
 
 describe('moonShape', () => {
-  it('shows a pale, sharp disc at new moon', () => {
-    expect(moonShape(0.01)).toMatchObject({ opacity: 0.16, blur: 0 });
-    expect(moonShape(0.99)).toMatchObject({ opacity: 0.16, blur: 0 });
+  it('shows only the pale full moon at new moon', () => {
+    expect(moonShape(0.01)).toMatchObject({ litOpacity: 0, paleOpacity: 0.16 });
+    expect(moonShape(0.99)).toMatchObject({ litOpacity: 0, paleOpacity: 0.16 });
   });
+  it('cross-fades between one and two days from new moon', () => {
+    const { litOpacity, paleOpacity } = moonShape(1.5 / CYCLE);
+    expect(litOpacity).toBeCloseTo(0.5);
+    expect(paleOpacity).toBeCloseTo(0.08);
+  });
+  it('shows no pale moon otherwise', () => expect(moonShape(0.25)).toMatchObject({ litOpacity: 1, paleOpacity: 0 }));
   it('is sharp at full moon and softest at half moon', () => {
     expect(moonShape(0.5).blur).toBeCloseTo(0);
     expect(moonShape(0.25).blur).toBeGreaterThan(moonShape(0.12).blur);

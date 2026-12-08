@@ -39,6 +39,7 @@ From back to front:
 - Soft twilight from 5 to 7 h and from 17 to 19 h.
 - At night, sea, island and animals are darkened by 65 % towards `#031030`. Sky and horizon have their own night colors (`data-night`). Sun and moon stay bright.
 - For testing: `index.html?time=21:30`.
+- With `?time=` or `?date=` the sky moves from the real time to the requested one in 3 seconds when the page loads: sun, moon, darkness and moon phase. It only moves forward, at most one day and one lunar cycle. With reduced motion it jumps straight there.
 
 ## Moon
 
@@ -46,7 +47,7 @@ From back to front:
 - Slightly smaller than the sun.
 - It shows the current phase, calculated in the browser from date and time, without a library or server request. The time zone is not needed, because the phase is the same worldwide.
 - An approximation with a uniform lunar cycle (29.53 days) is good enough.
-- **At new moon (about a day before and after) a very faded full moon is shown**, so that the night sky is not empty.
+- **At new moon (about a day before and after) a very faded full moon is shown**, so that the night sky is not empty. Up to two days away it cross-fades with the crescent.
 - Orientation is always as seen from the northern hemisphere.
 - The terminator is soft, most of all at half moon. The outer edge stays sharp.
 - For testing: `index.html?time=23:00&date=2026-12-24`.
