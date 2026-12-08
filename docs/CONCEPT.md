@@ -29,7 +29,8 @@ From back to front:
 
 - A single wave shape, tiled as a pattern (width 318, which makes the loop seamless).
 - The rows move alternately left and right.
-- Depth effect: towards the front the rows get taller and faster (14.0 s down to 6.3 s per cycle).
+- Depth effect: towards the front the rows get taller, and from row 8 on they also move faster across the screen.
+- Rows 1 to 8 move at about the same speed, faster than perspective would suggest, because Firefox shows very slow movements as visible steps.
 - A slight bobbing on top. The exception is row 9, directly in front of the island.
 
 ## Day and night
