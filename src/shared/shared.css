@@ -1,0 +1,17 @@
+  /* real buttons lying on top of things in the scene */
+  .overlay { position: fixed; z-index: 2; border: 0; padding: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+  .overlay[hidden] { display: none; }
+  #info-dialog { box-sizing: border-box; width: min(35rem, calc(100vw - 2rem)); max-width: none; border: 3px solid #8b5a2b; border-radius: 12px; background: #fff6d5;
+    color: #3a2f24; padding: 1.25rem 1.5rem; font: 16px/1.5 system-ui, sans-serif; }
+  #info-dialog::backdrop { background: #03103088; }
+  #info-dialog h2, #info-dialog h3 { margin: 0 0 0.5rem; line-height: 1.2; }
+  #info-dialog h3 { margin-top: 1rem; font-size: 1rem; }
+  #info-dialog p { margin: 0 0 0.75rem; }
+  #info-dialog a { display: inline-block; margin: 0 0.5rem 0.25rem 0; padding: 4px 14px; border-radius: 99px; background: #8b5a2b; color: #ffffff; text-decoration: none; }
+  #info-dialog h2 { padding-right: 2.5rem; }
+  #info-close { position: absolute; top: 0.75rem; right: 0.75rem; display: grid; place-items: center; width: 2.25rem; height: 2.25rem;
+    border: 0; border-radius: 50%; padding: 0; background: #b3202a; cursor: pointer; transition: background-color 0.15s, scale 0.15s; }
+  #info-close:hover { background: #d62f3b; scale: 1.08; }
+  #info-close:focus-visible { outline: 3px solid #f4c430; outline-offset: 2px; }
+  #info-close svg { width: 1.25rem; height: 1.25rem; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

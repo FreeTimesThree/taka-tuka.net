@@ -1,5 +1,7 @@
 // The treasure chest is the menu: opening it drops one thing per project onto the sand,
 // clicking a thing opens a dialog about the project.
+import { showDialog } from '../shared/dialog.js';
+import { cover } from '../shared/overlay.js';
 import { projects } from './projects.js';
 
 const MOUTH = [175, 398]; // inside the open chest, in island units
@@ -23,30 +25,9 @@ export function fall([x, y, tilt]) {
   ];
 }
 
-// lays a button over a part of the scene, big enough to tap
-function cover(button, target, minimum) {
-  const { x, y, width, height } = target.getBoundingClientRect();
-  const size = Math.max(minimum, width, height);
-  Object.assign(button.style, {
-    left: `${x + width / 2 - size / 2}px`,
-    top: `${y + height / 2 - size / 2}px`,
-    width: `${size}px`,
-    height: `${size}px`,
-  });
-}
-
-const links = (list) => list.map(([label, url]) => `<a href="${url}" target="_blank" rel="noopener">${label}</a>`).join('');
-
-const describe = (project) =>
-  `<h2 id="treasure-title">${project.name}</h2>` +
-  (project.entries
-    ? project.entries.map((e) => `<h3>${e.name}</h3><p>${e.text}</p>${links(e.links)}`).join('')
-    : `<p>${project.text}</p>${links(project.links)}`);
-
 export function setupTreasure(doc, reducedMotion) {
   const nav = doc.getElementById('treasure');
   const chestButton = doc.getElementById('treasure-chest');
-  const dialog = doc.getElementById('treasure-dialog');
   const chest = doc.getElementById('pi-chest');
   let open = false;
 
@@ -59,10 +40,8 @@ export function setupTreasure(doc, reducedMotion) {
     button.type = 'button';
     button.hidden = true;
     button.setAttribute('aria-label', project.name);
-    button.addEventListener('click', () => {
-      doc.getElementById('treasure-content').innerHTML = describe(project);
-      dialog.showModal();
-    });
+    button.className = 'overlay';
+    button.addEventListener('click', () => showDialog(doc, project));
     const lift = (up) => () => group.firstElementChild.classList.toggle('pi-up', up);
     button.addEventListener('pointerenter', lift(true));
     button.addEventListener('focus', lift(true));
@@ -113,10 +92,6 @@ export function setupTreasure(doc, reducedMotion) {
     doc.getElementById('pi-chest-closed').setAttribute('display', open ? 'none' : 'inline');
     doc.getElementById('pi-chest-open').setAttribute('display', open ? 'inline' : 'none');
     move();
-  });
-  // a click beside the dialog closes it
-  dialog.addEventListener('click', (e) => {
-    if (e.target === dialog) dialog.close();
   });
   addEventListener('resize', placeButtons);
   placeButtons();

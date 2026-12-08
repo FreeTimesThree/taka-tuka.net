@@ -11,7 +11,7 @@ describe('treasure chest', () => {
 
   beforeEach(() => {
     document.documentElement.innerHTML = includeFragments(readFileSync('src/index.html', 'utf8'));
-    [chest, dialog] = ['treasure-chest', 'treasure-dialog'].map((id) => document.getElementById(id));
+    [chest, dialog] = ['treasure-chest', 'info-dialog'].map((id) => document.getElementById(id));
     dialog.showModal = vi.fn();
     setupTreasure(document, { matches: true }); // reduced motion: no animation
   });

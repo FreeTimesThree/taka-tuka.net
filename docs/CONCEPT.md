@@ -12,7 +12,7 @@ An animated pirate island as a full-screen background, with a day-night cycle, a
 - The code is organized by feature: one folder per feature in `src/` holds its modules, tests, SVG and CSS. A small Vite plugin of our own (`vite-include.js`) puts the SVG and CSS fragments into `index.html`, so the delivered page is still one HTML file with everything inline. `index.html` keeps the order of the layers.
 - No runtime dependencies. Vite is the dev server and build tool, Vitest runs the tests.
 - The scene (`#pirate-island`) is fixed behind `<main>`. Empty areas of `<main>` let clicks through to the scene.
-- Inside the scene only the palm tree and the rolled out skull react to input. The treasure chest and its things are operated through buttons lying on top of them.
+- Inside the scene only the palm tree and the rolled out skull react to input. The treasure chest, its things and the sign are operated through buttons lying on top of them.
 - The scene is decorative (`aria-hidden`).
 - IDs and classes inside the scene have the prefix `pi-`. Everything is written in English.
 
@@ -100,6 +100,12 @@ The treasure chest on the island is the menu of the website.
 | Scroll | Presentations (several in one dialog) |
 
 The entries are in `src/treasure/projects.js`, the drawings in `src/treasure/things.svg`.
+
+## Sign "free × 3"
+
+A wooden sign nailed to the palm trunk stands for the organisation freetimesthree. A click opens a dialog that explains the three "free" (free and open source, free of tracking, free of ads) and links to https://codeberg.org/freetimesthree. The address will probably change.
+
+The sign is lettered in Short Stack (SIL Open Font License). The font file is part of the site, nothing is loaded from Google.
 
 ## Accessibility
 

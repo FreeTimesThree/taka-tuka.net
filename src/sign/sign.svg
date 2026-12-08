@@ -1,0 +1,8 @@
+    <!-- sign of the organisation, nailed to the palm trunk -->
+    <g id="pi-sign" transform="translate(305 300) rotate(-6)">
+      <path d="M-64 -22 L62 -24 L65 0 L61 23 L-63 21 L-66 -2 Z" fill="#c8915a" stroke="#5a3713" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M-58 -13 H-26 M20 15 H54" stroke="#a9733f" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="-57" cy="1" r="3" fill="#4a4a4a"/>
+      <circle cx="56" cy="0" r="3" fill="#4a4a4a"/>
+      <text y="7" text-anchor="middle" font-family="Short Stack, cursive" font-size="21" stroke="#3f2610" stroke-width="0.6" fill="#3f2610">free × 3</text>
+    </g>
