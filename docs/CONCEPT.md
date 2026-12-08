@@ -35,6 +35,7 @@ From back to front:
 
 - Based on the local time in the browser, updated every minute.
 - Sun from 6 to 18 h, moon otherwise. Both travel in an arc from left to right.
+- From 5:55 to 6:05 and from 17:55 to 18:05 both are in the sky: one sets on the right while the other rises on the left.
 - Soft twilight from 5 to 7 h and from 17 to 19 h.
 - At night, sea, island and animals are darkened by 65 % towards `#031030`. Sky and horizon have their own night colors (`data-night`). Sun and moon stay bright.
 - For testing: `index.html?time=21:30`.
