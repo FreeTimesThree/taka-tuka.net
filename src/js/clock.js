@@ -1,8 +1,10 @@
-// Time and date, both can be overridden in the URL for testing.
+// Time and date, both can be overridden in the URL fragment for testing.
 
-// hour of the day as a decimal number; for testing: ?time=21:30
-export function currentHour(search, now = new Date()) {
-  const test = new URLSearchParams(search).get('time');
+const override = (hash, name) => new URLSearchParams(hash.replace(/^#/, '')).get(name);
+
+// hour of the day as a decimal number; for testing: #time=21:30
+export function currentHour(hash, now = new Date()) {
+  const test = override(hash, 'time');
   if (test) {
     const [h, m = 0] = test.split(':').map(Number);
     return (h + m / 60) % 24;
@@ -10,9 +12,9 @@ export function currentHour(search, now = new Date()) {
   return now.getHours() + now.getMinutes() / 60;
 }
 
-// for testing: ?date=2026-12-24 (keeps the current time of day)
-export function currentDate(search, now = new Date()) {
-  const test = new URLSearchParams(search).get('date');
+// for testing: #date=2026-12-24 (keeps the current time of day)
+export function currentDate(hash, now = new Date()) {
+  const test = override(hash, 'date');
   const date = new Date(now);
   if (test) {
     const [y, m, d] = test.split('-').map(Number);

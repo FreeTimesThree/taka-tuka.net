@@ -39,8 +39,9 @@ From back to front:
 - They rise and set at the base line of the top wave row, behind the waves. Within these ten minutes one moves from fully hidden to resting on the horizon and the other the opposite way, so at 6:00 and 18:00 both are half visible.
 - Soft twilight from 5 to 7 h and from 17 to 19 h.
 - At night, sea, island and animals are darkened by 65 % towards `#031030`. Sky and horizon have their own night colors (`data-night`). Sun and moon stay bright.
-- For testing: `index.html?time=21:30`.
-- With `?time=` or `?date=` the sky moves from the real time to the requested one in 3 seconds when the page loads: sun, moon, darkness and moon phase. It only moves forward, at most one day and one lunar cycle. With reduced motion it jumps straight there.
+- For testing: `index.html#time=21:30`.
+- With `#time=` or `#date=` the sky moves from the real time to the requested one in 3 seconds when the page loads: sun, moon, darkness and moon phase. It only moves forward, at most one day and one lunar cycle. With reduced motion it jumps straight there.
+- Time and date are in the URL fragment, so changing them does not reload the page: the sky moves on from what it currently shows. Removing them leads back to the real time.
 
 ## Moon
 
@@ -51,7 +52,7 @@ From back to front:
 - **At new moon (about a day before and after) a very faded full moon is shown**, so that the night sky is not empty. Up to two days away it cross-fades with the crescent.
 - Orientation is always as seen from the northern hemisphere.
 - The terminator is soft, most of all at half moon. The outer edge stays sharp.
-- For testing: `index.html?time=23:00&date=2026-12-24`.
+- For testing: `index.html#date=2026-12-24&time=23:00`.
 
 ## Animals
 

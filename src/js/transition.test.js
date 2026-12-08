@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { between, playIntro } from './intro.js';
+import { between, playTransition } from './transition.js';
 
 describe('between', () => {
   const from = { hour: 22, phase: 0.9 };
@@ -13,17 +13,17 @@ describe('between', () => {
   it('ends exactly at the target', () => expect(between(from, to, 1)).toEqual(to));
 });
 
-describe('playIntro', () => {
+describe('playTransition', () => {
   const to = { hour: 23, phase: 0.5 };
 
   it('jumps straight to the target with reduced motion', () => {
     const render = vi.fn();
-    playIntro({ hour: 12, phase: 0 }, to, render, { matches: true });
+    playTransition({ hour: 12, phase: 0 }, to, render, { matches: true });
     expect(render.mock.calls).toEqual([[to]]);
   });
   it('does not animate if nothing changes', () => {
     const render = vi.fn();
-    playIntro({ ...to }, to, render, { matches: false });
+    playTransition({ ...to }, to, render, { matches: false });
     expect(render.mock.calls).toEqual([[to]]);
   });
 });

@@ -1,4 +1,4 @@
-// With ?time= or ?date= the sky moves from now to the requested moment.
+// The sky moves from the shown moment to the one requested with #time= or #date=.
 
 const DURATION = 3000; // ms
 
@@ -16,18 +16,20 @@ export function between(from, to, t) {
   };
 }
 
-export function playIntro(from, to, render, reducedMotion) {
+// returns a function that stops the movement
+export function playTransition(from, to, render, reducedMotion) {
   if (reducedMotion.matches || (from.hour === to.hour && from.phase === to.phase)) {
     render(to);
-    return;
+    return () => {};
   }
   render(from);
-  let start;
+  let start, frame;
   const step = (now) => {
     start ??= now;
     const t = Math.min(1, (now - start) / DURATION);
     render(between(from, to, t));
-    if (t < 1) requestAnimationFrame(step);
+    if (t < 1) frame = requestAnimationFrame(step);
   };
-  requestAnimationFrame(step);
+  frame = requestAnimationFrame(step);
+  return () => cancelAnimationFrame(frame);
 }

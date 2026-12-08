@@ -1,30 +1,38 @@
 import { startAnimals } from './animals.js';
 import { currentDate, currentHour } from './clock.js';
 import { applyDarkness, collectColors, darkness } from './darkness.js';
-import { playIntro } from './intro.js';
 import { drawMoon, moonPhase } from './moon.js';
 import { setupPirate } from './pirate.js';
 import { drawSky } from './sky.js';
+import { playTransition } from './transition.js';
 
 const colors = collectColors(document.getElementById('pirate-island'));
 
-function render({ hour, phase }) {
+let shown; // the state on screen
+
+function render(state) {
+  const { hour, phase } = state;
+  shown = state;
   drawSky(document, hour);
   drawMoon(document, phase);
   applyDarkness(colors, darkness(hour));
 }
 
-// the moment to show; `search` can override time and date
-const moment = (search, now = new Date()) => ({
-  hour: currentHour(search, now),
-  phase: moonPhase(currentDate(search, now)),
+// the moment to show; `hash` can override time and date
+const moment = (hash, now = new Date()) => ({
+  hour: currentHour(hash, now),
+  phase: moonPhase(currentDate(hash, now)),
 });
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const now = new Date();
-playIntro(moment('', now), moment(location.search, now), render, reducedMotion);
-setInterval(() => render(moment(location.search)), 60_000);
+let stop = playTransition(moment('', now), moment(location.hash, now), render, reducedMotion);
+addEventListener('hashchange', () => {
+  stop();
+  stop = playTransition(shown, moment(location.hash), render, reducedMotion);
+});
+setInterval(() => render(moment(location.hash)), 60_000);
 // rising and setting depend on the shape of the window
-addEventListener('resize', () => render(moment(location.search)));
+addEventListener('resize', () => render(shown));
 startAnimals(document, reducedMotion);
 setupPirate(document);
