@@ -14,4 +14,6 @@
         <circle cx="433" cy="522" r="60"/>
       </g>
     </g>
+    <!-- include: treasure/chest.svg -->
+    <!-- include: treasure/things.svg -->
   </svg>

@@ -1,0 +1,12 @@
+  #treasure button { position: fixed; z-index: 2; border: 0; padding: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+  #treasure button[hidden] { display: none; }
+  .pi-lift { transition: transform 0.15s; }
+  .pi-lift.pi-up { transform: scale(1.2); }
+  #treasure-dialog { width: min(32rem, calc(100vw - 3rem)); border: 3px solid #8b5a2b; border-radius: 12px; background: #fff6d5;
+    color: #3a2f24; padding: 1.25rem 1.5rem; font: 16px/1.5 system-ui, sans-serif; }
+  #treasure-dialog::backdrop { background: #03103088; }
+  #treasure-dialog h2, #treasure-dialog h3 { margin: 0 0 0.5rem; line-height: 1.2; }
+  #treasure-dialog h3 { margin-top: 1rem; font-size: 1rem; }
+  #treasure-dialog p { margin: 0 0 0.75rem; }
+  #treasure-dialog a { display: inline-block; margin: 0 0.5rem 0.25rem 0; padding: 4px 14px; border-radius: 99px; background: #8b5a2b; color: #ffffff; text-decoration: none; }
+  #treasure-dialog form { text-align: right; margin-top: 0.75rem; }

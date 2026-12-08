@@ -1,0 +1,63 @@
+    <!-- the things from the chest, one per menu entry; the script places and shows them -->
+    <g id="pi-thing-map" display="none">
+      <g class="pi-lift">
+        <svg x="-31" y="-31" width="62" height="62" viewBox="0 0 100 100" overflow="visible">
+          <path d="M8 22 L36 12 L64 22 L92 12 V78 L64 88 L36 78 L8 88 Z" fill="#f0deaa" stroke="#8a6a35" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M36 12 V78 M64 22 V88" stroke="#c9ad72" stroke-width="2"/>
+          <path d="M17 70 C30 40 42 72 52 52 S68 40 72 44" fill="none" stroke="#8a6a35" stroke-width="3" stroke-dasharray="5 5"/>
+          <path d="M70 34 L84 50 M84 34 L70 50" stroke="#b3202a" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+      </g>
+    </g>
+    <g id="pi-thing-orb" display="none">
+      <g class="pi-lift">
+        <svg x="-31" y="-31" width="62" height="62" viewBox="0 0 100 100" overflow="visible">
+          <circle cx="50" cy="60" r="32" fill="#f4c430" stroke="#6b4a12" stroke-width="3"/>
+          <path d="M18 60 Q50 74 82 60 M50 28 Q38 48 50 68" fill="none" stroke="#6b4a12" stroke-width="6"/>
+          <path d="M46 6 H54 V13 H61 V20 H54 V29 H46 V20 H39 V13 H46 Z" fill="#f4c430" stroke="#6b4a12" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="50" cy="67" r="5" fill="#b3202a"/><circle cx="28" cy="64" r="3.5" fill="#2fb350"/><circle cx="72" cy="64" r="3.5" fill="#3fd0d6"/>
+          <ellipse cx="36" cy="46" rx="7" ry="10" fill="#ffffff" fill-opacity="0.45" transform="rotate(35 36 46)"/>
+        </svg>
+      </g>
+    </g>
+    <g id="pi-thing-hourglass" display="none">
+      <g class="pi-lift">
+        <svg x="-31" y="-31" width="62" height="62" viewBox="0 0 100 100" overflow="visible">
+          <path d="M28 16 H72 C72 36 56 42 54 50 C56 58 72 64 72 84 H28 C28 64 44 58 46 50 C44 42 28 36 28 16 Z" fill="#d6f1fb" stroke="#4d7f94" stroke-width="2.5"/>
+          <path d="M36 30 H64 C60 40 53 43 50 49 C47 43 40 40 36 30 Z M31 84 C34 70 45 68 50 62 C55 68 66 70 69 84 Z" fill="#e0a43a"/>
+          <rect x="20" y="8" width="60" height="10" rx="4" fill="#8b5a2b"/><rect x="20" y="82" width="60" height="10" rx="4" fill="#8b5a2b"/>
+          <path d="M24 18 V82 M76 18 V82" stroke="#8b5a2b" stroke-width="5"/>
+        </svg>
+      </g>
+    </g>
+    <g id="pi-thing-goblet" display="none">
+      <g class="pi-lift">
+        <svg x="-31" y="-31" width="62" height="62" viewBox="0 0 100 100" overflow="visible">
+          <path d="M24 18 H76 C76 44 66 58 54 60 V74 C54 80 70 80 72 90 H28 C30 80 46 80 46 74 V60 C34 58 24 44 24 18 Z" fill="#f4c430" stroke="#6b4a12" stroke-width="3" stroke-linejoin="round"/>
+          <ellipse cx="50" cy="18" rx="26" ry="6" fill="#8e1b2a" stroke="#6b4a12" stroke-width="3"/>
+          <circle cx="50" cy="38" r="7" fill="#b3202a" stroke="#6b4a12" stroke-width="2"/><circle cx="34" cy="34" r="4" fill="#3fd0d6"/><circle cx="66" cy="34" r="4" fill="#3fd0d6"/>
+        </svg>
+      </g>
+    </g>
+    <g id="pi-thing-die" display="none">
+      <g class="pi-lift">
+        <svg x="-31" y="-31" width="62" height="62" viewBox="0 0 100 100" overflow="visible">
+          <path d="M50 8 L88 28 V70 L50 92 L12 70 V28 Z" fill="#f3ead2" stroke="#6b5f47" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M12 28 L50 49 L88 28 M50 49 V92" fill="none" stroke="#6b5f47" stroke-width="3"/>
+          <path d="M50 49 L88 28 V70 L50 92 Z" fill="#d9cba4" stroke="#6b5f47" stroke-width="3" stroke-linejoin="round"/>
+          <g fill="#3a2f24"><ellipse cx="50" cy="28" rx="7" ry="4.5"/><circle cx="24" cy="46" r="4.5"/><circle cx="38" cy="72" r="4.5"/>
+          <circle cx="62" cy="55" r="4.5"/><circle cx="69" cy="61" r="4.5"/><circle cx="76" cy="67" r="4.5"/></g>
+        </svg>
+      </g>
+    </g>
+    <g id="pi-thing-scroll" display="none">
+      <g class="pi-lift">
+        <svg x="-31" y="-31" width="62" height="62" viewBox="0 0 100 100" overflow="visible">
+          <rect x="22" y="22" width="56" height="58" fill="#f0deaa" stroke="#8a6a35" stroke-width="3"/>
+          <path d="M32 36 H68 M32 46 H68 M32 56 H58" stroke="#8a6a35" stroke-width="3" stroke-linecap="round"/>
+          <rect x="12" y="12" width="76" height="14" rx="7" fill="#e2c988" stroke="#8a6a35" stroke-width="3"/>
+          <rect x="12" y="74" width="76" height="14" rx="7" fill="#e2c988" stroke="#8a6a35" stroke-width="3"/>
+          <circle cx="66" cy="66" r="9" fill="#b3202a"/><path d="M62 72 L58 86 L64 82 L68 88 L70 73 Z" fill="#b3202a"/>
+        </svg>
+      </g>
+    </g>

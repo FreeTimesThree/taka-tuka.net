@@ -12,7 +12,7 @@ An animated pirate island as a full-screen background, with a day-night cycle, a
 - The code is organized by feature: one folder per feature in `src/` holds its modules, tests, SVG and CSS. A small Vite plugin of our own (`vite-include.js`) puts the SVG and CSS fragments into `index.html`, so the delivered page is still one HTML file with everything inline. `index.html` keeps the order of the layers.
 - No runtime dependencies. Vite is the dev server and build tool, Vitest runs the tests.
 - The scene (`#pirate-island`) is fixed behind `<main>`. Empty areas of `<main>` let clicks through to the scene.
-- Only the palm tree reacts to input inside the scene.
+- Inside the scene only the palm tree reacts to input. The treasure chest and its things are operated through buttons lying on top of them.
 - The scene is decorative (`aria-hidden`).
 - IDs and classes inside the scene have the prefix `pi-`. Everything is written in English.
 
@@ -79,14 +79,39 @@ The shark is drawn in side view, with an open mouth and its body curved along th
 - A skull with a hat is hidden behind the palm trunk.
 - Every click or tap on the palm tree rolls it out to the right or back again.
 
+## Treasure chest
+
+The treasure chest on the island is the menu of the website.
+
+- A closed chest stands on the sand left of the palm tree.
+- A click opens it: one thing per project tips over the edge, drops onto the sand and rolls to its place. Another click takes them back in.
+- The things have no labels. A click on a thing opens a dialog with a short text and the links to the website and the repository.
+- The things are part of the scene: the front waves run in front of them and they get dark at night.
+- A dagger sticks in the open chest as decoration.
+
+| Thing | Project |
+|---|---|
+| Treasure map | fest-plan |
+| Orb | carb-me |
+| Hourglass | Conway's Game of Life |
+| Goblet | Recipes |
+| Die | mindwhile |
+| Scroll | Presentations (several in one dialog) |
+
+The entries are in `src/treasure/projects.js`, the drawings in `src/treasure/things.svg`.
+
 ## Accessibility
 
-With `prefers-reduced-motion: reduce` the waves stand still, the animals do not appear and the pirate changes position without a transition.
+With `prefers-reduced-motion: reduce` the waves stand still, the animals do not appear, the pirate changes position without a transition and the things from the chest appear without moving.
+
+The scene is hidden from screen readers. Chest and things therefore have real buttons, usable with the keyboard, which carry the project names.
 
 ## Open points
 
 Derived from the code, still to be confirmed:
 
-- `<main>` is empty, the page content is not decided yet.
+- `<main>` is empty; the projects are reached through the treasure chest.
+- The treasure chest is to get more detail later.
+- The things are small (about 30 px), which makes them hard to tap on a phone.
 - Fish and shark fins are marked as `PLACEHOLDER` in the code.
 - Is it intentional that row 9 does not bob up and down?

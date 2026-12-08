@@ -5,6 +5,7 @@ import { drawMoon, moonPhase } from './sky/moon.js';
 import { setupPirate } from './pirate/pirate.js';
 import { drawSky } from './sky/sky.js';
 import { playTransition } from './sky/transition.js';
+import { setupTreasure } from './treasure/treasure.js';
 
 const colors = collectColors(document.getElementById('pirate-island'));
 
@@ -36,3 +37,4 @@ setInterval(() => render(moment(location.hash)), 60_000);
 addEventListener('resize', () => render(shown));
 startAnimals(document, reducedMotion);
 setupPirate(document);
+setupTreasure(document, reducedMotion);
