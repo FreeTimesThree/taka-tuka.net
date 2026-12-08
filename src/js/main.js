@@ -24,5 +24,7 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const now = new Date();
 playIntro(moment('', now), moment(location.search, now), render, reducedMotion);
 setInterval(() => render(moment(location.search)), 60_000);
+// rising and setting depend on the shape of the window
+addEventListener('resize', () => render(moment(location.search)));
 startAnimals(document, reducedMotion);
 setupPirate(document);

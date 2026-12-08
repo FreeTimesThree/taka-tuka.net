@@ -3,9 +3,21 @@
 // around 6:00 and 18:00 both are in the sky: this many minutes before and after
 const OVERLAP = 5;
 
-// arc from left (p = 0) to right (p = 1), starting and ending at the horizon; values in percent
-export function arcPosition(p, height) {
-  return { x: 5 + 70 * p, y: 42 - 32 * Math.sin(Math.PI * p) - height / 2 };
+const HORIZON = 43; // base line of the top wave row, in percent of the scene height
+const APEX = 10;    // center of sun and moon at the highest point
+
+// box: size of the nested <svg> in percent; disc: visible share of its smaller side
+const SUN = { width: 20, height: 18, disc: 1 };
+const MOON = { width: 20, height: 16, disc: 0.88 };
+
+// vertical center in percent for the progress p (0..1) along the arc, from a body of this radius.
+// Rising and setting take the whole overlap: fully below the horizon, half, resting on it.
+export function arcCenter(p, radius) {
+  const edgeWidth = OVERLAP / (12 * 60);
+  const edge = Math.min(p, 1 - p); // distance to the nearer end, negative beyond it
+  if (edge < edgeWidth) return HORIZON - radius * (edge / edgeWidth);
+  const lowest = HORIZON - radius;
+  return lowest - (lowest - APEX) * Math.sin((Math.PI * (p - edgeWidth)) / (1 - 2 * edgeWidth));
 }
 
 // how far along its arc each body is, or null while it is not in the sky;
@@ -22,16 +34,19 @@ export function skyState(hour) {
   };
 }
 
-function draw(body, progress, height) {
+function draw(body, progress, size, view) {
   body.setAttribute('display', progress === null ? 'none' : 'inline');
   if (progress === null) return;
-  const { x, y } = arcPosition(progress, height);
-  body.setAttribute('x', `${x}%`);
-  body.setAttribute('y', `${y}%`);
+  // the drawing keeps its aspect ratio, so narrow screens make it smaller than its box
+  const diameter = size.disc * Math.min((size.width / 100) * view.width, (size.height / 100) * view.height);
+  const radius = (diameter / view.height) * 50;
+  body.setAttribute('x', `${5 + 70 * progress}%`);
+  body.setAttribute('y', `${arcCenter(progress, radius) - size.height / 2}%`);
 }
 
 export function drawSky(doc, hour) {
   const { sun, moon } = skyState(hour);
-  draw(doc.getElementById('pi-sun'), sun, 18);
-  draw(doc.getElementById('pi-moon'), moon, 16);
+  const view = doc.getElementById('pirate-island').getBoundingClientRect();
+  draw(doc.getElementById('pi-sun'), sun, SUN, view);
+  draw(doc.getElementById('pi-moon'), moon, MOON, view);
 }

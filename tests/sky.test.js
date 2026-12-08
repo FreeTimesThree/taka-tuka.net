@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { arcPosition, skyState } from '../src/js/sky.js';
+import { arcCenter, skyState } from '../src/js/sky.js';
 
 const at = (h, m = 0) => skyState(h + m / 60);
 
@@ -27,10 +27,17 @@ describe('skyState', () => {
   });
 });
 
-describe('arcPosition', () => {
-  it('goes from left to right and is highest in the middle', () => {
-    expect(arcPosition(0, 18)).toEqual({ x: 5, y: 33 });
-    expect(arcPosition(0.5, 18)).toEqual({ x: 40, y: 1 });
-    expect(arcPosition(1, 18).x).toBe(75);
-  });
+describe('arcCenter', () => {
+  const horizon = 43;
+  const radius = 9;
+  const edge = 5 / 720;
+
+  it.each([
+    ['fully below the horizon', -edge, horizon + radius],
+    ['half risen', 0, horizon],
+    ['resting on the horizon', edge, horizon - radius],
+    ['highest at noon', 0.5, 10],
+    ['half set', 1, horizon],
+    ['gone', 1 + edge, horizon + radius],
+  ])('is %s', (_, p, center) => expect(arcCenter(p, radius)).toBeCloseTo(center));
 });
