@@ -1,86 +1,86 @@
-# Konzept: Pirateninsel (taka-tuka.net)
+# Concept: Pirate Island (taka-tuka.net)
 
-> **Entwurf.** Dieses Dokument ist aus `src/index.html` rekonstruiert. Es beschreibt, was umgesetzt ist; Geplantes ist als solches gekennzeichnet. Begründungen, verworfene Alternativen und noch nicht umgesetzte Entscheidungen aus der ursprünglichen Diskussion fehlen.
+> **Draft.** This document was reconstructed from `src/index.html`. It describes what is implemented; anything planned is marked as such. Reasoning, rejected alternatives and not-yet-implemented decisions from the original discussion are missing.
 
-## Idee
+## Idea
 
-Eine animierte Pirateninsel als bildschirmfüllender Hintergrund, mit Tag-Nacht-Wechsel, gelegentlich auftauchenden Tieren und einem versteckten Piratenschädel.
+An animated pirate island as a full-screen background, with a day-night cycle, animals showing up now and then, and a hidden pirate skull.
 
-## Technik
+## Technology
 
-- Eine einzige HTML-Datei mit Inline-SVG, CSS und JavaScript, ohne externe Abhängigkeiten.
-- Das Bild (`#pirateninsel`) liegt fixiert hinter `<main>`. Leere Flächen von `<main>` lassen Klicks zum Bild durch.
-- Im Bild reagiert nur die Palme auf Eingaben.
-- Das Bild ist dekorativ (`aria-hidden`).
-- IDs und Klassen im Bild tragen das Präfix `pi-`. Bezeichner und Kommentare sind deutsch.
+- A single HTML file with inline SVG, CSS and JavaScript, without external dependencies.
+- The scene (`#pirate-island`) is fixed behind `<main>`. Empty areas of `<main>` let clicks through to the scene.
+- Only the palm tree reacts to input inside the scene.
+- The scene is decorative (`aria-hidden`).
+- IDs and classes inside the scene have the prefix `pi-`. Everything is written in English.
 
-## Szene
+## Scene
 
-Von hinten nach vorne:
+From back to front:
 
-1. Himmel mit Verlauf: am Horizont weiß, nach oben blauer.
-2. Sonne bzw. Mond, beide hinter dem Wasser.
-3. Meer aus 14 Wellenreihen.
-4. Insel mit Palme und Kokosnüssen, zwischen Reihe 8 und Reihe 9.
+1. Sky with a gradient: white at the horizon, bluer towards the top.
+2. Sun or moon, both behind the water.
+3. Sea made of 14 wave rows.
+4. Island with palm tree and coconuts, between row 8 and row 9.
 
-### Wellen
+### Waves
 
-- Eine Wellenform, als Muster gekachelt (Breite 318, dadurch nahtlose Schleife).
-- Die Reihen bewegen sich abwechselnd nach links und rechts.
-- Tiefenwirkung: Nach vorne werden die Reihen höher und schneller (14,0 s bis 6,3 s je Durchlauf).
-- Zusätzlich leichtes Auf und Ab. Ausnahme ist Reihe 9, direkt vor der Insel.
+- A single wave shape, tiled as a pattern (width 318, which makes the loop seamless).
+- The rows move alternately left and right.
+- Depth effect: towards the front the rows get taller and faster (14.0 s down to 6.3 s per cycle).
+- A slight bobbing on top. The exception is row 9, directly in front of the island.
 
-## Tag und Nacht
+## Day and night
 
-- Maßgeblich ist die lokale Uhrzeit im Browser, aktualisiert wird jede Minute.
-- Sonne von 6 bis 18 Uhr, sonst Mond. Beide wandern im Bogen von links nach rechts.
-- Weiche Dämmerung von 5 bis 7 Uhr und von 17 bis 19 Uhr.
-- Nachts werden Meer, Insel und Tiere zu 65 % Richtung `#031030` abgedunkelt. Himmel und Horizont haben eigene Nachtfarben (`data-nacht`). Sonne und Mond bleiben hell.
-- Zum Testen: `index.html?zeit=21:30`.
+- Based on the local time in the browser, updated every minute.
+- Sun from 6 to 18 h, moon otherwise. Both travel in an arc from left to right.
+- Soft twilight from 5 to 7 h and from 17 to 19 h.
+- At night, sea, island and animals are darkened by 65 % towards `#031030`. Sky and horizon have their own night colors (`data-night`). Sun and moon stay bright.
+- For testing: `index.html?time=21:30`.
 
-## Mond
+## Moon
 
-- Blasse Kraterstruktur: weiche dunkle Flecken (Mondmeere) und kleine Krater mit hellem Rand.
-- Etwas kleiner als die Sonne.
-- Er zeigt die aktuelle Phase, im Browser aus Datum und Uhrzeit berechnet, ohne Bibliothek und ohne Serveranfrage. Die Zeitzone ist dafür nicht nötig, weil die Phase weltweit gleich ist.
-- Eine Näherung mit gleichmäßigem Mondzyklus (29,53 Tage) genügt.
-- **Bei Neumond (etwa ein Tag davor und danach) erscheint ein sehr ausgebleichter Vollmond**, damit der Nachthimmel nicht leer ist.
-- Ausrichtung immer wie auf der Nordhalbkugel.
-- Die Schattengrenze ist weich, am stärksten beim Halbmond. Der Außenrand bleibt scharf.
-- Zum Testen: `index.html?zeit=23:00&datum=2026-12-24`.
+- Pale crater structure: soft dark patches (lunar maria) and small craters with a bright rim.
+- Slightly smaller than the sun.
+- It shows the current phase, calculated in the browser from date and time, without a library or server request. The time zone is not needed, because the phase is the same worldwide.
+- An approximation with a uniform lunar cycle (29.53 days) is good enough.
+- **At new moon (about a day before and after) a very faded full moon is shown**, so that the night sky is not empty.
+- Orientation is always as seen from the northern hemisphere.
+- The terminator is soft, most of all at half moon. The outer edge stays sharp.
+- For testing: `index.html?time=23:00&date=2026-12-24`.
 
-## Tiere
+## Animals
 
-Sie erscheinen in zufälligen Abständen:
+They appear at random intervals:
 
-| Element | Bewegung | Dauer | Pause | Position |
+| Element | Movement | Duration | Pause | Position |
 |---|---|---|---|---|
-| Fisch 1 | Sprung im Bogen | 1,6 s | 4–14 s | zufällig |
-| Fisch 2 | Sprung im Bogen | 1,9 s | 7–22 s | zufällig |
-| Haiflosse 1 | auftauchen, schwimmen, abtauchen | 5 s | 6–20 s | fest |
-| Haiflosse 2 | auftauchen, schwimmen, abtauchen | 6 s | 12–30 s | fest |
-| Hai | flacher Bogen, nur knapp über die Wellen | 3,2 s | 20–45 s | fest |
+| Fish 1 | jump in an arc | 1.6 s | 4–14 s | random |
+| Fish 2 | jump in an arc | 1.9 s | 7–22 s | random |
+| Shark fin 1 | surface, swim, dive | 5 s | 6–20 s | fixed |
+| Shark fin 2 | surface, swim, dive | 6 s | 12–30 s | fixed |
+| Shark | flat arc, only just above the waves | 3.2 s | 20–45 s | fixed |
 
-Hai und vordere Flosse (Haiflosse 2) erscheinen nie gleichzeitig: Zwischen dem Ende des einen und dem Beginn des anderen liegen mindestens 10 Sekunden.
+The shark and the front fin (shark fin 2) never appear at the same time: there are at least 10 seconds between the end of one and the start of the other.
 
-In einem Hintergrund-Tab starten keine neuen Auftritte.
+No new appearances start in a background tab.
 
-Der Hai ist in Seitenansicht gezeichnet, mit offenem Maul und im Bogen gekrümmtem Körper.
+The shark is drawn in side view, with an open mouth and its body curved along the arc.
 
-## Versteckter Pirat
+## Hidden pirate
 
-- Ein Schädel mit Hut ist hinter dem Palmenstamm versteckt.
-- Maus: Hover über der Palme lässt ihn nach rechts hervorrollen, Klick rollt ihn zurück.
-- Touch und Stift: Jedes Antippen wechselt den Zustand.
+- A skull with a hat is hidden behind the palm trunk.
+- Mouse: hovering over the palm tree makes it roll out to the right, a click rolls it back.
+- Touch and pen: every tap toggles the state.
 
-## Barrierefreiheit
+## Accessibility
 
-Bei `prefers-reduced-motion: reduce` stehen die Wellen still, die Tiere erscheinen nicht und der Pirat wechselt ohne Übergang die Position.
+With `prefers-reduced-motion: reduce` the waves stand still, the animals do not appear and the pirate changes position without a transition.
 
-## Offene Punkte
+## Open points
 
-Aus dem Code abgeleitet, noch zu bestätigen:
+Derived from the code, still to be confirmed:
 
-- `<main>` ist leer, der Seiteninhalt ist noch nicht festgelegt.
-- Fische und Haiflossen sind im Code als `PLATZHALTER` markiert.
-- Ist es Absicht, dass Reihe 9 nicht auf und ab wippt?
+- `<main>` is empty, the page content is not decided yet.
+- Fish and shark fins are marked as `PLACEHOLDER` in the code.
+- Is it intentional that row 9 does not bob up and down?
