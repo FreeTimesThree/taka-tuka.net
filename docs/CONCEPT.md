@@ -23,7 +23,3 @@ What is not done or not decided yet. What the website does today is described in
 
 - The things from the chest are small (about 30 px), which makes them hard to tap on a phone.
 - The palm tree and the skull cannot be operated with the keyboard.
-
-## Questions
-
-- Is it intentional that row 9 does not bob up and down?
