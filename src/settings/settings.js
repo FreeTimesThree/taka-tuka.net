@@ -1,0 +1,77 @@
+// The settings dialog behind the "Taka-Tuka" sign: animation, sound, description, date and time.
+// Date and time are written into the URL fragment (#date=...&time=...), which main.js already follows.
+import { currentDate, currentHour } from '../sky/clock.js';
+import { showDialog } from '../shared/dialog.js';
+import { formatDate, fragment, hourOf, minuteOf, stepDay, stepHour, stepMinute } from './time.js';
+
+const about = {
+  name: 'About this website',
+  text: 'A description of this website will follow here.',
+  links: [],
+};
+
+const pad = (n) => String(n).padStart(2, '0');
+
+// `motionQuery` is the system setting "reduce motion"; it only decides the starting value of the animation switch
+export function setupSettings(doc, motionQuery) {
+  const state = { animation: !motionQuery.matches, sound: false };
+  const dialog = doc.getElementById('settings-dialog');
+  const get = (id) => doc.getElementById(id);
+
+  const animation = get('setting-animation');
+  const sound = get('setting-sound');
+
+  // the one flag everything else asks: `reducedMotion.matches`
+  const reducedMotion = { get matches() { return !state.animation; } };
+  const applyAnimation = () => doc.documentElement.classList.toggle('pi-still', !state.animation);
+  applyAnimation();
+  animation.addEventListener('change', () => { state.animation = animation.checked; applyAnimation(); });
+  // no sounds yet: the switch only remembers the choice
+  sound.addEventListener('change', () => { state.sound = sound.checked; });
+
+  const now = () => ({ date: currentDate(location.hash), minutes: Math.round(currentHour(location.hash) * 60) % 1440 });
+  const fixed = () => /(^|[#&])(date|time)=/.test(location.hash);
+
+  function refresh() {
+    const { date, minutes } = now();
+    get('date-value').textContent = formatDate(date);
+    get('hour-value').textContent = pad(hourOf(minutes));
+    get('minute-value').textContent = pad(minuteOf(minutes));
+    get('setting-now').hidden = !fixed();
+  }
+
+  // every step fixes date and time in the URL, main.js moves the sky there
+  const go = (date, minutes) => { location.hash = fragment(date, minutes); refresh(); };
+  const step = (id, change) => get(id).addEventListener('click', () => {
+    const { date, minutes } = now();
+    change(date, minutes);
+  });
+  step('date-prev', (date, minutes) => go(stepDay(date, -1), minutes));
+  step('date-next', (date, minutes) => go(stepDay(date, 1), minutes));
+  step('hour-prev', (date, minutes) => go(date, stepHour(minutes, -1)));
+  step('hour-next', (date, minutes) => go(date, stepHour(minutes, 1)));
+  step('minute-prev', (date, minutes) => go(date, stepMinute(minutes, -1)));
+  step('minute-next', (date, minutes) => go(date, stepMinute(minutes, 1)));
+
+  get('setting-now').addEventListener('click', () => {
+    history.replaceState(null, '', location.pathname + location.search);
+    dispatchEvent(new HashChangeEvent('hashchange'));
+    refresh();
+  });
+  get('setting-about').addEventListener('click', () => showDialog(doc, about));
+  addEventListener('hashchange', refresh);
+  // not modal, so Escape does not close it by itself
+  dialog.addEventListener('keydown', (e) => { if (e.key === 'Escape') dialog.close(); });
+
+  return {
+    reducedMotion,
+    // the sign opens the panel and closes it again
+    toggle() {
+      if (dialog.open) return dialog.close();
+      animation.checked = state.animation;
+      sound.checked = state.sound;
+      refresh();
+      dialog.show();
+    },
+  };
+}

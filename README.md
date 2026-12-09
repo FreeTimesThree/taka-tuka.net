@@ -55,8 +55,8 @@ From back to front:
 - They rise and set at the base line of the top wave row, behind the waves. Within these ten minutes one moves from fully hidden to resting on the horizon and the other the opposite way, so at 6:00 and 18:00 both are half visible.
 - Soft twilight from 5 to 7 h and from 17 to 19 h.
 - At night, sea, island and animals are darkened by 65 % towards `#031030`. Sky and horizon have their own night colors (`data-night`). Sun and moon stay bright.
-- With `#time=` or `#date=` the sky moves from the real time to the requested one in 3 seconds when the page loads: sun, moon, darkness and moon phase. It only moves forward, at most one day and one lunar cycle. With reduced motion it jumps straight there.
-- Time and date are in the URL fragment, so changing them does not reload the page: the sky moves on from what it currently shows. Removing them leads back to the real time.
+- With `#time=` or `#date=` the sky moves from the real time to the requested one when the page loads: sun, moon, darkness and moon phase. It takes the shorter way round the day and the lunar cycle, at most 3 seconds, a quarter of an hour takes half a second. Without animation it jumps straight there.
+- Time and date are in the URL fragment, so changing them does not reload the page: the sky moves on from what it currently shows. Removing them leads back to the real time. The settings dialog writes them too (see below).
 
 ### Moon
 
@@ -111,9 +111,20 @@ The treasure chest on the island is the menu of the website.
 
 The entries are in `src/treasure/projects.js`, the drawings in `src/treasure/things.svg`.
 
-### Sign "free × 3"
+### Sign "Taka-Tuka" and the settings
 
-A wooden sign nailed to the palm trunk stands for the organisation freetimesthree. A click opens a dialog that explains the three "free" (free and open source, free of tracking, free of ads) and links to https://codeberg.org/freetimesthree.
+A wooden sign nailed to the palm trunk opens the settings (`src/settings/`), a click on the sign closes them again. The settings are a slightly transparent panel at the bottom right, above the legal links, without a backdrop: the scene stays visible and usable, so changes of date and time can be watched. Escape or the × closes it. The sign is a real button, so it works with keyboard and screen reader.
+
+| Setting | Effect |
+|---|---|
+| About this website | Opens a dialog with the description (the text is still a placeholder). |
+| Animation | Switches waves, animals, the rolling skull, the footer links and the movement of the sky and the things from the chest off or on. It starts off if the system asks for reduced motion. |
+| Sound | Remembers the choice, off by default. There are no sounds yet. |
+| Date `←` `→` | One day back or forward. |
+| Time `←` `→` and `←` `→` | One hour, and to the previous or next quarter of an hour (:00, :15, :30, :45; after :45 the hour moves on). Hours wrap around midnight without changing the day. |
+| Reset to now | Only shown while date or time are fixed. |
+
+Date and time are written into the URL fragment, exactly like `#date=...&time=...` in the section above, so a fixed moment can be shared as a link. Nothing is stored: after a reload everything is back to its start values.
 
 The sign is lettered in Short Stack (SIL Open Font License). The font file is part of the site, nothing is loaded from Google.
 
@@ -131,9 +142,9 @@ The sign is lettered in Short Stack (SIL Open Font License). The font file is pa
 
 ## Accessibility
 
-With `prefers-reduced-motion: reduce` the waves and footer links stand still, the animals do not appear, the pirate changes position without a transition and the things from the chest appear without moving. The glow is a slow fade and stays.
+With `prefers-reduced-motion: reduce` the animation switch in the settings starts off, and then the waves and footer links stand still, the animals do not appear, the pirate changes position without a transition and the things from the chest appear without moving. The glow is a slow fade and stays, also with the animation switched off.
 
-The scene is hidden from screen readers. Chest, things and sign therefore have real buttons, usable with the keyboard, with a name for screen readers.
+The scene is hidden from screen readers. Chest, things and sign (settings) therefore have real buttons, usable with the keyboard, with a name for screen readers.
 
 ## License
 

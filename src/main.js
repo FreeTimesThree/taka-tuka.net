@@ -5,6 +5,7 @@ import { drawMoon, moonPhase } from './sky/moon.js';
 import { setupPirate } from './pirate/pirate.js';
 import { setupGlow } from './shared/glow.js';
 import { setupDialog } from './shared/dialog.js';
+import { setupSettings } from './settings/settings.js';
 import { setupSign } from './sign/sign.js';
 import { drawSky } from './sky/sky.js';
 import { playTransition } from './sky/transition.js';
@@ -29,7 +30,9 @@ const moment = (hash, now = new Date()) => ({
   phase: moonPhase(currentDate(hash, now)),
 });
 
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+// the animation switch in the settings (it starts off if the system asks for reduced motion)
+const settings = setupSettings(document, matchMedia('(prefers-reduced-motion: reduce)'));
+const reducedMotion = settings.reducedMotion;
 const now = new Date();
 let stop = playTransition(moment('', now), moment(location.hash, now), render, reducedMotion);
 const catchUp = () => {
@@ -46,6 +49,6 @@ addEventListener('resize', () => render(shown));
 startAnimals(document, reducedMotion);
 setupPirate(document);
 setupTreasure(document, reducedMotion);
-setupSign(document);
+setupSign(document, settings.toggle);
 setupDialog(document);
 setupGlow(document);

@@ -5,4 +5,4 @@
     @keyframes pi-left  { to { transform: translateX(-318px); } }
     @keyframes pi-right { to { transform: translateX(318px); } }
     @keyframes pi-bob    { from { transform: translateY(-1.5px); } to { transform: translateY(2px); } }
-    @media (prefers-reduced-motion: reduce) { .pi-l, .pi-r, .pi-bob { animation: none; } }
+    .pi-still .pi-l, .pi-still .pi-r, .pi-still .pi-bob { animation: none; }

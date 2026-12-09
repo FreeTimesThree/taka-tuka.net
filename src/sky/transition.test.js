@@ -5,8 +5,13 @@ describe('between', () => {
   const from = { hour: 22, phase: 0.9 };
   const to = { hour: 2, phase: 0.1 };
 
-  it('moves forward across midnight and new moon', () => {
+  it('crosses midnight and new moon the short way', () => {
     const middle = between(from, to, 0.5);
+    expect(middle.hour).toBeCloseTo(0);
+    expect(middle.phase).toBeCloseTo(0);
+  });
+  it('moves backward if that is shorter', () => {
+    const middle = between({ hour: 1, phase: 0.1 }, { hour: 23, phase: 0.9 }, 0.5);
     expect(middle.hour).toBeCloseTo(0);
     expect(middle.phase).toBeCloseTo(0);
   });

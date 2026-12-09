@@ -1,5 +1,5 @@
   /* palm, sign and chest light up in gold (by day) or orange (at night), three times each after 5, 20 and 40 seconds.
-     The color is set by main.js. Slow fades, so they stay on with prefers-reduced-motion. */
+     The color is set by main.js. Slow fades, so they also stay with the animation switched off. */
   #pi-palm, #pi-chest, #pi-sign {
     --pi-size: 5px;
     animation: pi-pulse 1.8s ease-in-out 5s 3, pi-pulse 1.8s ease-in-out 20s 3, pi-pulse 1.8s ease-in-out 40s 3;
