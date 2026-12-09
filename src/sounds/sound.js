@@ -115,7 +115,13 @@ export function createSound(doc) {
   function setEnabled(on) {
     enabled = on;
     if (on) {
-      if (!AudioContext) return;
+      if (!AudioContext) {
+        return;
+      }
+      // on an iPhone, sound counts as "playback" and is not muted by the silent switch (Safari 16.4 and later)
+      if (navigator.audioSession) {
+        navigator.audioSession.type = 'playback';
+      }
       if (!context) {
         context = new AudioContext();
         master = context.createGain();
@@ -139,13 +145,21 @@ export function createSound(doc) {
     darkness = value;
     if (!context) return;
     levels();
-    if (enabled && value > 0.02) startAmbient();
+    if (enabled && value > 0.02) {
+      startAmbient();
+    }
   }
 
   doc.addEventListener('visibilitychange', () => {
-    if (!context || !enabled) return;
-    if (doc.hidden) context.suspend();
-    else context.resume();
+    if (!context || !enabled) {
+      return;
+    }
+    if (doc.hidden) {
+      context.suspend();
+    }
+    else {
+      context.resume();
+    }
   });
 
   return { setEnabled, setDarkness, play, click };
