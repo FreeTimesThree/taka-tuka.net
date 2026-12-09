@@ -75,13 +75,13 @@ export function setupSettings(doc, motionQuery, sound) {
   get('setting-about').addEventListener('click', () => showDialog(doc, about));
   addEventListener('hashchange', refresh);
   // not modal, so Escape does not close it by itself
-  dialog.addEventListener('keydown', (e) => { if (e.key === 'Escape') dialog.close(); });
+  dialog.addEventListener('keydown', (e) => { if (e.key === 'Escape') { dialog.close(); } });
 
   return {
     reducedMotion,
     // the sign opens the panel and closes it again
     toggle() {
-      if (dialog.open) return dialog.close();
+      if (dialog.open) { return dialog.close(); }
       animation.checked = state.animation;
       soundSwitch.checked = state.sound;
       refresh();

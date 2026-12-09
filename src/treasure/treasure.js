@@ -55,7 +55,7 @@ export function setupTreasure(doc, reducedMotion, sound) {
   function settle({ group, button }) {
     group.setAttribute('display', open ? 'inline' : 'none');
     button.hidden = !open;
-    if (open) cover(button, group, 36);
+    if (open) { cover(button, group, 36); }
   }
 
   // the thing with the longest way goes first
@@ -83,7 +83,7 @@ export function setupTreasure(doc, reducedMotion, sound) {
 
   function placeButtons() {
     cover(chestButton, chest, 48);
-    for (const { group, button } of things) if (!button.hidden) cover(button, group, 36);
+    for (const { group, button } of things) { if (!button.hidden) { cover(button, group, 36); } }
   }
 
   chestButton.addEventListener('click', () => {

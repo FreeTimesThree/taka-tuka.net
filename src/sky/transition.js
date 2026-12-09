@@ -18,7 +18,7 @@ const length = (from, to) =>
 
 // state at progress t (0..1) between two { hour, phase } states
 export function between(from, to, t) {
-  if (t >= 1) return to;
+  if (t >= 1) { return to; }
   return {
     hour: along(from.hour, to.hour, 24, ease(t)),
     phase: along(from.phase, to.phase, 1, ease(t)),
@@ -38,7 +38,7 @@ export function playTransition(from, to, render, reducedMotion) {
     start ??= now;
     const t = Math.min(1, (now - start) / duration);
     render(between(from, to, t));
-    if (t < 1) frame = requestAnimationFrame(step);
+    if (t < 1) { frame = requestAnimationFrame(step); }
   };
   frame = requestAnimationFrame(step);
   return () => cancelAnimationFrame(frame);

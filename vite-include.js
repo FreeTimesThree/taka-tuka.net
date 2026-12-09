@@ -16,7 +16,7 @@ export default function include() {
     transformIndexHtml: { order: 'pre', handler: includeFragments },
     // Vite does not know that index.html depends on the fragments
     handleHotUpdate({ file, server }) {
-      if (!file.startsWith(SOURCE) || !/\.(svg|css)$/.test(file)) return;
+      if (!file.startsWith(SOURCE) || !/\.(svg|css)$/.test(file)) { return; }
       server.ws.send({ type: 'full-reload' });
       return [];
     },

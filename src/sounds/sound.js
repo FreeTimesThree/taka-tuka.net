@@ -48,14 +48,14 @@ export function createSound(doc) {
 
   function levels() {
     const now = ambient(darkness);
-    for (const [name, gain] of loops) fade(gain, now[name] * LEVEL[name]);
+    for (const [name, gain] of loops) { fade(gain, now[name] * LEVEL[name]); }
   }
 
   async function loop(name) {
-    if (started.has(name)) return;
+    if (started.has(name)) { return; }
     started.add(name);
     const buffer = await load(name);
-    if (!buffer) return started.delete(name);
+    if (!buffer) { return started.delete(name); }
     const gain = context.createGain();
     gain.gain.value = 0;
     const source = context.createBufferSource();
@@ -74,7 +74,7 @@ export function createSound(doc) {
 
   function play(name, { gain = 1, delay = 0 } = {}) {
     const buffer = ready.get(name);
-    if (!enabled || !buffer) return;
+    if (!enabled || !buffer) { return; }
     const source = context.createBufferSource();
     source.buffer = buffer;
     source.playbackRate.value = 1 + (Math.random() * 2 - 1) * VARIATION;
@@ -87,7 +87,7 @@ export function createSound(doc) {
   // a seagull now and then, only by day
   function scheduleGull(first) {
     clearTimeout(gullTimer);
-    if (!enabled) return;
+    if (!enabled) { return; }
     gullTimer = setTimeout(async () => {
       if (enabled && darkness < 0.7 && !doc.hidden) {
         await load('seagull');
@@ -99,7 +99,7 @@ export function createSound(doc) {
 
   // a short tick for the buttons, made on the spot instead of loaded
   function click() {
-    if (!enabled) return;
+    if (!enabled) { return; }
     const start = context.currentTime;
     const tone = context.createOscillator();
     const volume = context.createGain();
@@ -136,14 +136,14 @@ export function createSound(doc) {
       clearTimeout(gullTimer);
       fade(master, 0);
       // a silent context costs nothing
-      setTimeout(() => { if (!enabled) context.suspend(); }, 2000);
+      setTimeout(() => { if (!enabled) { context.suspend(); } }, 2000);
     }
   }
 
   // by day or by night: how dark the scene is, 0..1
   function setDarkness(value) {
     darkness = value;
-    if (!context) return;
+    if (!context) { return; }
     levels();
     if (enabled && value > 0.02) {
       startAmbient();

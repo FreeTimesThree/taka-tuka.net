@@ -15,7 +15,7 @@ const MOON = { width: 20, height: 16, disc: 0.88 };
 export function arcCenter(p, radius) {
   const edgeWidth = OVERLAP / (12 * 60);
   const edge = Math.min(p, 1 - p); // distance to the nearer end, negative beyond it
-  if (edge < edgeWidth) return HORIZON - radius * (edge / edgeWidth);
+  if (edge < edgeWidth) { return HORIZON - radius * (edge / edgeWidth); }
   const lowest = HORIZON - radius;
   return lowest - (lowest - APEX) * Math.sin((Math.PI * (p - edgeWidth)) / (1 - 2 * edgeWidth));
 }
@@ -36,7 +36,7 @@ export function skyState(hour) {
 
 function draw(body, progress, size, view) {
   body.setAttribute('display', progress === null ? 'none' : 'inline');
-  if (progress === null) return;
+  if (progress === null) { return; }
   // the drawing keeps its aspect ratio, so narrow screens make it smaller than its box
   const diameter = size.disc * Math.min((size.width / 100) * view.width, (size.height / 100) * view.height);
   const radius = (diameter / view.height) * 50;

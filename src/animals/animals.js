@@ -30,14 +30,14 @@ export function createScheduler(doc, reducedMotion, sound) {
     const animal = doc.getElementById(id);
     const wait = () => setTimeout(appear, 1000 * (minPause + Math.random() * (maxPause - minPause)));
     function appear() {
-      if (reducedMotion.matches || doc.hidden) return wait();
+      if (reducedMotion.matches || doc.hidden) { return wait(); }
       if (bigShark) {
         const remaining = sharkFreeAt - Date.now();
-        if (remaining > 0) return setTimeout(appear, remaining);
+        if (remaining > 0) { return setTimeout(appear, remaining); }
         sharkFreeAt = Date.now() + duration + 1000 * SHARK_GAP;
       }
-      if (roams) animal.setAttribute('x', `${5 + Math.random() * 60}%`);
-      for (const [name, at, gain] of cues) setTimeout(() => sound?.play(name, { gain }), at * duration);
+      if (roams) { animal.setAttribute('x', `${5 + Math.random() * 60}%`); }
+      for (const [name, at, gain] of cues) { setTimeout(() => sound?.play(name, { gain }), at * duration); }
       animal.firstElementChild.animate(frames, { duration }).onfinish = wait;
     }
     wait();

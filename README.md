@@ -13,6 +13,7 @@ nvm install      # Node version from .nvmrc
 pnpm install
 pnpm dev         # dev server
 pnpm test        # tests
+pnpm lint        # style check (braces after if, for, ...); `pnpm lint --fix` repairs it
 pnpm build       # production build in dist/
 ```
 

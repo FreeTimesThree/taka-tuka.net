@@ -34,7 +34,7 @@ function licenseText(folder) {
 
 // runtime dependencies including their own dependencies; there are none so far
 function packages() {
-  if (Object.keys(JSON.parse(read('package.json')).dependencies ?? {}).length === 0) return [];
+  if (Object.keys(JSON.parse(read('package.json')).dependencies ?? {}).length === 0) { return []; }
   const list = JSON.parse(execFileSync('pnpm', ['licenses', 'list', '--json', '--prod'], { cwd: ROOT, encoding: 'utf8' }));
   return Object.entries(list).flatMap(([license, found]) =>
     found.map(({ name, paths }) => entry(name, license, paths.map(licenseText).join('\n\n'))),

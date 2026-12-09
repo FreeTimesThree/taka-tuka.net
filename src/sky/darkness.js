@@ -17,10 +17,10 @@ export function darkness(hour) {
 export function collectColors(scene) {
   const colors = [];
   scene.querySelectorAll('[fill], [stroke], [stop-color]').forEach((el) => {
-    if (el.closest('#pi-sun, #pi-moon')) return;
+    if (el.closest('#pi-sun, #pi-moon')) { return; }
     for (const attr of ['fill', 'stroke', 'stop-color']) {
       const value = el.getAttribute(attr);
-      if (!value || !value.startsWith('#')) continue;
+      if (!value || !value.startsWith('#')) { continue; }
       const target = el.dataset.night;
       colors.push({ el, attr, day: toRgb(value), night: toRgb(target || NIGHT), max: target ? 1 : STRENGTH });
     }

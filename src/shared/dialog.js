@@ -26,6 +26,6 @@ export function setupDialog(doc) {
   const dialog = doc.getElementById('info-dialog');
   // a click beside the dialog closes it
   dialog.addEventListener('click', (e) => {
-    if (e.target === dialog) dialog.close();
+    if (e.target === dialog) { dialog.close(); }
   });
 }

@@ -2,6 +2,6 @@
 // the first click on something clickable switches it off for good.
 export function setupGlow(doc) {
   doc.addEventListener('click', (event) => {
-    if (event.target.closest?.('.overlay, #pi-palm, #pi-pirate')) doc.documentElement.classList.add('pi-found');
+    if (event.target.closest?.('.overlay, #pi-palm, #pi-pirate')) { doc.documentElement.classList.add('pi-found'); }
   }, { capture: true });
 }
