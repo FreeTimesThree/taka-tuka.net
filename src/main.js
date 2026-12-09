@@ -2,6 +2,7 @@ import { startAnimals } from './animals/animals.js';
 import { currentDate, currentHour } from './sky/clock.js';
 import { applyDarkness, collectColors, darkness, glowColor } from './sky/darkness.js';
 import { drawMoon, moonPhase } from './sky/moon.js';
+import { createSound } from './sounds/sound.js';
 import { setupPirate } from './pirate/pirate.js';
 import { setupGlow } from './shared/glow.js';
 import { setupDialog } from './shared/dialog.js';
@@ -14,6 +15,7 @@ import { setupTreasure } from './treasure/treasure.js';
 const colors = collectColors(document.getElementById('pirate-island'));
 
 let shown; // the state on screen
+const sound = createSound(document);
 
 function render(state) {
   const { hour, phase } = state;
@@ -21,6 +23,7 @@ function render(state) {
   drawSky(document, hour);
   drawMoon(document, phase);
   applyDarkness(colors, darkness(hour));
+  sound.setDarkness(darkness(hour));
   document.documentElement.style.setProperty('--pi-glow', glowColor(darkness(hour)));
 }
 
@@ -31,7 +34,7 @@ const moment = (hash, now = new Date()) => ({
 });
 
 // the animation switch in the settings (it starts off if the system asks for reduced motion)
-const settings = setupSettings(document, matchMedia('(prefers-reduced-motion: reduce)'));
+const settings = setupSettings(document, matchMedia('(prefers-reduced-motion: reduce)'), sound);
 const reducedMotion = settings.reducedMotion;
 const now = new Date();
 let stop = playTransition(moment('', now), moment(location.hash, now), render, reducedMotion);
@@ -46,9 +49,12 @@ addEventListener('pageshow', (event) => { if (event.persisted) catchUp(); });
 setInterval(() => render(moment(location.hash)), 60_000);
 // rising and setting depend on the shape of the window
 addEventListener('resize', () => render(shown));
-startAnimals(document, reducedMotion);
-setupPirate(document);
-setupTreasure(document, reducedMotion);
-setupSign(document, settings.toggle);
+startAnimals(document, reducedMotion, sound);
+setupPirate(document, sound);
+setupTreasure(document, reducedMotion, sound);
+setupSign(document, () => {
+  sound.play('wood_knock');
+  settings.toggle();
+});
 setupDialog(document);
 setupGlow(document);

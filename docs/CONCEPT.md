@@ -9,10 +9,12 @@ What is not done or not decided yet. What the website does today is described in
 
 ## Sound
 
-- Add sounds, for example waves, seagulls, the chest, coins and splashes.
-- The sound switch in the settings exists, but has no effect yet; it is off by default.
-- Sound files are served by the site itself, preferably CC0. Note link, author and license of each and add them to the licenses page.
-- Sources: https://freesound.org/ (filter CC0), https://kenney.nl/assets/category:Audio, https://opengameart.org/ (check the license of each entry).
+- The sound levels in `src/sounds/sound.js` are first guesses and have to be tuned by ear.
+- On an iPhone the silent switch may mute Web Audio. To be tested on a real device.
+- The waves loop has a seam where the file ends. Listen to it; if it is audible, cross-fade the end into the start (ffmpeg).
+- `cricket.mp3` has 192 kbps, the other files 96 kbps; re-encoding it would save about 250 KB.
+- Whether the sound choice is remembered between visits is open (see Questions).
+- The changes of `fin.mp3` and `splash.mp3` in `attribution.js` ("Shortened and converted to MP3.") are assumed. CC BY asks for the true ones.
 
 ## Looks
 

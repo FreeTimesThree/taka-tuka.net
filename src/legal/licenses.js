@@ -2,6 +2,7 @@
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { attribution, LICENSES } from '../sounds/attribution.js';
 
 const ROOT = join(import.meta.dirname, '../..');
 
@@ -14,6 +15,15 @@ const manifest = (name) => JSON.parse(read(`node_modules/${name}/package.json`))
 
 const entry = (name, license, text) =>
   `<h3>${escape(name)}</h3>\n<details><summary>${escape(license)}</summary><pre>${escape(text.trim())}</pre></details>`;
+
+// the sounds, with the credit their licenses ask for
+function sounds() {
+  const items = attribution.map(({ file, title, author, url, license, changes }) => {
+    const { name, url: licenseUrl } = LICENSES[license];
+    return `<li><strong>${escape(title)}</strong> by ${escape(author)} – <a href="${url}">${url}</a> – License: <a href="${licenseUrl}">${escape(name)}</a>${changes ? ` – ${escape(changes)}` : ''} <small>(${file})</small></li>`;
+  });
+  return ['<h3>Sounds from Freesound</h3>', `<ul>\n${items.join('\n')}\n</ul>`];
+}
 
 function licenseText(folder) {
   return readdirSync(folder)
@@ -42,6 +52,7 @@ export function licensesHtml() {
     `<details><summary>GPL-3.0-or-later</summary><pre>${escape(read('LICENSE').trim())}</pre></details>`,
     '<h2>Delivered with the website</h2>',
     ...ASSETS.map(({ name, license, file }) => entry(name, license, read(file))),
+    ...sounds(),
     ...packages(),
     '<h2>Used to build and test it</h2>',
     '<p>These tools are not part of the delivered website.</p>',

@@ -25,7 +25,7 @@ export function fall([x, y, tilt]) {
   ];
 }
 
-export function setupTreasure(doc, reducedMotion) {
+export function setupTreasure(doc, reducedMotion, sound) {
   const nav = doc.getElementById('treasure');
   const chestButton = doc.getElementById('treasure-chest');
   const chest = doc.getElementById('pi-chest');
@@ -88,6 +88,8 @@ export function setupTreasure(doc, reducedMotion) {
 
   chestButton.addEventListener('click', () => {
     open = !open;
+    sound?.play(open ? 'wood_creak' : 'wood_close');
+    sound?.play(open ? 'treasure_out' : 'treasure_in', { delay: open ? 0.4 : 0.1 });
     chestButton.setAttribute('aria-expanded', String(open));
     doc.getElementById('pi-chest-closed').setAttribute('display', open ? 'none' : 'inline');
     doc.getElementById('pi-chest-open').setAttribute('display', open ? 'inline' : 'none');

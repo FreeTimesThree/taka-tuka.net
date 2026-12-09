@@ -22,10 +22,11 @@ const arc = [
 // shark and front fin keep their distance: this many seconds after the other one has finished
 export const SHARK_GAP = 10;
 
-export function createScheduler(doc, reducedMotion) {
+// `sound` is optional; an animal can have `cues`: [name, share of its time, volume] for sounds while it moves
+export function createScheduler(doc, reducedMotion, sound) {
   let sharkFreeAt = 0;
 
-  return function nowAndThen(id, frames, duration, minPause, maxPause, { roams = false, bigShark = false } = {}) {
+  return function nowAndThen(id, frames, duration, minPause, maxPause, { roams = false, bigShark = false, cues = [] } = {}) {
     const animal = doc.getElementById(id);
     const wait = () => setTimeout(appear, 1000 * (minPause + Math.random() * (maxPause - minPause)));
     function appear() {
@@ -36,17 +37,20 @@ export function createScheduler(doc, reducedMotion) {
         sharkFreeAt = Date.now() + duration + 1000 * SHARK_GAP;
       }
       if (roams) animal.setAttribute('x', `${5 + Math.random() * 60}%`);
+      for (const [name, at, gain] of cues) setTimeout(() => sound?.play(name, { gain }), at * duration);
       animal.firstElementChild.animate(frames, { duration }).onfinish = wait;
     }
     wait();
   };
 }
 
-export function startAnimals(doc, reducedMotion) {
-  const nowAndThen = createScheduler(doc, reducedMotion);
-  nowAndThen('pi-fish1', jump, 1600, 4, 14, { roams: true });
-  nowAndThen('pi-fish2', jump, 1900, 7, 22, { roams: true });
-  nowAndThen('pi-fin1', swim, 5000, 6, 20);
-  nowAndThen('pi-fin2', swim, 6000, 12, 30, { bigShark: true });
-  nowAndThen('pi-shark', arc, 3200, 20, 45, { bigShark: true });
+export function startAnimals(doc, reducedMotion, sound) {
+  const nowAndThen = createScheduler(doc, reducedMotion, sound);
+  // a fish splashes where it leaves the water and where it comes back
+  const splashes = [['splash', 0.12, 0.6], ['splash', 0.86, 1]];
+  nowAndThen('pi-fish1', jump, 1600, 4, 14, { roams: true, cues: splashes });
+  nowAndThen('pi-fish2', jump, 1900, 7, 22, { roams: true, cues: splashes });
+  nowAndThen('pi-fin1', swim, 5000, 6, 20, { cues: [['fin', 0.05]] });
+  nowAndThen('pi-fin2', swim, 6000, 12, 30, { bigShark: true, cues: [['fin', 0.05]] });
+  nowAndThen('pi-shark', arc, 3200, 20, 45, { bigShark: true, cues: [['shark_splash', 0.05, 0.6], ['shark_splash', 0.9]] });
 }

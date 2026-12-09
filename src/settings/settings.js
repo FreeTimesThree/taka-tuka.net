@@ -27,21 +27,20 @@ const about = {
 const pad = (n) => String(n).padStart(2, '0');
 
 // `motionQuery` is the system setting "reduce motion"; it only decides the starting value of the animation switch
-export function setupSettings(doc, motionQuery) {
+export function setupSettings(doc, motionQuery, sound) {
   const state = { animation: !motionQuery.matches, sound: false };
   const dialog = doc.getElementById('settings-dialog');
   const get = (id) => doc.getElementById(id);
 
   const animation = get('setting-animation');
-  const sound = get('setting-sound');
+  const soundSwitch = get('setting-sound');
 
   // the one flag everything else asks: `reducedMotion.matches`
   const reducedMotion = { get matches() { return !state.animation; } };
   const applyAnimation = () => doc.documentElement.classList.toggle('pi-still', !state.animation);
   applyAnimation();
   animation.addEventListener('change', () => { state.animation = animation.checked; applyAnimation(); });
-  // no sounds yet: the switch only remembers the choice
-  sound.addEventListener('change', () => { state.sound = sound.checked; });
+  soundSwitch.addEventListener('change', () => { state.sound = soundSwitch.checked; sound.setEnabled(state.sound); });
 
   const now = () => ({ date: currentDate(location.hash), minutes: Math.round(currentHour(location.hash) * 60) % 1440 });
   const fixed = () => /(^|[#&])(date|time)=/.test(location.hash);
@@ -57,6 +56,7 @@ export function setupSettings(doc, motionQuery) {
   // every step fixes date and time in the URL, main.js moves the sky there
   const go = (date, minutes) => { location.hash = fragment(date, minutes); refresh(); };
   const step = (id, change) => get(id).addEventListener('click', () => {
+    sound.click();
     const { date, minutes } = now();
     change(date, minutes);
   });
@@ -83,7 +83,7 @@ export function setupSettings(doc, motionQuery) {
     toggle() {
       if (dialog.open) return dialog.close();
       animation.checked = state.animation;
-      sound.checked = state.sound;
+      soundSwitch.checked = state.sound;
       refresh();
       dialog.show();
     },

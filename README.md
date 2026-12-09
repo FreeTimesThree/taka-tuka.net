@@ -119,7 +119,7 @@ A wooden sign nailed to the palm trunk opens the settings (`src/settings/`), a c
 |---|---|
 | About this website | Opens a dialog about the island and the idea behind the site. Text: `about` in `src/settings/settings.js`; a blank line starts a paragraph, a single line break is kept. |
 | Animation | Switches waves, animals, the rolling skull, the footer links and the movement of the sky and the things from the chest off or on. It starts off if the system asks for reduced motion. |
-| Sound | Remembers the choice, off by default. There are no sounds yet. |
+| Sound | Switches the sounds on, off by default (see Sound below). |
 | Date `←` `→` | One day back or forward. |
 | Time `←` `→` and `←` `→` | One hour, and to the previous or next quarter of an hour (:00, :15, :30, :45; after :45 the hour moves on). Hours wrap around midnight without changing the day. |
 | Reset to now | Only shown while date or time are fixed. |
@@ -127,6 +127,26 @@ A wooden sign nailed to the palm trunk opens the settings (`src/settings/`), a c
 Date and time are written into the URL fragment, exactly like `#date=...&time=...` in the section above, so a fixed moment can be shared as a link. Nothing is stored: after a reload everything is back to its start values.
 
 The sign is lettered in Short Stack (SIL Open Font License). The font file is part of the site, nothing is loaded from Google.
+
+### Sound
+
+Off by default. Nothing is loaded before the Sound switch in the settings is turned on, and the choice is not stored. The sounds are in `src/sounds/`, played with the Web Audio API (`src/sounds/sound.js`); `src/sounds/attribution.js` lists who made them and fills the licenses page.
+
+| Sound | When |
+|---|---|
+| Waves (`sea`) | Always, quieter at night so that the crickets can be heard |
+| Crickets (`cricket`) | Fade in as it gets dark, only loaded then |
+| Seagull (`seagull`) | Now and then by day, only loaded then |
+| Splash (`splash`) | A fish leaves the water and comes back |
+| Water whoosh (`fin`) | A shark fin appears |
+| Big splash (`shark_splash`) | The shark jumps |
+| Rustling (`leaf_rustle`) | A click on the palm tree, the skull rolls out or back |
+| Creaking (`wood_creak`, `wood_close`) | The chest opens or closes |
+| Coins (`treasure_out`, `treasure_in`) | The things fall out of the chest or back in |
+| Knock (`wood_knock`) | A click on the sign |
+| Tick | The arrows for date and time; made in the browser, not a file |
+
+How loud each sound is (`LEVEL` in `sound.js`) is set by ear, because the recordings differ a lot. Short sounds change their pitch a little on every play, so they do not repeat exactly. When the tab is hidden the sound stops. A new sound needs a file in `src/sounds/`, an entry in `attribution.js` and a `LEVEL`; a test checks that all three fit together.
 
 ### Hidden pirate
 
