@@ -1,8 +1,9 @@
 import { startAnimals } from './animals/animals.js';
 import { currentDate, currentHour } from './sky/clock.js';
-import { applyDarkness, collectColors, darkness } from './sky/darkness.js';
+import { applyDarkness, collectColors, darkness, glowColor } from './sky/darkness.js';
 import { drawMoon, moonPhase } from './sky/moon.js';
 import { setupPirate } from './pirate/pirate.js';
+import { setupGlow } from './shared/glow.js';
 import { setupDialog } from './shared/dialog.js';
 import { setupSign } from './sign/sign.js';
 import { drawSky } from './sky/sky.js';
@@ -19,6 +20,7 @@ function render(state) {
   drawSky(document, hour);
   drawMoon(document, phase);
   applyDarkness(colors, darkness(hour));
+  document.documentElement.style.setProperty('--pi-glow', glowColor(darkness(hour)));
 }
 
 // the moment to show; `hash` can override time and date
@@ -42,3 +44,4 @@ setupPirate(document);
 setupTreasure(document, reducedMotion);
 setupSign(document);
 setupDialog(document);
+setupGlow(document);

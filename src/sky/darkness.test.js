@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
-import { applyDarkness, blend, collectColors, darkness, toHex, toRgb } from './darkness.js';
+import { applyDarkness, blend, collectColors, darkness, glowColor, toHex, toRgb } from './darkness.js';
 
 describe('darkness', () => {
   it.each([[12, 0], [7, 0], [17, 0], [6, 0.5], [18, 0.5], [5, 1], [19, 1], [0, 1]])(
@@ -40,5 +40,12 @@ describe('scene colors', () => {
     applyDarkness(colors, 1);
     applyDarkness(colors, 0);
     expect(fill('sea')).toBe('#ffffff');
+  });
+});
+
+describe('glow color', () => {
+  it('is gold by day and orange at night', () => {
+    expect(glowColor(0)).toBe('#ffc800');
+    expect(glowColor(1)).toBe('#ff6a00');
   });
 });

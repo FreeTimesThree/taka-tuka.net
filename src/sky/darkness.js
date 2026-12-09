@@ -33,3 +33,9 @@ export function applyDarkness(colors, amount) {
     el.setAttribute(attr, toHex(blend(day, night, amount * max)));
   }
 }
+
+const GOLD = toRgb('#ffc800');   // glow of clickable things by day
+const ORANGE = toRgb('#ff6a00'); // and at night
+
+// glow color for the given darkness
+export const glowColor = (amount) => toHex(blend(GOLD, ORANGE, amount));

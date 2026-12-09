@@ -88,6 +88,8 @@ The shark is drawn in side view, with an open mouth and its body curved along th
 
 ## Things to click
 
+To show that the scene is clickable, the palm tree, the sign and the chest light up three times each, 5, 20 and 40 seconds after loading, and then never again. The first click on something clickable (palm, skull, sign, chest, things) switches the glow off at once (`src/shared/glow.js`). The glow is gold by day and orange at night (`glowColor` in `src/sky/darkness.js`, set as a CSS variable by `main.js`, styles in `src/shared/glow.css`). The things from the chest do not glow; whoever opens the chest will find out.
+
 ### Treasure chest
 
 The treasure chest on the island is the menu of the website.
@@ -129,7 +131,7 @@ The sign is lettered in Short Stack (SIL Open Font License). The font file is pa
 
 ## Accessibility
 
-With `prefers-reduced-motion: reduce` the waves and footer links stand still, the animals do not appear, the pirate changes position without a transition and the things from the chest appear without moving.
+With `prefers-reduced-motion: reduce` the waves and footer links stand still, the animals do not appear, the pirate changes position without a transition and the things from the chest appear without moving. The glow is a slow fade and stays.
 
 The scene is hidden from screen readers. Chest, things and sign therefore have real buttons, usable with the keyboard, with a name for screen readers.
 

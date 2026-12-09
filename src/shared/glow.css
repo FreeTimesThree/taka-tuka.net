@@ -1,0 +1,14 @@
+  /* palm, sign and chest light up in gold (by day) or orange (at night), three times each after 5, 20 and 40 seconds.
+     The color is set by main.js. Slow fades, so they stay on with prefers-reduced-motion. */
+  #pi-palm, #pi-chest, #pi-sign {
+    --pi-size: 5px;
+    animation: pi-pulse 1.8s ease-in-out 5s 3, pi-pulse 1.8s ease-in-out 20s 3, pi-pulse 1.8s ease-in-out 40s 3;
+  }
+  /* the palm is scaled down, so its blur has to be larger */
+  #pi-palm { --pi-size: 14px; }
+  /* the first click on something clickable ends it */
+  .pi-found #pi-palm, .pi-found #pi-chest, .pi-found #pi-sign { animation: none; }
+  @keyframes pi-pulse {
+    0%, 100% { filter: drop-shadow(0 0 0 transparent) drop-shadow(0 0 0 transparent); }
+    50% { filter: drop-shadow(0 0 calc(var(--pi-size) * 1.6) var(--pi-glow, #ffc800)) drop-shadow(0 0 calc(var(--pi-size) * 0.4) var(--pi-glow, #ffc800)); }
+  }
