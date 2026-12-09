@@ -5,7 +5,6 @@ What is not done or not decided yet. What the website does today is described in
 ## Content
 
 - `<main>` is empty; the projects are reached through the treasure chest.
-- The description text of the "About this website" dialog is a placeholder (`src/settings/settings.js`).
 - The organisation freetimesthree (https://codeberg.org/freetimesthree) and why it was founded no longer have a place on the page.
 
 ## Sound

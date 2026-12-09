@@ -117,7 +117,7 @@ A wooden sign nailed to the palm trunk opens the settings (`src/settings/`), a c
 
 | Setting | Effect |
 |---|---|
-| About this website | Opens a dialog with the description (the text is still a placeholder). |
+| About this website | Opens a dialog about the island and the idea behind the site. Text: `about` in `src/settings/settings.js`; a blank line starts a paragraph, a single line break is kept. |
 | Animation | Switches waves, animals, the rolling skull, the footer links and the movement of the sky and the things from the chest off or on. It starts off if the system asks for reduced motion. |
 | Sound | Remembers the choice, off by default. There are no sounds yet. |
 | Date `←` `→` | One day back or forward. |

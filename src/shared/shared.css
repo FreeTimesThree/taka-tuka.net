@@ -6,10 +6,12 @@
   .dialog::backdrop { background: #03103088; }
   .dialog h2, .dialog h3 { margin: 0 0 0.5rem; line-height: 1.2; }
   .dialog h3 { margin-top: 1rem; font-size: 1rem; }
-  .dialog p { margin: 0 0 0.75rem; }
+  .dialog p { margin: 0 0 0.75rem; white-space: pre-line; }
   .dialog a { display: inline-block; margin: 0 0.5rem 0.25rem 0; padding: 4px 14px; border-radius: 99px; background: #8b5a2b; color: #ffffff; text-decoration: none; }
   .dialog h2 { padding-right: 2.5rem; }
-  .dialog-close { position: absolute; top: 0.75rem; right: 0.75rem; display: grid; place-items: center; width: 2.25rem; height: 2.25rem;
+  /* the form comes first and sticks to the top, so the close button stays in view when the text scrolls */
+  .dialog form { position: sticky; top: 1.25rem; z-index: 1; height: 0; }
+  .dialog-close { position: absolute; top: -0.5rem; right: -0.75rem; display: grid; place-items: center; width: 2.25rem; height: 2.25rem;
     border: 0; border-radius: 50%; padding: 0; background: #b3202a; cursor: pointer; transition: background-color 0.15s, scale 0.15s; }
   .dialog-close:hover { background: #d62f3b; scale: 1.08; }
   .dialog-close:focus-visible { outline: 3px solid #f4c430; outline-offset: 2px; }

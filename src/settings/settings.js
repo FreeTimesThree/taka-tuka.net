@@ -5,9 +5,23 @@ import { showDialog } from '../shared/dialog.js';
 import { formatDate, fragment, hourOf, minuteOf, stepDay, stepHour, stepMinute } from './time.js';
 
 const about = {
-  name: 'About this website',
-  text: 'A description of this website will follow here.',
-  links: [],
+  name: 'The Taka-Tuka Island',
+  text: `
+  The Taka-Tuka island is an imaginary island of the famous writer Astrid Lindgren in her Novel about Pippi Långstrump.
+
+  I owned this domain for quite some time and started just now to use it as a showcase for my small private side projects. I hope you enjoy the sight as much as I enjoyed building it.
+  
+  I am a web developer with several years of experience who always was a fan of Pippi Långstrump. If you find the skull on the island and click on it, you will jump to my own website.
+
+  I feel very strongly about open source software and private data protection. So on island nobody tracks you and there are no ads.
+  
+  At the end of 2026 I started to move my projects under the umbrella of "FreeTimesThree" where I want software to be free and open source, free of tracking and free of ads.
+  
+  You can check out the links below to get more info on this project and FreeTimesThree`,
+  links: [
+    ['taka-tuka repository', 'not yet published'], 
+    ['FreeTimesThree', 'https://codeberg.org/freetimesthree/']
+  ],
 };
 
 const pad = (n) => String(n).padStart(2, '0');

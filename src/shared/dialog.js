@@ -3,11 +3,19 @@
 
 const links = (list) => list.map(([label, url]) => `<a href="${url}" target="_blank" rel="noopener">${label}</a>`).join('');
 
+// a blank line starts a new paragraph, a single line break stays a line break; indentation is dropped
+export const paragraphs = (text) =>
+  text.split(/\n\s*\n/)
+    .map((block) => block.split('\n').map((line) => line.trim()).filter(Boolean).join('\n'))
+    .filter(Boolean)
+    .map((block) => `<p>${block}</p>`)
+    .join('');
+
 const describe = (entry) =>
   `<h2 id="info-title">${entry.name}</h2>` +
   (entry.entries
-    ? entry.entries.map((e) => `<h3>${e.name}</h3><p>${e.text}</p>${links(e.links)}`).join('')
-    : `<p>${entry.text}</p>${links(entry.links)}`);
+    ? entry.entries.map((e) => `<h3>${e.name}</h3>${paragraphs(e.text)}${links(e.links)}`).join('')
+    : `${paragraphs(entry.text)}${links(entry.links)}`);
 
 export function showDialog(doc, entry) {
   doc.getElementById('info-content').innerHTML = describe(entry);

@@ -1,4 +1,10 @@
 <dialog id="settings-dialog" class="dialog" aria-labelledby="settings-title">
+  <form method="dialog">
+    <button class="dialog-close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/></svg>
+      <span class="sr-only">Close</span>
+    </button>
+  </form>
   <h2 id="settings-title">Taka-Tuka</h2>
 
   <div class="setting">
@@ -34,11 +40,4 @@
   <div class="setting">
     <button type="button" id="setting-now" class="soft" hidden>Reset to now</button>
   </div>
-
-  <form method="dialog">
-    <button class="dialog-close">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/></svg>
-      <span class="sr-only">Close</span>
-    </button>
-  </form>
 </dialog>
