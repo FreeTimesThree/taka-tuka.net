@@ -8,10 +8,16 @@ What is not done or not decided yet. What the website does today is described in
 - The text in the dialog of the "free × 3" sign should explain why the organisation was founded.
 - The address of the organisation will probably change (`src/sign/sign.js`).
 
+## Sound
+
+- Add sounds, for example waves, seagulls, the chest, coins and splashes.
+- A button switches sound on; it is off by default.
+- Sound files are served by the site itself, preferably CC0. Note link, author and license of each and add them to the licenses page.
+- Sources: https://freesound.org/ (filter CC0), https://kenney.nl/assets/category:Audio, https://opengameart.org/ (check the license of each entry).
+
 ## Looks
 
 - The treasure chest is to get more detail.
-- Fish and shark fins are marked as `PLACEHOLDER` in the code.
 
 ## Usability
 
