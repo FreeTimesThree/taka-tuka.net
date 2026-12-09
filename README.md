@@ -49,7 +49,7 @@ From back to front:
 
 ### Day and night
 
-- Based on the local time in the browser, updated every minute.
+- Based on the local time in the browser, updated every minute. When the page becomes visible again after a sleeping computer or a hidden tab, the sky moves to the real time at once.
 - Sun from 6 to 18 h, moon otherwise. Both travel in an arc from left to right.
 - From 5:55 to 6:05 and from 17:55 to 18:05 both are in the sky: one sets on the right while the other rises on the left.
 - They rise and set at the base line of the top wave row, behind the waves. Within these ten minutes one moves from fully hidden to resting on the horizon and the other the opposite way, so at 6:00 and 18:00 both are half visible.

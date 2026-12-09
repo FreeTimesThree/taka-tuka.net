@@ -32,10 +32,14 @@ const moment = (hash, now = new Date()) => ({
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const now = new Date();
 let stop = playTransition(moment('', now), moment(location.hash, now), render, reducedMotion);
-addEventListener('hashchange', () => {
+const catchUp = () => {
   stop();
   stop = playTransition(shown, moment(location.hash), render, reducedMotion);
-});
+};
+addEventListener('hashchange', catchUp);
+// a sleeping computer or a hidden tab does not run the timer below: move to the real time as soon as the page is seen again
+document.addEventListener('visibilitychange', () => { if (!document.hidden) catchUp(); });
+addEventListener('pageshow', (event) => { if (event.persisted) catchUp(); });
 setInterval(() => render(moment(location.hash)), 60_000);
 // rising and setting depend on the shape of the window
 addEventListener('resize', () => render(shown));
