@@ -5,15 +5,15 @@ import { showDialog } from '../shared/dialog.js';
 import { formatDate, fragment, hourOf, minuteOf, stepDay, stepHour, stepMinute } from './time.js';
 
 const about = {
-  name: 'The Taka-Tuka Island',
+  name: 'The taka-tuka Island',
   text: `
-  The Taka-Tuka island is an imaginary island of the famous writer Astrid Lindgren in her Novel about Pippi Långstrump.
+  The taka-tuka island is an imaginary island of the famous writer Astrid Lindgren in her Novel about Pippi Långstrump.
 
-  I owned this domain for quite some time and started just now to use it as a showcase for my small private side projects. I hope you enjoy the sight as much as I enjoyed building it.
+  This little spot in the internet has been mine for quite some time and I started in 2026 to use it as a showcase for small private side projects. I hope you enjoy the sight as much as I enjoyed building it.
   
-  I am a web developer with several years of experience who always was a fan of Pippi Långstrump. If you find the skull on the island and click on it, you will jump to my own website.
+  I am a web developer with several years of experience who always was a fan of Pippi Långstrump. If you find the skull on the island and click on it, you will jump to my own website and get a fuller picture.
 
-  I feel very strongly about open source software and private data protection. So on island nobody tracks you and there are no ads.
+  I feel very strongly about open source software and private data protection. So on this island nobody tracks you and there are no ads.
   
   At the end of 2026 I started to move my projects under the umbrella of "FreeTimesThree" where I want software to be free and open source, free of tracking and free of ads.
   
