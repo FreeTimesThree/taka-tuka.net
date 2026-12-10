@@ -37,7 +37,10 @@ export function setupSettings(doc, motionQuery, sound) {
 
   // the one flag everything else asks: `reducedMotion.matches`
   const reducedMotion = { get matches() { return !state.animation; } };
-  const applyAnimation = () => doc.documentElement.classList.toggle('pi-still', !state.animation);
+  const applyAnimation = () => {
+    doc.documentElement.classList.toggle('pi-still', !state.animation);
+    doc.dispatchEvent(new Event('motionchange')); // for what is moved by the script
+  };
   applyAnimation();
   animation.addEventListener('change', () => { state.animation = animation.checked; applyAnimation(); });
   soundSwitch.addEventListener('change', () => { state.sound = soundSwitch.checked; sound.setEnabled(state.sound); });

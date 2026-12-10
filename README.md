@@ -88,6 +88,10 @@ The seagulls (`src/animals/gull.js`, drawing in `gull.svg`, which is copied for 
 
 The shark is drawn in side view, with an open mouth and its body curved along the arc.
 
+### Clouds
+
+One to three clouds (`src/sky/clouds.js`, drawings in `clouds.svg`) drift across the sky from right to left, slowly: 40 to 200 seconds for the way, at different heights, sizes and speeds, some mirrored. The lower a cloud is, the closer to the horizon and the farther away: it is smaller (about half the size at the lowest) and slower. They pass in front of sun and moon and behind the seagulls. At the start one is always in the sky, the others with a good chance, each already on its way. When a cloud has gone, a new one comes after 3 to 33 seconds. At night they are dark grey, like everything else. With the animation switched off they stand still where they are.
+
 ## Things to click
 
 To show that the scene is clickable, the palm tree, the sign and the chest light up three times each, 5, 20 and 40 seconds after loading, and then never again. The first click on something clickable (palm, skull, sign, chest, things) switches the glow off at once (`src/shared/glow.js`). The glow is gold by day and orange at night (`glowColor` in `src/sky/darkness.js`, set as a CSS variable by `main.js`, styles in `src/shared/glow.css`). The things from the chest do not glow; whoever opens the chest will find out.
@@ -164,7 +168,7 @@ How loud each sound is (`LEVEL` in `sound.js`) is set by ear, because the record
 
 ## Accessibility
 
-With `prefers-reduced-motion: reduce` the animation switch in the settings starts off, and then the waves and footer links stand still, the animals do not appear, the pirate changes position without a transition and the things from the chest appear without moving. The glow is a slow fade and stays, also with the animation switched off.
+With `prefers-reduced-motion: reduce` the animation switch in the settings starts off, and then the waves, footer links and clouds stand still, the animals do not appear, the pirate changes position without a transition and the things from the chest appear without moving. The glow is a slow fade and stays, also with the animation switched off.
 
 The scene is hidden from screen readers. Chest, things and sign (settings) therefore have real buttons, usable with the keyboard, with a name for screen readers.
 

@@ -1,5 +1,6 @@
 import { startAnimals } from './animals/animals.js';
 import { createFlock, startGull } from './animals/gull.js';
+import { startClouds } from './sky/clouds.js';
 import { currentDate, currentHour } from './sky/clock.js';
 import { applyDarkness, collectColors, darkness, glowColor } from './sky/darkness.js';
 import { drawMoon, moonPhase } from './sky/moon.js';
@@ -51,6 +52,7 @@ addEventListener('pageshow', (event) => { if (event.persisted) { catchUp(); } })
 setInterval(() => render(moment(location.hash)), 60_000);
 // rising and setting depend on the shape of the window
 addEventListener('resize', () => render(shown));
+startClouds(document, reducedMotion);
 startAnimals(document, reducedMotion, sound);
 startGull(document, reducedMotion, () => darkness(shown.hour) < 0.6, sound, gulls);
 setupPirate(document, sound);
