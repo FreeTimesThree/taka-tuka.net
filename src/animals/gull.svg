@@ -1,0 +1,33 @@
+  <!-- seagull: flies across the sky by day, drawn facing right, centered on its middle; the script moves it and flaps the wings -->
+  <g id="pi-gull" display="none">
+    <g>
+      <g transform="translate(-100 -70)">
+        <!-- wings: they swing around the middle of their root, which sits inside the body, and are hidden by the body, so there is no gap -->
+        <g transform="translate(96 62)">
+          <g class="pi-wing">
+            <path d="M12 4 C8 -34 -14 -66 -58 -84 C-30 -102 18 -94 46 -62 C58 -40 50 -12 30 6 Z" fill="#dfe6ee" stroke="#8f9aa6" stroke-width="3" stroke-linejoin="round" transform="scale(0.9) translate(-21 -5)"/>
+            <path d="M-52 -76 C-28 -92 14 -86 36 -62 C12 -68 -20 -60 -40 -48 C-42 -58 -46 -68 -52 -76 Z" fill="#2d3744" transform="scale(0.9) translate(-21 -5)"/>
+          </g>
+        </g>
+        <g transform="translate(104 64)">
+          <g class="pi-wing">
+            <path d="M12 4 C8 -34 -14 -66 -58 -84 C-30 -102 18 -94 46 -62 C58 -40 50 -12 30 6 Z" fill="#ffffff" stroke="#8f9aa6" stroke-width="3" stroke-linejoin="round" transform="translate(-21 -5)"/>
+            <path d="M-52 -76 C-28 -92 14 -86 36 -62 C12 -68 -20 -60 -40 -48 C-42 -58 -46 -68 -52 -76 Z" fill="#2d3744" transform="translate(-21 -5)"/>
+          </g>
+        </g>
+        <!-- feet -->
+        <path d="M84 102 L92 116 L104 112 M96 104 L104 118 L116 114" fill="none" stroke="#f08000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- tail and body -->
+        <path d="M30 80 L2 66 L0 82 L4 98 L36 92 Z" fill="#ffffff" stroke="#8f9aa6" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M24 78 C32 56 78 46 118 54 C146 60 158 72 154 84 C146 100 92 108 54 100 C36 96 26 90 24 78 Z" fill="#ffffff" stroke="#8f9aa6" stroke-width="3" stroke-linejoin="round"/>
+        <!-- head, beak and eye -->
+        <circle cx="146" cy="56" r="24" fill="#ffffff" stroke="#8f9aa6" stroke-width="3"/>
+        <path d="M166 50 L198 58 L168 62 Z" fill="#ff9a1e" stroke="#c46a00" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M168 64 L192 66 L166 74 Z" fill="#f08000" stroke="#c46a00" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="150" cy="50" r="8" fill="#ffffff" stroke="#8f9aa6" stroke-width="2"/>
+        <circle cx="153" cy="50" r="4.5" fill="#4aa3df"/>
+        <circle cx="153.5" cy="50" r="2.4" fill="#14202b"/>
+        <circle cx="154.5" cy="48.5" r="1" fill="#ffffff"/>
+      </g>
+    </g>
+  </g>

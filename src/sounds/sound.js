@@ -1,5 +1,5 @@
 // Sounds, played with the Web Audio API. Nothing is loaded before the sound is switched on.
-// Day: waves and now and then a seagull. Night: quieter waves and crickets.
+// Day: waves, and a call whenever the seagull flies by. Night: quieter waves and crickets.
 
 const files = import.meta.glob('./*.mp3', { query: '?url', import: 'default', eager: true });
 
@@ -20,7 +20,6 @@ const VARIATION = 0.05; // short sounds change their pitch by up to this much, s
 export const ambient = (darkness) => ({
   sea: 1 - (1 - NIGHT_SEA) * darkness,
   cricket: darkness,
-  seagull: 1 - darkness,
 });
 
 const EFFECTS = ['splash', 'shark_splash', 'fin', 'leaf_rustle', 'wood_creak', 'wood_close', 'wood_knock', 'treasure_out', 'treasure_in'];
@@ -31,7 +30,7 @@ export function createSound(doc) {
   const ready = new Map(); // name -> decoded sound
   const loops = new Map(); // name -> its gain, once it plays
   const started = new Set(); // names being loaded or playing
-  let context, master, enabled = false, darkness = 0, gullTimer;
+  let context, master, enabled = false, darkness = 0;
 
   function load(name) {
     if (!buffers.has(name)) {
@@ -67,9 +66,9 @@ export function createSound(doc) {
     levels();
   }
 
-  // the waves always, the crickets as soon as it gets dark
+  // the waves always, the crickets as soon as it gets dark, the seagull's call while it is day
   async function startAmbient() {
-    await Promise.all([loop('sea'), darkness > 0.02 ? loop('cricket') : null]);
+    await Promise.all([loop('sea'), darkness > 0.02 ? loop('cricket') : null, darkness < 0.98 ? load('seagull') : null]);
   }
 
   function play(name, { gain = 1, delay = 0 } = {}) {
@@ -82,19 +81,6 @@ export function createSound(doc) {
     volume.gain.value = LEVEL[name] * gain;
     source.connect(volume).connect(master);
     source.start(context.currentTime + delay);
-  }
-
-  // a seagull now and then, only by day
-  function scheduleGull(first) {
-    clearTimeout(gullTimer);
-    if (!enabled) { return; }
-    gullTimer = setTimeout(async () => {
-      if (enabled && darkness < 0.7 && !doc.hidden) {
-        await load('seagull');
-        play('seagull', { gain: ambient(darkness).seagull });
-      }
-      scheduleGull(false);
-    }, first ? 4000 + Math.random() * 6000 : 20000 + Math.random() * 40000);
   }
 
   // a short tick for the buttons, made on the spot instead of loaded
@@ -131,9 +117,7 @@ export function createSound(doc) {
       context.resume(); // inside the click on the switch, which the browser needs
       fade(master, 1);
       startAmbient().then(() => Promise.all(EFFECTS.map(load)));
-      scheduleGull(true);
     } else if (context) {
-      clearTimeout(gullTimer);
       fade(master, 0);
       // a silent context costs nothing
       setTimeout(() => { if (!enabled) { context.suspend(); } }, 2000);
@@ -145,7 +129,7 @@ export function createSound(doc) {
     darkness = value;
     if (!context) { return; }
     levels();
-    if (enabled && value > 0.02) {
+    if (enabled) {
       startAmbient();
     }
   }

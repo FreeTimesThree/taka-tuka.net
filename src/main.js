@@ -1,4 +1,5 @@
 import { startAnimals } from './animals/animals.js';
+import { createFlock, startGull } from './animals/gull.js';
 import { currentDate, currentHour } from './sky/clock.js';
 import { applyDarkness, collectColors, darkness, glowColor } from './sky/darkness.js';
 import { drawMoon, moonPhase } from './sky/moon.js';
@@ -12,6 +13,7 @@ import { drawSky } from './sky/sky.js';
 import { playTransition } from './sky/transition.js';
 import { setupTreasure } from './treasure/treasure.js';
 
+const gulls = createFlock(document); // before the colors are collected, so the copies get dark at night too
 const colors = collectColors(document.getElementById('pirate-island'));
 
 let shown; // the state on screen
@@ -50,6 +52,7 @@ setInterval(() => render(moment(location.hash)), 60_000);
 // rising and setting depend on the shape of the window
 addEventListener('resize', () => render(shown));
 startAnimals(document, reducedMotion, sound);
+startGull(document, reducedMotion, () => darkness(shown.hour) < 0.6, sound, gulls);
 setupPirate(document, sound);
 setupTreasure(document, reducedMotion, sound);
 setupSign(document, () => {

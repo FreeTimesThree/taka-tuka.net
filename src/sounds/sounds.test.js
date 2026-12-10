@@ -21,11 +21,10 @@ describe('sound files', () => {
 });
 
 describe('ambient', () => {
-  it('has waves and seagulls by day', () => expect(ambient(0)).toEqual({ sea: 1, cricket: 0, seagull: 1 }));
+  it('has only waves by day', () => expect(ambient(0)).toEqual({ sea: 1, cricket: 0 }));
   it('has quieter waves and crickets at night', () => {
     const night = ambient(1);
     expect(night.sea).toBeLessThan(ambient(0).sea);
     expect(night.cricket).toBe(1);
-    expect(night.seagull).toBe(0);
   });
 });

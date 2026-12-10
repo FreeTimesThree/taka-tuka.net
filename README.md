@@ -80,10 +80,11 @@ They appear at random intervals:
 | Shark fin 1 | surface, swim, dive | 5 s | 6–20 s | fixed |
 | Shark fin 2 | surface, swim, dive | 6 s | 12–30 s | fixed |
 | Shark | flat arc, only just above the waves | 3.2 s | 20–45 s | fixed |
+| Seagulls (2 or 3) | fly across the sky together, flapping their wings, all in the same direction (to the right or to the left), one after the other, with a gentle up and down | 6–14 s (by window width) | 25–70 s, the first after 8–20 s | random height in the upper sky |
 
 The shark and the front fin (shark fin 2) never appear at the same time: there are at least 10 seconds between the end of one and the start of the other.
 
-No new appearances start in a background tab.
+The seagulls (`src/animals/gull.js`, drawing in `gull.svg`, which is copied for the others) fly only by day, in the sky behind the waves and the island. A flock has two or three gulls with the same speed and direction, one to two seconds later than the one before, at a slightly different height, slightly smaller and with the wings flapping out of step. They are small (about 4 % of the window width) and get dark in the evening like everything else. The next flock comes when the last gull has gone. No new appearances start in a background tab.
 
 The shark is drawn in side view, with an open mouth and its body curved along the arc.
 
@@ -137,7 +138,7 @@ Off by default. Nothing is loaded before the Sound switch in the settings is tur
 |---|---|
 | Waves (`sea`) | Always, quieter at night so that the crickets can be heard |
 | Crickets (`cricket`) | Fade in as it gets dark, only loaded then |
-| Seagull (`seagull`) | Now and then by day, only loaded then |
+| Seagull (`seagull`) | The first gull of a flock calls when it flies into view; only loaded by day |
 | Splash (`splash`) | A fish leaves the water and comes back |
 | Water whoosh (`fin`) | A shark fin appears |
 | Big splash (`shark_splash`) | The shark jumps |
