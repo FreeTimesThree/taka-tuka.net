@@ -2,6 +2,7 @@
 
 const NIGHT = '#031030';   // blend color for sea, island, animals
 const STRENGTH = 0.65;     // how much things are darkened at night
+const ISLAND_STRENGTH = 0.4; // the island with palm and chest stays much brighter than the rest
 
 export const toRgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 export const toHex = (rgb) => `#${rgb.map((v) => v.toString(16).padStart(2, '0')).join('')}`;
@@ -22,7 +23,7 @@ export function collectColors(scene) {
       const value = el.getAttribute(attr);
       if (!value || !value.startsWith('#')) { continue; }
       const target = el.dataset.night;
-      colors.push({ el, attr, day: toRgb(value), night: toRgb(target || NIGHT), max: target ? 1 : STRENGTH });
+      colors.push({ el, attr, day: toRgb(value), night: toRgb(target || NIGHT), max: target ? 1 : el.closest('#pi-island') ? ISLAND_STRENGTH : STRENGTH });
     }
   });
   return colors;

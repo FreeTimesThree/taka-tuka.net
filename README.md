@@ -55,7 +55,7 @@ From back to front:
 - From 5:55 to 6:05 and from 17:55 to 18:05 both are in the sky: one sets on the right while the other rises on the left.
 - They rise and set at the base line of the top wave row, behind the waves. Within these ten minutes one moves from fully hidden to resting on the horizon and the other the opposite way, so at 6:00 and 18:00 both are half visible.
 - Soft twilight from 5 to 7 h and from 17 to 19 h.
-- At night, sea, island and animals are darkened by 65 % towards `#031030`. Sky and horizon have their own night colors (`data-night`). Sun and moon stay bright.
+- At night, sea and animals are darkened by 65 % towards `#031030`. The island with palm tree, sign and chest (`#pi-island`) is darkened by only 40 % (`ISLAND_STRENGTH` in `src/sky/darkness.js`): it stays much brighter than the rest. Sky and horizon have their own night colors (`data-night`). Sun and moon stay bright.
 - With `#time=` or `#date=` the sky moves from the real time to the requested one when the page loads: sun, moon, darkness and moon phase. It takes the shorter way round the day and the lunar cycle, at most 3 seconds, a quarter of an hour takes half a second. Without animation it jumps straight there.
 - Time and date are in the URL fragment, so changing them does not reload the page: the sky moves on from what it currently shows. Removing them leads back to the real time. The settings dialog writes them too (see below).
 
@@ -98,7 +98,7 @@ The treasure chest on the island is the menu of the website.
 - A closed chest stands on the sand left of the palm tree.
 - A click opens it: one thing per project tips over the edge, drops onto the sand and rolls to its place. Another click takes them back in.
 - The things have no labels. A click on a thing opens a dialog with a short text and the links to the website and the repository.
-- The things are part of the scene: the front waves run in front of them and they get dark at night.
+- The things are part of the scene: the front waves run in front of them and at night they are as bright as the rest of the island.
 - A dagger sticks in the open chest as decoration.
 
 | Thing | Project |

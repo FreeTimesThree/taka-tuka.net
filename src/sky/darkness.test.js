@@ -21,18 +21,24 @@ describe('scene colors', () => {
       <rect id="sea" fill="#ffffff"/>
       <rect id="sky" fill="#ffffff" data-night="#000000"/>
       <rect id="gradient" fill="url(#x)"/>
+      <svg id="pi-island"><rect id="sand" fill="#ffffff"/></svg>
       <g id="pi-sun"><circle fill="#ffffff"/></g>
     </svg>`;
     return collectColors(document.getElementById('scene'));
   };
   const fill = (id) => document.getElementById(id).getAttribute('fill');
 
-  it('skips sun, moon and non-hex values', () => expect(setup()).toHaveLength(2));
+  it('skips sun, moon and non-hex values', () => expect(setup()).toHaveLength(3));
 
   it('darkens partly, but fully towards an own night color', () => {
     applyDarkness(setup(), 1);
     expect(fill('sea')).toBe('#5b6478');
     expect(fill('sky')).toBe('#000000');
+  });
+
+  it('keeps the island brighter than the sea at night', () => {
+    applyDarkness(setup(), 1);
+    expect(toRgb(fill('sand'))[0]).toBeGreaterThan(toRgb(fill('sea'))[0]);
   });
 
   it('restores the original colors by day', () => {
