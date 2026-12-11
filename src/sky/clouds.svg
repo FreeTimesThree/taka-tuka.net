@@ -1,25 +1,29 @@
-  <!-- clouds: drift across the sky from right to left, in front of sun and moon; drawn centered on their middle, the script moves them -->
+  <!-- clouds: drift across the sky from right to left, in front of sun and moon; drawn centered on their middle, the script moves them.
+       Each is drawn twice: the whole shape in the shade color, with the white shape on top of it, cut off above a curved line. So the shade is exactly as wide as the cloud. -->
   <g id="pi-cloud1" display="none">
     <g>
       <g transform="translate(-100 -50)">
-        <path d="M28 84 C6 84 2 58 26 54 C22 32 52 22 70 38 C78 12 124 8 136 36 C150 24 178 34 172 56 C196 58 198 84 172 84 Z" fill="#ffffff"/>
-        <path d="M10 68 C44 78 124 80 190 68 C196 78 188 84 172 84 H28 C14 84 6 78 10 68 Z" fill="#dde7f3"/>
+        <clipPath id="pi-cloud1-top"><path d="M-10 -10 H210 V68 C150 80 60 81 -10 68 Z"/></clipPath>
+        <path d="M28 84 C6 84 2 58 26 54 C22 32 52 22 70 38 C78 12 124 8 136 36 C150 24 178 34 172 56 C196 58 198 84 172 84 Z" fill="#dde7f3"/>
+        <path d="M28 84 C6 84 2 58 26 54 C22 32 52 22 70 38 C78 12 124 8 136 36 C150 24 178 34 172 56 C196 58 198 84 172 84 Z" fill="#ffffff" clip-path="url(#pi-cloud1-top)"/>
       </g>
     </g>
   </g>
   <g id="pi-cloud2" display="none">
     <g>
       <g transform="translate(-100 -50)">
-        <path d="M36 86 C10 86 8 62 30 58 C30 40 50 34 64 44 C66 18 108 6 126 30 C142 20 164 32 160 52 C184 50 192 86 164 86 Z" fill="#ffffff"/>
-        <path d="M10 72 C50 82 130 82 190 72 C194 80 184 86 164 86 H36 C18 86 6 82 10 72 Z" fill="#dde7f3"/>
+        <clipPath id="pi-cloud2-top"><path d="M-10 -10 H210 V70 C150 82 60 83 -10 70 Z"/></clipPath>
+        <path d="M36 86 C10 86 8 62 30 58 C30 40 50 34 64 44 C66 18 108 6 126 30 C142 20 164 32 160 52 C184 50 192 86 164 86 Z" fill="#dde7f3"/>
+        <path d="M36 86 C10 86 8 62 30 58 C30 40 50 34 64 44 C66 18 108 6 126 30 C142 20 164 32 160 52 C184 50 192 86 164 86 Z" fill="#ffffff" clip-path="url(#pi-cloud2-top)"/>
       </g>
     </g>
   </g>
   <g id="pi-cloud3" display="none">
     <g>
       <g transform="translate(-100 -50)">
-        <path d="M30 80 C8 80 6 56 30 54 C32 34 62 30 76 46 C88 28 124 32 128 54 C150 50 166 64 160 80 Z" fill="#ffffff"/>
-        <path d="M10 68 C50 76 120 78 164 68 C168 76 164 80 160 80 H30 C18 80 8 76 10 68 Z" fill="#dde7f3"/>
+        <clipPath id="pi-cloud3-top"><path d="M-10 -10 H210 V64 C150 76 60 77 -10 64 Z"/></clipPath>
+        <path d="M30 80 C8 80 6 56 30 54 C32 34 62 30 76 46 C88 28 124 32 128 54 C150 50 178 60 172 72 C170 78 166 80 160 80 Z" fill="#dde7f3"/>
+        <path d="M30 80 C8 80 6 56 30 54 C32 34 62 30 76 46 C88 28 124 32 128 54 C150 50 178 60 172 72 C170 78 166 80 160 80 Z" fill="#ffffff" clip-path="url(#pi-cloud3-top)"/>
       </g>
     </g>
   </g>
