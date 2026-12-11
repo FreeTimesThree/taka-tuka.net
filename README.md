@@ -29,6 +29,7 @@ To see another time or date, append it to the address of the dev server: `#date=
 - The scene (`#pirate-island`) is fixed behind `<main>`. Empty areas of `<main>` let clicks through to the scene.
 - Inside the scene only the palm tree and the rolled out skull react to input. The treasure chest, its things and the sign are operated through buttons lying on top of them.
 - The scene is decorative (`aria-hidden`).
+- The tab icon (`src/favicon/`) is a hand-drawn island as an SVG, plus a 180 px PNG for the iPhone home screen (`apple-touch-icon`). Both are linked in all four pages. There is no `.ico`: every current browser takes the SVG.
 - IDs and classes inside the scene have the prefix `pi-`. Everything is written in English.
 
 ## The island
