@@ -2,6 +2,8 @@
 
 An animated pirate island as a full-screen background, with a day-night cycle, animals showing up now and then, and a hidden pirate skull. A treasure chest on the island is the menu for my projects.
 
+Watch it at [taka-tuka.net](https://taka-tuka.net/)
+
 Open points and plans are in [docs/CONCEPT.md](docs/CONCEPT.md).
 
 ## Getting started
