@@ -23,7 +23,19 @@
   </div>
 
   <div class="setting" role="group" aria-labelledby="setting-time-label">
-    <span id="setting-time-label">Time</span>
+    <span class="label">
+      <span id="setting-time-label">Time</span>
+      <!-- only there while date or time are fixed; keeps its place when it is hidden, so nothing jumps -->
+      <button type="button" id="setting-now" class="reset" title="Reset to now" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <title>Reset to now</title>
+          <path d="M4.7 13.4 A7.5 7.5 0 1 0 5.2 9.2"/>
+          <path d="M4.9 5.4 V9.2 H8.7"/>
+          <path d="M12 7.8 V12 L15.2 14.2"/>
+        </svg>
+        <span class="sr-only">Reset to now</span>
+      </button>
+    </span>
     <span class="steppers">
       <span class="stepper time">
         <button type="button" id="hour-prev" aria-label="Previous hour">←</button>
@@ -38,7 +50,4 @@
     </span>
   </div>
 
-  <div class="setting">
-    <button type="button" id="setting-now" class="soft" hidden>Reset to now</button>
-  </div>
 </dialog>

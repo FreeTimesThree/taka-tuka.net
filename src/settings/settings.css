@@ -79,7 +79,7 @@
   }
 
   #settings-dialog .stepper button,
-  #settings-dialog .soft {
+  #settings-dialog .reset {
     border: 0;
     border-radius: 6px;
     background: #f1dc9c;
@@ -89,7 +89,7 @@
   }
 
   #settings-dialog .stepper button:hover,
-  #settings-dialog .soft:hover {
+  #settings-dialog .reset:hover {
     background: #e8cb7a;
   }
 
@@ -98,12 +98,30 @@
     height: 2rem;
   }
 
-  #settings-dialog .soft {
-    padding: 4px 14px;
+  /* label and reset button together on the left of the row */
+  #settings-dialog .label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
   }
 
-  #settings-dialog .soft[hidden] {
-    display: none;
+  #settings-dialog .reset {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+  }
+
+  #settings-dialog .reset svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  /* hidden, but its place stays free */
+  #settings-dialog .reset[hidden] {
+    display: inline-grid;
+    visibility: hidden;
   }
 
   #settings-dialog .pill {
