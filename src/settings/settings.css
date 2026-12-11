@@ -4,7 +4,7 @@
     inset: auto 1rem 3.5rem auto;
     margin: 0;
     z-index: 3;
-    width: min(24rem, calc(100vw - 2rem));
+    width: min(28rem, calc(100vw - 2rem));
     background: #fff6d5b8;
   }
 
