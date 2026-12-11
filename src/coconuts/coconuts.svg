@@ -1,0 +1,17 @@
+    <!-- the three coconuts of the palm, in island units; a click takes them one after the other, right to left -->
+    <g id="pi-coconuts" fill="#c8915a" stroke="#8b5a2b" stroke-width="2.7">
+      <g class="pi-nut" data-take="2" data-way="right" style="transform-origin: 349.3px 135.8px"><circle cx="349.3" cy="135.8" r="19.7"/></g>
+      <g class="pi-nut" data-take="3" data-way="burst" style="transform-origin: 326.9px 150.4px"><circle cx="326.9" cy="150.4" r="21.1"/></g>
+      <g class="pi-nut" data-take="1" data-way="right" style="transform-origin: 355.4px 159.6px"><circle cx="355.4" cy="159.6" r="20.4"/></g>
+    </g>
+    <!-- one click area for all of them, a little larger than the nuts -->
+    <circle id="pi-coconut-hit" cx="341" cy="148" r="40" fill="transparent"/>
+    <!-- the insect that flies out of the third coconut by day -->
+    <g id="pi-bee" display="none">
+      <ellipse class="pi-bee-wing" cx="-4" cy="-11" rx="8" ry="5" fill="#ffffff" fill-opacity="0.8"/>
+      <ellipse class="pi-bee-wing" cx="3" cy="-11" rx="8" ry="5" fill="#ffffff" fill-opacity="0.8"/>
+      <ellipse rx="14" ry="9" fill="#ffd93b" stroke="#3a2f24" stroke-width="1.5"/>
+      <rect x="-8" y="-8" width="4" height="16" fill="#3a2f24"/>
+      <rect x="-1" y="-8.5" width="4" height="17" fill="#3a2f24"/>
+      <circle cx="15" cy="-1" r="6" fill="#3a2f24"/>
+    </g>

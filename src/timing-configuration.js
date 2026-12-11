@@ -29,3 +29,13 @@ export const GLOW = {
   pulses: 3, // how often it lights up in each round
   pulse: .6, // one pulse, from dark to bright and back
 };
+
+// the coconuts on the palm (easter egg), in seconds
+export const COCONUTS = {
+  regrow: 30, // after the last click on the palm top, the missing coconuts hang there again
+  growth: 4, // how long a coconut takes to grow back to full size
+  fall: 0.45, // from the palm to the sand
+  roll: 1.1, // on the sand to the water (the first two coconuts)
+  bee: 6, // the insect flies away to the right (day)
+  fireworks: 1.75, // the sparks shoot out and fade (night)
+};

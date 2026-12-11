@@ -9,6 +9,7 @@ export const LEVEL = {
   splash: 1, shark_splash: 0.7, fin: 1.2,
   leaf_rustle: 1, wood_creak: 1.3, wood_close: 1.3, wood_knock: 0.9,
   treasure_out: 0.45, treasure_in: 0.6,
+  bee: 1, firework: 0.35, grow: 1,
 };
 
 const CLICK = 0.5; // loudness of the tick for the buttons
@@ -22,7 +23,7 @@ export const ambient = (darkness) => ({
   cricket: darkness,
 });
 
-const EFFECTS = ['splash', 'shark_splash', 'fin', 'leaf_rustle', 'wood_creak', 'wood_close', 'wood_knock', 'treasure_out', 'treasure_in'];
+const EFFECTS = ['splash', 'shark_splash', 'fin', 'leaf_rustle', 'wood_creak', 'wood_close', 'wood_knock', 'treasure_out', 'treasure_in', 'bee', 'firework', 'grow'];
 
 export function createSound(doc) {
   const AudioContext = globalThis.AudioContext ?? globalThis.webkitAudioContext;

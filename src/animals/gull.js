@@ -1,6 +1,6 @@
 // Two or three seagulls fly across the sky now and then, by day, one behind the other.
 // How long and how often is in timing-configuration.js.
-import { GULLS } from './timing-configuration.js';
+import { GULLS } from '../timing-configuration.js';
 
 const BIRDS = GULLS.birds[1]; // the most that fly together
 const between = ([least, most], rand) => least + rand() * (most - least);

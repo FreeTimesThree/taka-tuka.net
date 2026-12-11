@@ -21,5 +21,8 @@ export const attribution = [
   { file: 'wood_close.mp3', title: 'door creak 1.wav', author: 'soundofsong', url: freesound(647646), license: 'CC0-1.0' },
   { file: 'treasure_out.mp3', title: 'Gold coins - Weighting the loot, balance', author: 'Vrymaa', url: freesound(770106), license: 'CC0-1.0' },
   { file: 'treasure_in.mp3', title: 'Grabbing Handful of Coins Change', author: 'deleted_user_7146007', url: freesound(383719), license: 'CC0-1.0' },
+  { file: 'bee.mp3', title: 'Bumblebee bouncing against a window.wav', author: 'iainmccurdy', url: freesound(571477), license: 'CC-BY-4.0', changes: 'Cut to six seconds, faded in and out, converted to mono and MP3.' },
+  { file: 'firework.mp3', title: 'fireworks.wav', author: 'soundmary', url: freesound(117617), license: 'CC0-1.0' },
+  { file: 'grow.mp3', title: 'Whistle upwards', author: 'lbrito', url: freesound(809415), license: 'CC0-1.0' },
   { file: 'wood_knock.mp3', title: 'Knock_wood', author: 'Weak_Hero', url: freesound(584941), license: 'CC0-1.0' },
 ];

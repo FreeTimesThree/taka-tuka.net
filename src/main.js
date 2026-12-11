@@ -5,6 +5,7 @@ import { currentDate, currentHour } from './sky/clock.js';
 import { applyDarkness, collectColors, darkness, glowColor } from './sky/darkness.js';
 import { drawMoon, moonPhase } from './sky/moon.js';
 import { createSound } from './sounds/sound.js';
+import { setupCoconuts } from './coconuts/coconuts.js';
 import { setupPirate } from './pirate/pirate.js';
 import { setupGlow } from './shared/glow.js';
 import { setupDialog } from './shared/dialog.js';
@@ -56,6 +57,7 @@ startClouds(document, reducedMotion);
 startAnimals(document, reducedMotion, sound);
 startGull(document, reducedMotion, () => darkness(shown.hour) < 0.6, sound, gulls);
 setupPirate(document, sound);
+setupCoconuts(document, reducedMotion, () => darkness(shown.hour) < 0.6, sound);
 setupTreasure(document, reducedMotion, sound);
 setupSign(document, () => {
   sound.play('wood_knock');

@@ -1,5 +1,5 @@
 // Fish, shark fins and the shark show up now and then.
-import { SHARK_GAP, TIMING } from './timing-configuration.js';
+import { SHARK_GAP, TIMING } from '../timing-configuration.js';
 
 // fish: jump in an arc
 const jump = [

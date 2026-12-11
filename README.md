@@ -74,7 +74,7 @@ From back to front:
 
 ### Animals
 
-They appear at random intervals (the times to play with, for the seagulls and the glow too, are in `src/animals/timing-configuration.js`):
+They appear at random intervals (the times to play with, for the seagulls and the glow too, are in `src/timing-configuration.js`):
 
 | Element | Movement | Duration | Pause | Position |
 |---|---|---|---|---|
@@ -97,7 +97,7 @@ One to three clouds (`src/sky/clouds.js`, drawings in `clouds.svg`) drift across
 
 ## Things to click
 
-To show that the scene is clickable, the palm tree, the sign and the chest light up three times each, 5, 20 and 40 seconds after loading (`GLOW` in `src/animals/timing-configuration.js`), and then never again. The first click on something clickable (palm, skull, sign, chest, things) switches the glow off at once (`src/shared/glow.js`). The glow is gold by day and orange at night (`glowColor` in `src/sky/darkness.js`, set as a CSS variable by `main.js`, styles in `src/shared/glow.css`). The things from the chest do not glow; whoever opens the chest will find out.
+To show that the scene is clickable, the palm tree, the sign and the chest light up three times each, 5, 20 and 40 seconds after loading (`GLOW` in `src/timing-configuration.js`), and then never again. The first click on something clickable (palm, coconuts, skull, sign, chest, things) switches the glow off at once (`src/shared/glow.js`). The glow is gold by day and orange at night (`glowColor` in `src/sky/darkness.js`, set as a CSS variable by `main.js`, styles in `src/shared/glow.css`). The things from the chest do not glow; whoever opens the chest will find out.
 
 ### Treasure chest
 
@@ -154,10 +154,23 @@ Off by default. Nothing is loaded before the Sound switch in the settings is tur
 | Rustling (`leaf_rustle`) | A click on the palm tree, the skull rolls out or back |
 | Creaking (`wood_creak`, `wood_close`) | The chest opens or closes |
 | Coins (`treasure_out`, `treasure_in`) | The things fall out of the chest or back in |
-| Knock (`wood_knock`) | A click on the sign |
+| Knock (`wood_knock`) | A click on the sign, a coconut landing on the sand |
+| Whistle (`grow`) | The coconuts grow back (only with the animation on) |
+| Buzzing (`bee`) | The bee flies out of the third coconut (day) |
+| Firework (`firework`) | The third coconut bursts at night |
 | Tick | The arrows for date and time; made in the browser, not a file |
 
 How loud each sound is (`LEVEL` in `sound.js`) is set by ear, because the recordings differ a lot. Short sounds change their pitch a little on every play, so they do not repeat exactly. When the tab is hidden the sound stops. A new sound needs a file in `src/sounds/`, an entry in `attribution.js` and a `LEVEL`; a test checks that all three fit together.
+
+### Coconuts
+
+The three coconuts on the palm are an easter egg (`src/coconuts/`). They do not glow and have no button. One click area lies over all of them, and each click takes one, from right to left:
+
+1. The first falls onto the sand, rolls to the right and sinks in the water.
+2. The second does the same.
+3. The third bursts on the sand. By day a bee flies out of it and away to the right, out of the window; at night a firework of eight to ten colored sparks shoots into the sky and falls back in arcs.
+
+The coconuts grow back together some time after the last click, slowly (4 seconds) (180 seconds, in `COCONUTS` in `src/timing-configuration.js`, where the other times are too). Until then a click on the spot does nothing, and it does not roll out the skull. With the animation switched off the coconut just disappears. Each coconut lands with a knock, the first two splash like a fish when they reach the water; the bee buzzes and the firework crackles (see Sound).
 
 ### Hidden pirate
 

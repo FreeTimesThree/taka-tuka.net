@@ -1,0 +1,4 @@
+  /* the click area is only a pointer while there is something to take */
+  #pirate-island #pi-coconut-hit { pointer-events: all; }
+  #pirate-island #pi-coconut-hit.pi-ripe { cursor: pointer; }
+  .pi-bee-wing { transform-box: fill-box; transform-origin: 50% 100%; }

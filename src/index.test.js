@@ -12,7 +12,7 @@ describe('index.html', () => {
     .filter((name) => name.endsWith('.js') && !name.endsWith('.test.js'))
     .map((name) => readFileSync(`src/${name}`, 'utf8'))
     .join('\n');
-  const ids = [...new Set(scripts.match(/(?<=['#])(pirate-island|pi-(?!lying|up|lift|found|still)[a-z0-9-]+)/g))];
+  const ids = [...new Set(scripts.match(/(?<=['#])(pirate-island|pi-(?!lying|up|lift|found|still|ripe)[a-z0-9-]+)/g))];
 
   it.each(ids)('contains #%s used by the scripts', (id) => expect(page.getElementById(id)).not.toBeNull());
 
