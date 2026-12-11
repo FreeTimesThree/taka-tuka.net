@@ -1,4 +1,5 @@
 // Fish, shark fins and the shark show up now and then.
+import { SHARK_GAP, TIMING } from './timing-configuration.js';
 
 // fish: jump in an arc
 const jump = [
@@ -19,8 +20,19 @@ const arc = [
   { transform: 'rotate(110deg)', opacity: 1 },
 ];
 
-// shark and front fin keep their distance: this many seconds after the other one has finished
-export const SHARK_GAP = 10;
+// what the animals do; how long and how often is in timing-configuration.js
+// - roams: appears at a random place along the water
+// - bigShark: shark and front fin never show up together (see SHARK_GAP)
+// - cues: [sound, share of the duration, volume] for sounds while it moves
+// a fish splashes where it leaves the water and where it comes back
+const splashes = [['splash', 0.12, 0.6], ['splash', 0.86, 1]];
+const ANIMALS = {
+  'pi-fish1': { frames: jump, roams: true, cues: splashes },
+  'pi-fish2': { frames: jump, roams: true, cues: splashes },
+  'pi-fin1': { frames: swim, cues: [['fin', 0.05]] },
+  'pi-fin2': { frames: swim, bigShark: true, cues: [['fin', 0.05]] },
+  'pi-shark': { frames: arc, bigShark: true, cues: [['shark_splash', 0.05, 0.6], ['shark_splash', 0.9]] },
+};
 
 // `sound` is optional; an animal can have `cues`: [name, share of its time, volume] for sounds while it moves
 export function createScheduler(doc, reducedMotion, sound) {
@@ -46,11 +58,8 @@ export function createScheduler(doc, reducedMotion, sound) {
 
 export function startAnimals(doc, reducedMotion, sound) {
   const nowAndThen = createScheduler(doc, reducedMotion, sound);
-  // a fish splashes where it leaves the water and where it comes back
-  const splashes = [['splash', 0.12, 0.6], ['splash', 0.86, 1]];
-  nowAndThen('pi-fish1', jump, 1600, 4, 14, { roams: true, cues: splashes });
-  nowAndThen('pi-fish2', jump, 1900, 7, 22, { roams: true, cues: splashes });
-  nowAndThen('pi-fin1', swim, 5000, 6, 20, { cues: [['fin', 0.05]] });
-  nowAndThen('pi-fin2', swim, 6000, 12, 30, { bigShark: true, cues: [['fin', 0.05]] });
-  nowAndThen('pi-shark', arc, 3200, 20, 45, { bigShark: true, cues: [['shark_splash', 0.05, 0.6], ['shark_splash', 0.9]] });
+  for (const [id, { frames, ...options }] of Object.entries(ANIMALS)) {
+    const { duration, pause } = TIMING[id];
+    nowAndThen(id, frames, duration * 1000, ...pause, options);
+  }
 }

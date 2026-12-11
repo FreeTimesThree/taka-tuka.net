@@ -74,7 +74,7 @@ From back to front:
 
 ### Animals
 
-They appear at random intervals:
+They appear at random intervals (the times to play with, for the seagulls and the glow too, are in `src/animals/timing-configuration.js`):
 
 | Element | Movement | Duration | Pause | Position |
 |---|---|---|---|---|
@@ -97,7 +97,7 @@ One to three clouds (`src/sky/clouds.js`, drawings in `clouds.svg`) drift across
 
 ## Things to click
 
-To show that the scene is clickable, the palm tree, the sign and the chest light up three times each, 5, 20 and 40 seconds after loading, and then never again. The first click on something clickable (palm, skull, sign, chest, things) switches the glow off at once (`src/shared/glow.js`). The glow is gold by day and orange at night (`glowColor` in `src/sky/darkness.js`, set as a CSS variable by `main.js`, styles in `src/shared/glow.css`). The things from the chest do not glow; whoever opens the chest will find out.
+To show that the scene is clickable, the palm tree, the sign and the chest light up three times each, 5, 20 and 40 seconds after loading (`GLOW` in `src/animals/timing-configuration.js`), and then never again. The first click on something clickable (palm, skull, sign, chest, things) switches the glow off at once (`src/shared/glow.js`). The glow is gold by day and orange at night (`glowColor` in `src/sky/darkness.js`, set as a CSS variable by `main.js`, styles in `src/shared/glow.css`). The things from the chest do not glow; whoever opens the chest will find out.
 
 ### Treasure chest
 

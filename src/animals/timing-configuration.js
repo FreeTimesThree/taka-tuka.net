@@ -1,0 +1,31 @@
+// How long the animals take and how long they stay away. All times are in seconds.
+// - duration: how long the movement takes
+// - pause: shortest and longest wait before the next appearance
+export const TIMING = {
+  'pi-fish1': { duration: 1.6, pause: [9, 20] },
+  'pi-fish2': { duration: 1.9, pause: [10, 32] },
+  'pi-fin1': { duration: 5, pause: [13, 35] },
+  'pi-fin2': { duration: 6, pause: [18, 40] },
+  'pi-shark': { duration: 3.2, pause: [30, 65] },
+};
+
+// shark and front fin (pi-fin2) never show up together: at least this long after the other one has finished
+export const SHARK_GAP = 10;
+
+// the seagull flocks, in seconds (speed in pixels per second)
+export const GULLS = {
+  first: [25, 35], // wait before the first flock after loading
+  pause: [35, 70], // wait before the next flock, counted from when the last gull has gone
+  crossing: [6, 14], // how long one gull needs for the way across the window: shortest and longest
+  speed: 110, // the way across takes window width / speed, but within the limits of `crossing`
+  birds: [2, 4], // fewest and most gulls in a flock
+  stagger: [0.3, 1], // how much later each gull follows the one before
+  wingBeat: 0.42, // one swing of the wings, up or down
+};
+
+// the glow on palm, sign and chest that shows what can be clicked, in seconds
+export const GLOW = {
+  starts: [2, 8, 16], // after loading, it lights up in these rounds
+  pulses: 3, // how often it lights up in each round
+  pulse: .6, // one pulse, from dark to bright and back
+};

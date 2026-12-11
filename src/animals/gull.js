@@ -1,7 +1,9 @@
 // Two or three seagulls fly across the sky now and then, by day, one behind the other.
+// How long and how often is in timing-configuration.js.
+import { GULLS } from './timing-configuration.js';
 
-const SPEED = 0.11; // px per ms
-const BIRDS = 3; // the most that fly together
+const BIRDS = GULLS.birds[1]; // the most that fly together
+const between = ([least, most], rand) => least + rand() * (most - least);
 // the wings swing between up and down around the shoulder
 const FLAP = [{ transform: 'rotate(-5deg)' }, { transform: 'rotate(-85deg)' }];
 
@@ -24,18 +26,19 @@ export function flight(width, height, rand = Math.random, options = {}) {
     const y = base + Math.sin(t * Math.PI * 3 + phase) * height * 0.02;
     return { transform: `translate(${x}px, ${y}px) scale(${direction * scale}, ${scale})` };
   });
-  return { frames, duration: Math.min(14000, Math.max(6000, (width + 2 * size) / SPEED)) };
+  return { frames, duration: 1000 * Math.min(GULLS.crossing[1], Math.max(GULLS.crossing[0], (width + 2 * size) / GULLS.speed)) };
 }
 
 // two or three gulls with the same direction and speed, a little later, higher or lower and smaller one after the other
 export function flock(width, height, rand = Math.random) {
   const direction = rand() < 0.5 ? 1 : -1;
   const base = height * (0.12 + rand() * 0.14);
-  const count = rand() < 0.5 ? 2 : BIRDS;
+  const [fewest, most] = GULLS.birds;
+  const count = fewest + Math.floor(rand() * (most - fewest + 1));
   let delay = 0;
   return Array.from({ length: count }, (_, i) => {
     if (i > 0) {
-      delay += 700 + rand() * 600;
+      delay += 1000 * between(GULLS.stagger, rand);
     }
     const bird = flight(width, height, rand, { direction, base: base + (rand() * 2 - 1) * height * 0.04, phase: i * 0.8, size: 1 - 0.06 * i });
     return { ...bird, delay };
@@ -57,7 +60,7 @@ export function createFlock(doc) {
 
 export function startGull(doc, reducedMotion, isDay, sound, gulls) {
   const scene = doc.getElementById('pirate-island');
-  const wait = (first) => setTimeout(appear, first ? 8000 + Math.random() * 12000 : 25000 + Math.random() * 45000);
+  const wait = (first) => setTimeout(appear, 1000 * between(first ? GULLS.first : GULLS.pause, Math.random));
 
   function appear() {
     if (reducedMotion.matches || doc.hidden || !isDay()) {
@@ -70,7 +73,7 @@ export function startGull(doc, reducedMotion, isDay, sound, gulls) {
       const gull = gulls[i];
       gull.setAttribute('display', 'inline');
       const wings = [...gull.querySelectorAll('.pi-wing')].map((wing, j) =>
-        wing.animate(FLAP, { duration: 420, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out', delay: -60 * j - 130 * i }));
+        wing.animate(FLAP, { duration: 1000 * GULLS.wingBeat, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out', delay: -60 * j - 130 * i }));
       gull.firstElementChild.animate(frames, { duration, delay, easing: 'linear', fill: 'backwards' }).onfinish = () => {
         wings.forEach((wing) => wing.cancel());
         gull.setAttribute('display', 'none');
