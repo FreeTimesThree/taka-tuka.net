@@ -124,11 +124,13 @@ A wooden sign nailed to the palm trunk opens the settings (`src/settings/`), a c
 | Setting | Effect |
 |---|---|
 | About this website | Opens a dialog about the island and the idea behind the site. Text: `about` in `src/settings/settings.js`; a blank line starts a paragraph, a single line break is kept. |
-| Animation | Switches waves, animals, the rolling skull, the footer links and the movement of the sky and the things from the chest off or on. It starts off if the system asks for reduced motion. |
-| Sound | Switches the sounds on, off by default (see Sound below). |
+| Animation (button at the top right) | Switches waves, animals, the rolling skull, the footer links and the movement of the sky and the things from the chest off or on. It starts off if the system asks for reduced motion. |
+| Sound (button at the top right) | Switches the sounds on, off by default (see Sound below). |
 | Date `←` `→` | One day back or forward. |
 | Time `←` `→` and `←` `→` | One hour, and to the previous or next quarter of an hour (:00, :15, :30, :45; after :45 the hour moves on). Hours wrap around midnight without changing the day. |
 | Reset to now | Only shown while date or time are fixed. |
+
+Animation and sound are not in the panel but two see-through round buttons at the top right of the page (`src/settings/toggles.html`, icons drawn by hand, so no icon license is needed). Animation shows a pause icon while things move and a play icon while they stand still; sound shows a speaker, struck through when off. They are faint when off and stronger when on.
 
 Date and time are written into the URL fragment, exactly like `#date=...&time=...` in the section above, so a fixed moment can be shared as a link. Nothing is stored: after a reload everything is back to its start values.
 

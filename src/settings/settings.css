@@ -1,18 +1,190 @@
   /* a small panel at the bottom right, above the legal links: no backdrop, the scene stays visible and usable */
-  #settings-dialog { position: fixed; inset: auto 1rem 3.5rem auto; margin: 0; z-index: 3; width: min(24rem, calc(100vw - 2rem)); background: #fff6d5b8; }
-  #settings-dialog .setting { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin: 0 0 0.9rem; }
-  #settings-dialog .setting > span:first-child { min-width: 3.5rem; }
-  #settings-dialog label { display: flex; align-items: center; gap: 0.6rem; cursor: pointer; }
-  #settings-dialog input[type="checkbox"] { width: 1.2rem; height: 1.2rem; accent-color: #8b5a2b; }
-  #settings-dialog .stepper { display: inline-flex; align-items: center; gap: 0.35rem; }
-  #settings-dialog .stepper output { min-width: 2ch; text-align: right; font-variant-numeric: tabular-nums; }
-  #settings-dialog .stepper output + span { margin: 0 0.2rem 0 -0.2rem; }
-  #date-value { min-width: 6.5rem !important; text-align: center !important; }
-  #settings-dialog .stepper button, #settings-dialog .soft { border: 0; border-radius: 6px; background: #f1dc9c; color: #6b431a; font: inherit; cursor: pointer; }
-  #settings-dialog .stepper button:hover, #settings-dialog .soft:hover { background: #e8cb7a; }
-  #settings-dialog .stepper button { width: 2rem; height: 2rem; }
-  #settings-dialog .soft { padding: 4px 14px; }
-  #settings-dialog .soft[hidden] { display: none; }
-  #settings-dialog .pill { padding: 4px 14px; border: 0; border-radius: 99px; background: #8b5a2b; color: #ffffff; font: inherit; cursor: pointer; }
-  #settings-dialog .pill:hover { background: #a46b35; }
-  #settings-dialog :focus-visible { outline: 3px solid #f4c430; outline-offset: 2px; }
+  #settings-dialog {
+    position: fixed;
+    inset: auto 1rem 3.5rem auto;
+    margin: 0;
+    z-index: 3;
+    width: min(24rem, calc(100vw - 2rem));
+    background: #fff6d5b8;
+  }
+
+  #settings-dialog .setting {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin: 0 0 0.9rem;
+  }
+
+  #settings-dialog .setting>span:first-child {
+    min-width: 3.5rem;
+  }
+
+  /* label on the left, the steppers on the right; if the hour and minute steppers do not fit next to each other they go below each other */
+  #settings-dialog .setting {
+    justify-content: space-between;
+  }
+
+  #settings-dialog .steppers {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem 0.75rem;
+    flex: 1 1 8rem;
+  }
+
+  #settings-dialog label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    cursor: pointer;
+  }
+
+  #settings-dialog input[type="checkbox"] {
+    width: 1.2rem;
+    height: 1.2rem;
+    accent-color: #8b5a2b;
+  }
+
+  #settings-dialog .stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  #settings-dialog .stepper output {
+    min-width: 2ch;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #settings-dialog .stepper output+span {
+    margin: 0 0 0 0.2rem;
+  }
+
+  /* hour and minute are equally wide, so the arrows line up when they are below each other */
+  #settings-dialog .stepper.time {
+    width: 8.4rem;
+    justify-content: space-between;
+  }
+
+  #settings-dialog .stepper.time>span {
+    display: inline-flex;
+    align-items: baseline;
+  }
+
+  #date-value {
+    min-width: 6.5rem !important;
+    text-align: center !important;
+  }
+
+  #settings-dialog .stepper button,
+  #settings-dialog .soft {
+    border: 0;
+    border-radius: 6px;
+    background: #f1dc9c;
+    color: #6b431a;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  #settings-dialog .stepper button:hover,
+  #settings-dialog .soft:hover {
+    background: #e8cb7a;
+  }
+
+  #settings-dialog .stepper button {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  #settings-dialog .soft {
+    padding: 4px 14px;
+  }
+
+  #settings-dialog .soft[hidden] {
+    display: none;
+  }
+
+  #settings-dialog .pill {
+    padding: 4px 14px;
+    border: 0;
+    border-radius: 99px;
+    background: #8b5a2b;
+    color: #ffffff;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  #settings-dialog .pill:hover {
+    background: #a46b35;
+  }
+
+  #settings-dialog :focus-visible {
+    outline: 3px solid #f4c430;
+    outline-offset: 2px;
+  }
+
+  /* animation and sound: two see-through buttons at the top right; faint when off, stronger when on */
+  #toggles {
+    position: fixed;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 3;
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  #toggles button {
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0.35rem;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #AAAACC;
+    cursor: pointer;
+    opacity: 0.35;
+    transition: opacity 0.2s;
+    filter: drop-shadow(0 0 2px #00000080);
+  }
+
+  #toggles button[aria-pressed="true"] {
+    opacity: 0.8;
+  }
+
+  #toggles button:hover,
+  #toggles button:focus-visible {
+    opacity: 1;
+  }
+
+  #toggles :focus-visible {
+    outline: 3px solid #f4c430;
+    outline-offset: 2px;
+  }
+
+  #toggles svg {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  #toggles .play,
+  #toggles .speaker {
+    fill: currentColor;
+  }
+
+  /* running: show "pause", standing still: show "play"; sound on: speaker with waves, off: struck through */
+  #setting-animation[aria-pressed="true"] .play,
+  #setting-animation[aria-pressed="false"] .pause {
+    display: none;
+  }
+
+  #setting-sound[aria-pressed="true"] .off,
+  #setting-sound[aria-pressed="false"] .waves {
+    display: none;
+  }

@@ -1,4 +1,5 @@
-// The settings dialog behind the "Taka-Tuka" sign: animation, sound, description, date and time.
+// The settings dialog behind the "Taka-Tuka" sign: description, date and time. The animation and sound
+// switches are two buttons at the top right of the page.
 // Date and time are written into the URL fragment (#date=...&time=...), which main.js already follows.
 import { currentDate, currentHour } from '../sky/clock.js';
 import { showDialog } from '../shared/dialog.js';
@@ -42,8 +43,14 @@ export function setupSettings(doc, motionQuery, sound) {
     doc.dispatchEvent(new Event('motionchange')); // for what is moved by the script
   };
   applyAnimation();
-  animation.addEventListener('change', () => { state.animation = animation.checked; applyAnimation(); });
-  soundSwitch.addEventListener('change', () => { state.sound = soundSwitch.checked; sound.setEnabled(state.sound); });
+  // the two round buttons at the top right; the icon shows the state, aria-pressed tells screen readers
+  const show = () => {
+    animation.setAttribute('aria-pressed', state.animation);
+    soundSwitch.setAttribute('aria-pressed', state.sound);
+  };
+  show();
+  animation.addEventListener('click', () => { state.animation = !state.animation; applyAnimation(); show(); });
+  soundSwitch.addEventListener('click', () => { state.sound = !state.sound; sound.setEnabled(state.sound); show(); });
 
   const now = () => ({ date: currentDate(location.hash), minutes: Math.round(currentHour(location.hash) * 60) % 1440 });
   const fixed = () => /(^|[#&])(date|time)=/.test(location.hash);
@@ -85,8 +92,6 @@ export function setupSettings(doc, motionQuery, sound) {
     // the sign opens the panel and closes it again
     toggle() {
       if (dialog.open) { return dialog.close(); }
-      animation.checked = state.animation;
-      soundSwitch.checked = state.sound;
       refresh();
       dialog.show();
     },

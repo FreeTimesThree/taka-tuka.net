@@ -11,29 +11,30 @@
     <button type="button" id="setting-about" class="pill">About this website</button>
   </div>
 
-  <div class="setting"><label><input type="checkbox" id="setting-animation"> Animation</label></div>
-  <div class="setting"><label><input type="checkbox" id="setting-sound"> Sound</label></div>
-
   <div class="setting" role="group" aria-labelledby="setting-date-label">
     <span id="setting-date-label">Date</span>
-    <span class="stepper">
-      <button type="button" id="date-prev" aria-label="Previous day">←</button>
-      <output id="date-value"></output>
-      <button type="button" id="date-next" aria-label="Next day">→</button>
+    <span class="steppers">
+      <span class="stepper">
+        <button type="button" id="date-prev" aria-label="Previous day">←</button>
+        <output id="date-value"></output>
+        <button type="button" id="date-next" aria-label="Next day">→</button>
+      </span>
     </span>
   </div>
 
   <div class="setting" role="group" aria-labelledby="setting-time-label">
     <span id="setting-time-label">Time</span>
-    <span class="stepper">
-      <button type="button" id="hour-prev" aria-label="Previous hour">←</button>
-      <output id="hour-value" aria-label="Hour"></output><span aria-hidden="true">h</span>
-      <button type="button" id="hour-next" aria-label="Next hour">→</button>
-    </span>
-    <span class="stepper">
-      <button type="button" id="minute-prev" aria-label="Previous quarter of an hour">←</button>
-      <output id="minute-value" aria-label="Minute"></output><span aria-hidden="true">min</span>
-      <button type="button" id="minute-next" aria-label="Next quarter of an hour">→</button>
+    <span class="steppers">
+      <span class="stepper time">
+        <button type="button" id="hour-prev" aria-label="Previous hour">←</button>
+        <span><output id="hour-value" aria-label="Hour"></output><span aria-hidden="true">h</span></span>
+        <button type="button" id="hour-next" aria-label="Next hour">→</button>
+      </span>
+      <span class="stepper time">
+        <button type="button" id="minute-prev" aria-label="Previous quarter of an hour">←</button>
+        <span><output id="minute-value" aria-label="Minute"></output><span aria-hidden="true">min</span></span>
+        <button type="button" id="minute-next" aria-label="Next quarter of an hour">→</button>
+      </span>
     </span>
   </div>
 
