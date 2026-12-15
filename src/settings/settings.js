@@ -22,7 +22,7 @@ const about = {
   You can check out the links below to get more info on this project and FreeTimesThree`,
   links: [
     ['taka-tuka repository', 'https://github.com/FreeTimesThree/taka-tuka.net'],
-    ['FreeTimesThree', 'https://codeberg.org/freetimesthree/']
+    ['FreeTimesThree', 'https://github.com/FreeTimesThree']
   ],
 };
 
