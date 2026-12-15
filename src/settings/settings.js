@@ -1,6 +1,7 @@
 // The settings dialog behind the "Taka-Tuka" sign: description, date and time. The animation and sound
 // switches are two buttons at the top right of the page.
 // Date and time are written into the URL fragment (#date=...&time=...), which main.js already follows.
+import { version } from '../../package.json'; // the one place where the version is kept
 import { currentDate, currentHour } from '../sky/clock.js';
 import { showDialog } from '../shared/dialog.js';
 import { formatDate, fragment, hourOf, minuteOf, stepDay, stepHour, stepMinute } from './time.js';
@@ -32,6 +33,8 @@ export function setupSettings(doc, motionQuery, sound) {
   const state = { animation: !motionQuery.matches, sound: false };
   const dialog = doc.getElementById('settings-dialog');
   const get = (id) => doc.getElementById(id);
+
+  get('app-version').textContent = version;
 
   const animation = get('setting-animation');
   const soundSwitch = get('setting-sound');

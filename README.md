@@ -135,6 +135,8 @@ A wooden sign nailed to the palm trunk opens the settings (`src/settings/`), a c
 
 Animation and sound are not in the panel but two see-through round buttons at the top right of the page (`src/settings/toggles.html`, icons drawn by hand, so no icon license is needed). Animation shows a pause icon while things move and a play icon while they stand still; sound shows a speaker, struck through when off. They are faint when off and stronger when on.
 
+The version of the site is kept in one place, `version` in `package.json`, and shown at the bottom of the panel. Raise it there for a release. Which part follows from the commit messages since the last release: a breaking change (`!` or `BREAKING CHANGE`) raises the major number, a `feat` the minor, a `fix` the patch; below 1.0.0 a breaking change also only raises the minor. Then tag the commit, for example `git tag v1.11.0`.
+
 Date and time are written into the URL fragment, exactly like `#date=...&time=...` in the section above, so a fixed moment can be shared as a link. Nothing is stored: after a reload everything is back to its start values.
 
 The sign is lettered in Short Stack (SIL Open Font License). The font file is part of the site, nothing is loaded from Google.

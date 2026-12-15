@@ -206,3 +206,10 @@
   #setting-sound[aria-pressed="false"] .waves {
     display: none;
   }
+
+  #settings-dialog .version {
+    margin: 0;
+    font-size: 0.8rem;
+    text-align: right;
+    color: #6b5a45;
+  }

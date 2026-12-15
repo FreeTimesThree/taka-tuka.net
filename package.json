@@ -1,5 +1,6 @@
 {
   "name": "taka-tuka.net",
+  "version": "1.11.0",
   "private": true,
   "license": "GPL-3.0-or-later",
   "type": "module",
