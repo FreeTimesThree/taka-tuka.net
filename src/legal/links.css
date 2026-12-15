@@ -1,8 +1,112 @@
-  #legal { position: fixed; z-index: 1; right: 8px; bottom: 10px; display: flex; gap: 8px; font: 13px/1.8 system-ui, sans-serif; }
-  /* each link floats on the water by itself and holds still to be clicked */
-  #legal a { padding: 2px 10px; border-radius: 99px; background: #fff6d5cc; color: #3a2f24; animation: legal-float 4s ease-in-out infinite alternate; }
-  #legal a:nth-child(2) { animation-delay: -1.4s; }
-  #legal a:nth-child(3) { animation-delay: -2.8s; }
-  #legal a:hover, #legal a:focus-visible { animation-play-state: paused; }
-  @keyframes legal-float { from { transform: translateY(-3px) rotate(-2deg); } to { transform: translateY(3px) rotate(2deg); } }
-  .pi-still #legal a { animation: none; }
+  /* the legal links: bold words floating on the water. A line below them grows into a bubble
+     around the link under the pointer (after the "liquid glass" menu by Kevin Powell). */
+  #legal {
+    --legal-spring: linear(0, 0.029 1.6%, 0.123 3.5%, 0.651 10.6%, 0.862 14.1%, 1.002 17.7%, 1.046 19.6%, 1.074 21.6%, 1.087 23.9%, 1.086 26.6%, 1.014 38.5%, 0.994 46.3%, 1);
+    position: fixed;
+    z-index: 1;
+    right: 8px;
+    bottom: 10px;
+    padding: 4px 4px 12px;
+    font: 700 13px/1.8 system-ui, sans-serif;
+    isolation: isolate;
+  }
+
+  #legal ul {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* the bar and the bubble stand still, only the words float; they hold still to be clicked */
+  #legal a {
+    display: block;
+    padding: 4px 14px;
+    color: #ffa726;
+    /* a dark edge keeps the orange readable on the light and the dark parts of the waves */
+    text-shadow: 0 0 3px #031030, 0 0 3px #031030, 0 1px 2px #031030;
+    text-decoration: none;
+    transition: color 0.3s;
+    animation: legal-float 4s ease-in-out infinite alternate;
+  }
+
+  #legal li:nth-child(2) a {
+    animation-delay: -1.4s;
+  }
+
+  #legal li:nth-child(3) a {
+    animation-delay: -2.8s;
+  }
+
+  #legal a:hover,
+  #legal a:focus-visible {
+    animation-play-state: paused;
+  }
+
+  /* on the light bubble the words turn dark */
+  #legal a:hover,
+  #legal a:focus-visible {
+    color: #3a2f24;
+    text-shadow: none;
+  }
+
+  @keyframes legal-float {
+    from { transform: translateY(-2px) rotate(-1.5deg); }
+    to { transform: translateY(2px) rotate(1.5deg); }
+  }
+
+  /* without anchor positioning there is no bubble: the link itself lights up */
+  @supports not (anchor-name: --legal-hovered) {
+    #legal a {
+      border-radius: 99px;
+    }
+
+    #legal a:hover,
+    #legal a:focus-visible {
+      background: #ffffffb3;
+    }
+  }
+
+  @supports (anchor-name: --legal-hovered) {
+    /* the list is the anchor of the bubble until a link is hovered or focused; then that link is.
+       (The bar itself cannot be it: the bubble is positioned inside the bar.) */
+    #legal ul {
+      anchor-name: --legal-hovered;
+    }
+
+    #legal li:hover,
+    #legal li:has(a:focus-visible) {
+      anchor-name: --legal-hovered;
+    }
+
+    /* at rest a thin line below the links, with the pointer on a link a bubble around it */
+    #legal::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      position-anchor: --legal-hovered;
+      top: calc(anchor(bottom) + 4px);
+      bottom: calc(anchor(bottom) - 8px);
+      left: calc(anchor(left) + 1.25rem);
+      right: calc(anchor(right) + 1.25rem);
+      border-radius: 99px;
+      background: #ffffffb3;
+      transition: 500ms var(--legal-spring);
+    }
+
+    #legal:has(a:hover, a:focus-visible)::before {
+      top: anchor(top);
+      bottom: anchor(bottom);
+      left: anchor(left);
+      right: anchor(right);
+    }
+  }
+
+  /* with the animation off nothing floats and the bubble just appears */
+  .pi-still #legal a {
+    animation: none;
+  }
+
+  .pi-still #legal::before {
+    transition: none;
+  }

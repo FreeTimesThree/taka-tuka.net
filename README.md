@@ -180,7 +180,7 @@ The coconuts grow back together some time after the last click, slowly (4 second
 
 ## Legal pages
 
-- Imprint and privacy policy (German and English) and a licenses page are in `src/legal/`, linked at the bottom right of the page. The links bob on the water and hold still under the pointer or keyboard focus.
+- Imprint and privacy policy (German and English) and a licenses page are in `src/legal/`, linked at the bottom right of the page. The bold orange words (with a dark edge, so they stand out from the waves) float on the water one by one, without a background, and hold still under the pointer or keyboard focus. A thin line below them grows into a pill-shaped bubble around the link under the pointer or focus and slides on from link to link (CSS anchor positioning, after the "liquid glass" menu by Kevin Powell, https://codepen.io/kevinpowell/pen/vENZzBd); where the browser cannot do that, the link just lights up.
 - The licenses page is generated at build time: this website's license, everything delivered with it, and the tools used to build it. New runtime dependencies appear automatically; other third-party files are listed in `src/legal/licenses.js`.
 - When the hosting changes or the page starts to collect or load anything, update the privacy policy.
 
