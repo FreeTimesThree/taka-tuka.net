@@ -1,6 +1,8 @@
-  /* the legal links: bold words floating on the water. A line below them grows into a bubble
+  /* the legal links: bold words floating on the water. A line below them sways gently and makes room for a bubble
      around the link under the pointer (after the "liquid glass" menu by Kevin Powell). */
   #legal {
+    --legal-duration: 1150ms; /* how long each of the two steps takes: the line moves sideways, then it grows into the bubble */
+    --legal-delay: 150ms; /* how long the first step has a head start */
     --legal-spring: linear(0, 0.029 1.6%, 0.123 3.5%, 0.651 10.6%, 0.862 14.1%, 1.002 17.7%, 1.046 19.6%, 1.074 21.6%, 1.087 23.9%, 1.086 26.6%, 1.014 38.5%, 0.994 46.3%, 1);
     position: fixed;
     z-index: 1;
@@ -51,8 +53,8 @@
   }
 
   @keyframes legal-float {
-    from { transform: translateY(-2px) rotate(-1.5deg); }
-    to { transform: translateY(2px) rotate(1.5deg); }
+    from { transform: translateY(-3px) rotate(-2.2deg); }
+    to { transform: translateY(3px) rotate(2.2deg); }
   }
 
   /* without anchor positioning there is no bubble: the link itself lights up */
@@ -67,6 +69,13 @@
     }
   }
 
+  /* the swaying of the line fades out while the bubble grows, and comes back with the line */
+  @property --legal-sway {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 1;
+  }
+
   @supports (anchor-name: --legal-hovered) {
     /* the list is the anchor of the bubble until a link is hovered or focused; then that link is.
        (The bar itself cannot be it: the bubble is positioned inside the bar.) */
@@ -79,7 +88,8 @@
       anchor-name: --legal-hovered;
     }
 
-    /* at rest a thin line below the links, with the pointer on a link a bubble around it */
+    /* at rest a thin line below the links that sways a little back and forth, like on the water.
+       With the pointer on a link the same line grows into the bubble around that link. */
     #legal::before {
       content: "";
       position: absolute;
@@ -91,7 +101,26 @@
       right: calc(anchor(right) + 1.25rem);
       border-radius: 99px;
       background: #ffffffb3;
-      transition: 500ms var(--legal-spring);
+      animation: legal-sway 3.2s ease-in-out infinite alternate;
+      /* going back to rest: first shrink to the line, then slide back along it */
+      transition:
+        top var(--legal-duration) var(--legal-spring),
+        bottom var(--legal-duration) var(--legal-spring),
+        left var(--legal-duration) var(--legal-spring) var(--legal-delay),
+        right var(--legal-duration) var(--legal-spring) var(--legal-delay),
+        --legal-sway var(--legal-duration);
+    }
+
+    @keyframes legal-sway {
+      from {
+        translate: 0 calc(var(--legal-sway) * -2.2px);
+        rotate: calc(var(--legal-sway) * -1.5deg);
+      }
+
+      to {
+        translate: 0 calc(var(--legal-sway) * 2.2px);
+        rotate: calc(var(--legal-sway) * 1.5deg);
+      }
     }
 
     #legal:has(a:hover, a:focus-visible)::before {
@@ -99,6 +128,14 @@
       bottom: anchor(bottom);
       left: anchor(left);
       right: anchor(right);
+      --legal-sway: 0;
+      /* to a link: first the line slides under it (still swaying), then it grows into the bubble behind it */
+      transition:
+        left var(--legal-duration) var(--legal-spring),
+        right var(--legal-duration) var(--legal-spring),
+        top var(--legal-duration) var(--legal-spring) var(--legal-delay),
+        bottom var(--legal-duration) var(--legal-spring) var(--legal-delay),
+        --legal-sway var(--legal-duration) var(--legal-delay);
     }
   }
 
@@ -108,5 +145,6 @@
   }
 
   .pi-still #legal::before {
+    animation: none;
     transition: none;
   }
