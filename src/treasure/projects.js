@@ -51,7 +51,8 @@ export const projects = [
     place: [436, 413, -11],
     text: 'Small logic games for the phone, for passing time intelligently. No tracking, no ads. Still in planning.',
     links: [
-      ['Repository', github('mindwhile')]
+      ['Repository', github('mindwhile')],
+      ['Website', pages('mindwhile')]
     ] 
   },
   { 
