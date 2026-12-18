@@ -13,6 +13,7 @@ import { setupSettings } from './settings/settings.js';
 import { setupSign } from './sign/sign.js';
 import { drawSky } from './sky/sky.js';
 import { playTransition } from './sky/transition.js';
+import { setupWeather } from './weather/weather.js';
 import { setupTimeDialog } from './time/time-dialog.js';
 import { setupTreasure } from './treasure/treasure.js';
 
@@ -55,6 +56,7 @@ setInterval(() => render(moment(location.hash)), 60_000);
 // rising and setting depend on the shape of the window
 addEventListener('resize', () => render(shown));
 startClouds(document, reducedMotion);
+setupWeather(document, reducedMotion);
 startAnimals(document, reducedMotion, sound);
 startGull(document, reducedMotion, () => darkness(shown.hour) < 0.6, sound, gulls);
 setupPirate(document, sound);

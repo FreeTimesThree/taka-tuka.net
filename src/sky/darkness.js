@@ -18,7 +18,7 @@ export function darkness(hour) {
 export function collectColors(scene) {
   const colors = [];
   scene.querySelectorAll('[fill], [stroke], [stop-color]').forEach((el) => {
-    if (el.closest('#pi-sun, #pi-moon')) { return; }
+    if (el.closest('#pi-sun, #pi-moon, #pi-storm')) { return; }
     for (const attr of ['fill', 'stroke', 'stop-color']) {
       const value = el.getAttribute(attr);
       if (!value || !value.startsWith('#')) { continue; }

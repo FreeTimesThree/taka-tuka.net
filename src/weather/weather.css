@@ -1,0 +1,49 @@
+  /* the storm: a class on the page (`pi-raining`) darkens the sky, the clouds and the whole scene a little, and lets it rain.
+     The times and strengths are set by the script from `STORM` in timing-configuration.js. */
+  #pi-storm-sky {
+    opacity: 0;
+    transition: opacity var(--pi-storm-fade, 4s);
+  }
+
+  .pi-raining #pi-storm-sky {
+    opacity: var(--pi-storm-sky, 0.5);
+  }
+
+  #pi-storm {
+    opacity: 0;
+    transition: opacity var(--pi-storm-fade, 4s);
+  }
+
+  .pi-raining #pi-storm {
+    opacity: 1;
+  }
+
+  #pi-rain-near {
+    animation: pi-fall-near 0.75s linear infinite;
+  }
+
+  #pi-rain-far {
+    animation: pi-fall-far 1.1s linear infinite;
+  }
+
+  @keyframes pi-fall-near {
+    to { transform: translateY(170px); }
+  }
+
+  @keyframes pi-fall-far {
+    to { transform: translateY(230px); }
+  }
+
+  /* the clouds get dark with the sky (the number is the one of a click on a cloud, see sky.css) */
+  .pi-raining :is(#pi-cloud1, #pi-cloud2, #pi-cloud3) {
+    --pi-cloud-dim: var(--pi-storm-clouds, 0.55);
+  }
+
+  :is(#pi-cloud1, #pi-cloud2, #pi-cloud3) {
+    transition: --pi-cloud-dim var(--pi-storm-fade, 4s);
+  }
+
+  .pi-still #pi-rain-near,
+  .pi-still #pi-rain-far {
+    animation: none;
+  }

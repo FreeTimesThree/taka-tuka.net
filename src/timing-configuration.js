@@ -45,6 +45,16 @@ export const CLOUDS = {
   dim: 0.7, // how dark it gets at the most (1 = not at all)
 };
 
+// the storm (easter egg), in seconds
+export const STORM = {
+  clicks: [4, 9], // so many clicks on the clouds bring the rain (a number from this range is drawn each time) ...
+  window: 45, // ... if they come within this time; older clicks are forgotten
+  rain: [12, 20], // how long it rains
+  fade: 4, // the sky gets dark and the rain starts, and the other way round
+  sky: 0.55, // how dark the sky gets (0 to 1)
+  clouds: 0.55, // how dark the clouds get (1 = not at all)
+};
+
 // the firework of the third coconut (night), in seconds
 export const FIREWORKS = {
   shells: 6, // how many rockets are fired one after another

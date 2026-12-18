@@ -20,6 +20,12 @@ What is not done or not decided yet. What the website does today is described in
 
 - The treasure chest is to get more detail.
 
+## Storm
+
+- Next step: while it rains, a click on a cloud lets a lightning strike the island (a zigzag line, a flash, perhaps coconuts fall).
+- The rain and thunder have no sound yet. Two CC0 sounds are needed.
+- Is the sea to get a little darker in the storm too? Only the sky and the clouds are.
+
 ## Usability
 
 - The things from the chest are small (about 30 px), which makes them hard to tap on a phone.

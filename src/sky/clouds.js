@@ -50,8 +50,10 @@ export function startClouds(doc, reducedMotion, rand = Math.random) {
   for (const id of SLOTS) {
     const cloud = doc.getElementById(id);
     cloud.addEventListener('click', () => {
+      // darker than it is just now (during a storm the clouds are dark already), and back to what it was
+      const now = parseFloat(getComputedStyle(cloud).getPropertyValue('--pi-cloud-dim')) || 1;
       cloud.animate(
-        [{ '--pi-cloud-dim': 1 }, { '--pi-cloud-dim': CLOUDS.dim, offset: 0.3 }, { '--pi-cloud-dim': 1 }],
+        [{ '--pi-cloud-dim': now }, { '--pi-cloud-dim': now * CLOUDS.dim, offset: 0.3 }, { '--pi-cloud-dim': now }],
         { duration: 1000 * CLOUDS.flash, easing: 'ease-in-out' },
       );
     });
