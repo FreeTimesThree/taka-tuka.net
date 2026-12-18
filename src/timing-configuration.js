@@ -15,7 +15,7 @@ export const SHARK_GAP = 10;
 // the seagull flocks, in seconds (speed in pixels per second)
 export const GULLS = {
   first: [25, 35], // wait before the first flock after loading
-  pause: [35, 70], // wait before the next flock, counted from when the last gull has gone
+  pause: [35, 90], // wait before the next flock, counted from when the last gull has gone
   crossing: [6, 14], // how long one gull needs for the way across the window: shortest and longest
   speed: 110, // the way across takes window width / speed, but within the limits of `crossing`
   birds: [2, 4], // fewest and most gulls in a flock
@@ -37,5 +37,11 @@ export const COCONUTS = {
   fall: 0.45, // from the palm to the sand
   roll: 1.1, // on the sand to the water (the first two coconuts)
   bee: 6, // the insect flies away to the right (day)
-  fireworks: 1.75, // the sparks shoot out and fade (night)
+};
+
+// the firework of the third coconut (night), in seconds
+export const FIREWORKS = {
+  shells: 6, // how many rockets are fired one after another
+  gap: [0.25, 0.75], // pause between two rockets
+  rise: [0.3, 1.3], // a rocket rises to its burst
 };

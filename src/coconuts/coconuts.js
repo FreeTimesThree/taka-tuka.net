@@ -1,13 +1,12 @@
 // The three coconuts on the palm are an easter egg. A click on them takes one, right to left:
 // the first two roll into the water on the right, the third bursts on the sand.
-// By day an insect flies out of it to the right, at night a firework shoots into the sky.
+// By day an insect flies out of it to the right, at night a firework (see ../fireworks) shoots into the sky.
 // The coconuts grow back some time after the last click; until then a click does nothing.
 import { COCONUTS } from '../timing-configuration.js';
+import { startFireworks } from '../fireworks/fireworks.js';
 
 const SVG = 'http://www.w3.org/2000/svg';
 const SAND = { centerX: 300, bottom: 520, halfWidth: 300, height: 130 }; // the dome of the island
-const SPARKS = ['#ff4d4d', '#ffd93b', '#4dd2ff', '#7dff6a', '#ff7ad9', '#ffffff', '#ff9a3c'];
-const GRAVITY = 360; // how fast the sparks bend down, in island units per second squared (for a flight of one second)
 const SHELL = ['#c8915a', '#8b5a2b', '#ffffff'];
 
 // height of the sand at this place, in island units
@@ -94,27 +93,8 @@ export function setupCoconuts(doc, reducedMotion, isDay, sound) {
     };
   }
 
-  // at night: sparks shoot into the sky, bend over and fall, like thrown. Each flies along a parabola,
-  // which is a quadratic curve: start, the point halfway up the launch line, and where it lands.
-  function firework({ x, y }) {
-    sound?.play('firework');
-    const count = 8 + Math.floor(Math.random() * 3);
-    for (let i = 0; i < count; i++) {
-      const angle = (-(25 + (130 * (i + Math.random() * 0.6)) / count) * Math.PI) / 180;
-      const speed = 380 + Math.random() * 140;
-      const dx = Math.cos(angle) * speed;
-      const dy = Math.sin(angle) * speed;
-      const spark = make('path', {
-        d: `M${x} ${y} q${dx / 2} ${dy / 2} ${dx} ${dy + GRAVITY / 2}`, pathLength: 1, fill: 'none', stroke: SPARKS[i % SPARKS.length],
-        'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-dasharray': '0.5 3',
-      });
-      once(spark, [
-        { strokeDashoffset: 0.5, opacity: 1 },
-        { strokeDashoffset: -0.6, opacity: 1, offset: 0.7 },
-        { strokeDashoffset: -1, opacity: 0 },
-      ], { duration: 1000 * COCONUTS.fireworks, easing: 'ease-out' });
-    }
-  }
+  // at night: a salvo of rockets rises from the nut
+  const firework = (origin) => startFireworks({ doc, island, origin, sound });
 
   function burst(nut) {
     const { x, y, r } = shape(nut);
