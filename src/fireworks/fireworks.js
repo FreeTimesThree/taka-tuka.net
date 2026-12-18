@@ -1,7 +1,7 @@
 // The firework of the coconut easter egg (night): a salvo of rockets rises from the sand and bursts into
 // sparks. Everything is plain SVG in the island: every spark is a path along its flight (a parabola), and a
 // short dash that runs along it draws the glowing head, a longer, fainter one the tail.
-// The shapes of the bursts follow the "Fireworks Simulator" by Caleb Miller (MIT, https://codepen.io/MillerTime/pen/XgpNwb).
+// The kinds of bursts are inspired by the "Fireworks Simulator" by Caleb Miller (https://codepen.io/MillerTime/pen/XgpNwb); no code is taken from it.
 import { FIREWORKS } from '../timing-configuration.js';
 
 const SVG = 'http://www.w3.org/2000/svg';

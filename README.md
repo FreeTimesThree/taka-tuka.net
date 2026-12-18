@@ -170,7 +170,7 @@ The three coconuts on the palm are an easter egg (`src/coconuts/`). They do not 
 
 1. The first falls onto the sand, rolls to the right and sinks in the water.
 2. The second does the same.
-3. The third bursts on the sand. By day a bee flies out of it and away to the right, out of the window; at night a salvo of five rockets (`src/fireworks/`) rises from the sand and bursts in the sky, as a ball, a tilted ring or a golden willow (the kinds follow the "Fireworks Simulator" by Caleb Miller, MIT). Every spark is an SVG path along its flight, with a bright head and a fainter tail running along it; times in `FIREWORKS` in `src/timing-configuration.js`.
+3. The third bursts on the sand. By day a bee flies out of it and away to the right, out of the window; at night a salvo of five rockets (`src/fireworks/`) rises from the sand and bursts in the sky, as a ball, a tilted ring or a golden willow (the kinds are inspired by the "Fireworks Simulator" by Caleb Miller, https://codepen.io/MillerTime/pen/XgpNwb, which is credited on the licenses page). Every spark is an SVG path along its flight, with a bright head and a fainter tail running along it; times in `FIREWORKS` in `src/timing-configuration.js`.
 
 The coconuts grow back together some time after the last click, slowly (4 seconds) (180 seconds, in `COCONUTS` in `src/timing-configuration.js`, where the other times are too). Until then a click on the spot does nothing, and it does not roll out the skull. With the animation switched off the coconut just disappears. Each coconut lands with a knock, the first two splash like a fish when they reach the water; the bee buzzes and the firework crackles (see Sound).
 

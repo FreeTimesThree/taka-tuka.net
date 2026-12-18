@@ -54,6 +54,8 @@ export function licensesHtml() {
     ...ASSETS.map(({ name, license, file }) => entry(name, license, read(file))),
     ...sounds(),
     ...packages(),
+    '<h2>Inspiration</h2>',
+    '<p>The firework takes its kinds of bursts from the <a href="https://codepen.io/MillerTime/pen/XgpNwb">Fireworks Simulator</a> by Caleb Miller. No code was taken over.</p>',
     '<h2>Used to build and test it</h2>',
     '<p>These tools are not part of the delivered website.</p>',
     `<ul>\n${tools.join('\n')}\n</ul>`,
