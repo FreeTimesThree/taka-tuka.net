@@ -53,6 +53,8 @@ export const STORM = {
   fade: 4, // the sky gets dark and the rain starts, and the other way round
   sky: 0.55, // how dark the sky gets (0 to 1)
   clouds: 0.55, // how dark the clouds get (1 = not at all)
+  bolt: 0.5, // how long a lightning flashes and fades
+  gap: 1, // at least this long between two lightnings
 };
 
 // the firework of the third coconut (night), in seconds

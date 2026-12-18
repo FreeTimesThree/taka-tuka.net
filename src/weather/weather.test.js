@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createTally } from './weather.js';
+import { boltPoints, createTally } from './weather.js';
 
 const fixed = (value) => () => value; // random: 0 gives the lowest number, 1 the highest
 
@@ -20,5 +20,22 @@ describe('createTally', () => {
     const count = (tally) => { let n = 0; while (!tally.click(n)) { n++; } return n + 1; };
     expect(count(lowest)).toBe(7);
     expect(count(highest)).toBe(12);
+  });
+});
+
+describe('boltPoints', () => {
+  const from = { x: 100, y: 50 };
+  const to = { x: 300, y: 400 };
+  it('runs from the cloud to the target and branches off the way', () => {
+    const { main, branch } = boltPoints(from, to, Math.random);
+    expect(main[0]).toEqual(from);
+    expect(main.at(-1)).toEqual(to);
+    expect(main.length).toBeGreaterThan(5);
+    expect(branch.length).toBeGreaterThan(1);
+    expect(main).toContainEqual(branch[0]);
+  });
+  it('wobbles sideways, but not out of the picture', () => {
+    const { main } = boltPoints(from, to, Math.random);
+    expect(main.every(({ x }) => x > 0 && x < 500)).toBe(true);
   });
 });

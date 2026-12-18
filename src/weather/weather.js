@@ -1,6 +1,9 @@
 // The storm, an easter egg: whoever clicks the clouds often enough over some time makes the sky dark and it rains
 // for a while. What the sky, the clouds and the rain look like is in weather.css and weather.svg.
+// While it rains, a click on a cloud lets a lightning strike the palm tree.
 import { STORM } from '../timing-configuration.js';
+
+const SVG = 'http://www.w3.org/2000/svg';
 
 const CLOUDS = ['pi-cloud1', 'pi-cloud2', 'pi-cloud3'];
 const between = ([from, to], random) => from + (to - from) * random();
@@ -21,6 +24,33 @@ export function createTally({ clicks = STORM.clicks, window = STORM.window, rand
     },
   };
 }
+
+// the points of a lightning from `from` to `to`: a zigzag that wobbles sideways a little more in the middle,
+// and a branch that leaves it somewhere and ends before it gets anywhere
+export function boltPoints(from, to, random = Math.random, steps = 9) {
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  const length = Math.hypot(dx, dy);
+  const side = { x: -dy / length, y: dx / length }; // sideways, at a right angle to the way
+  const main = Array.from({ length: steps + 1 }, (_, i) => {
+    const t = i / steps;
+    const sway = i === 0 || i === steps ? 0 : (random() - 0.5) * length * 0.16 * Math.sin(t * Math.PI);
+    return { x: from.x + dx * t + side.x * sway, y: from.y + dy * t + side.y * sway };
+  });
+  const start = main[Math.floor(steps * (0.3 + random() * 0.3))];
+  const turn = (random() < 0.5 ? -1 : 1) * (0.35 + random() * 0.3);
+  const branch = Array.from({ length: 4 }, (_, i) => {
+    const t = (i / 3) * 0.32;
+    const wobble = i === 0 ? 0 : (random() - 0.5) * length * 0.05;
+    return {
+      x: start.x + (dx + side.x * length * turn) * t + side.x * wobble,
+      y: start.y + (dy + side.y * length * turn) * t + side.y * wobble,
+    };
+  });
+  return { main, branch };
+}
+
+const line = (points) => `M${points.map(({ x, y }) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L')}`;
 
 export function setupWeather(doc, reducedMotion, random = Math.random) {
   const root = doc.documentElement;
@@ -53,10 +83,55 @@ export function setupWeather(doc, reducedMotion, random = Math.random) {
     timer = setTimeout(stop, 1000 * between(STORM.rain, random));
   }
 
+  // a lightning from the cloud to the top of the palm tree: the sky flashes, the bolt stays a moment and fades
+  let lastBolt = -Infinity;
+  function strike(cloud) {
+    const now = performance.now() / 1000;
+    if (now - lastBolt < STORM.gap) { return; }
+    lastBolt = now;
+    const above = cloud.getBoundingClientRect();
+    const target = doc.getElementById('pi-coconut-hit').getBoundingClientRect();
+    const hit = { x: target.x + target.width / 2, y: target.y + target.height / 2 };
+    // it leaves from under the cloud; a cloud far to the side would give a bolt that lies flat,
+    // so the start comes closer to the palm until the bolt falls steeply enough
+    const top = Math.min(above.bottom - above.height * 0.2, hit.y * 0.3); // a low cloud lets it come from the dark sky above it
+    const reach = Math.max(60, (hit.y - top) * 0.7);
+    const middle = above.x + above.width / 2;
+    const start = { x: hit.x + Math.max(-reach, Math.min(reach, middle - hit.x)), y: top };
+    const { main, branch } = boltPoints(start, hit, random);
+    const make = (name, attributes) => {
+      const element = doc.createElementNS(SVG, name);
+      for (const [key, value] of Object.entries(attributes)) { element.setAttribute(key, value); }
+      doc.getElementById('pirate-island').append(element);
+      return element;
+    };
+    const duration = 1000 * STORM.bolt;
+    const fade = (element, frames, time = duration) => {
+      element.animate(frames, { duration: time, easing: 'ease-out', fill: 'forwards' }).onfinish = () => element.remove();
+    };
+    const flash = make('rect', { width: '100%', height: '100%', fill: '#ffffff', opacity: 0 });
+    fade(flash, [{ opacity: 0 }, { opacity: 0.85, offset: 0.08 }, { opacity: 0.15, offset: 0.25 }, { opacity: 0.55, offset: 0.35 }, { opacity: 0 }]);
+    for (const [points, width] of [[main, 4], [branch, 2.5]]) {
+      const bolt = make('g', { fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+      // a wide, faint line under a thin white one
+      for (const [stroke, size, opacity] of [['#bcd4ff', width * 4, 0.45], ['#ffffff', width, 1]]) {
+        const path = doc.createElementNS(SVG, 'path');
+        for (const [key, value] of Object.entries({ d: line(points), stroke, 'stroke-width': size, opacity })) { path.setAttribute(key, value); }
+        bolt.append(path);
+      }
+      fade(bolt, [{ opacity: 1 }, { opacity: 1, offset: 0.35 }, { opacity: 0.3, offset: 0.5 }, { opacity: 0.9, offset: 0.6 }, { opacity: 0 }], duration * 1.4);
+    }
+  }
+
   for (const id of CLOUDS) {
-    doc.getElementById(id).addEventListener('click', () => {
-      if (raining || reducedMotion.matches) { return; }
-      if (tally.click(performance.now() / 1000)) { start(); }
+    const cloud = doc.getElementById(id);
+    cloud.addEventListener('click', () => {
+      if (reducedMotion.matches) { return; }
+      if (raining) {
+        if (root.classList.contains('pi-raining')) { strike(cloud); }
+      } else if (tally.click(performance.now() / 1000)) {
+        start();
+      }
     });
   }
   // with the animation switched off nothing falls
