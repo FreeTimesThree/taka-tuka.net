@@ -17,9 +17,20 @@ pnpm dev         # dev server
 pnpm test        # tests
 pnpm lint        # style check (braces after if, for, ...); `pnpm lint --fix` repairs it
 pnpm build       # production build in dist/
+pnpm ship        # lint, test, build, then upload to the web server (see Deploying)
 ```
 
 To see another time or date, append it to the address of the dev server: `#date=2026-12-24&time=23:00`.
+
+## Deploying
+
+`pnpm ship` runs `pnpm check` (lint and tests), `pnpm build` and `pnpm upload` one after the other and stops at the first one that fails. (It is not called `deploy`, because `pnpm deploy` is a command of pnpm itself.) Each step can be run on its own.
+
+The upload (`scripts/upload.js`, SFTP with a password, using `ssh2-sftp-client`) sends `dist/` to the server. The settings are in `.env`, which is not in git: copy `.env.example` and fill it in. A missing password is asked for on the terminal. Password login is only safe with the right server, so the script prints the fingerprint of the server on the first run and asks whether it is the right one; put it into `.env` as `SFTP_FINGERPRINT` and from then on the upload stops if the server is another one.
+
+- It uploads what is new or has another size, the HTML pages always and last, so nobody gets a page whose files are not there yet.
+- `pnpm upload -- --dry` only lists what would happen (`+` uploads, `-` deletes) and changes nothing on the server.
+- Files on the server that are not in `dist/` any more are deleted: the file names of the build change with their content, so old ones would pile up. This is always on (`--prune` in the `upload` script in `package.json`) and only touches the remote folder from `.env`, so nothing else may live there; the folder holds only the site. Look at a dry run first when the folder or the build changes.
 
 ## Technology
 

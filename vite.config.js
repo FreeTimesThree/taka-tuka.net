@@ -15,5 +15,5 @@ export default defineConfig({
       input: ['index', 'legal/imprint', 'legal/privacy', 'legal/licenses'].map((page) => join(import.meta.dirname, `src/${page}.html`)),
     },
   },
-  test: { root: '.', include: ['src/**/*.test.js'] },
+  test: { root: '.', include: ['src/**/*.test.js', 'scripts/**/*.test.js'] },
 });
