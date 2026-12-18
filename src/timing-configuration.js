@@ -39,6 +39,12 @@ export const COCONUTS = {
   bee: 6, // the insect flies away to the right (day)
 };
 
+// the clouds (easter egg), in seconds
+export const CLOUDS = {
+  flash: 3, // a clicked cloud turns dark and light again
+  dim: 0.7, // how dark it gets at the most (1 = not at all)
+};
+
 // the firework of the third coconut (night), in seconds
 export const FIREWORKS = {
   shells: 6, // how many rockets are fired one after another

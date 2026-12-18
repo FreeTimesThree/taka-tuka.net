@@ -1,0 +1,20 @@
+  /* the scene does not take clicks (see index.html); these are the easter eggs of the sky: the sun and the moon open the
+     date and time dialog, the clouds darken. Only what is painted takes the click. */
+  #pirate-island :is(#pi-sun, #pi-moon, #pi-cloud1, #pi-cloud2, #pi-cloud3),
+  #pirate-island :is(#pi-sun, #pi-moon, #pi-cloud1, #pi-cloud2, #pi-cloud3) * {
+    pointer-events: visiblePainted;
+  }
+
+  /* a click on a cloud darkens it for a moment: how much is a number the script animates (1 = as drawn).
+     The filter works on top of the night darkening, so it fits day and night. */
+  @property --pi-cloud-dim {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 1;
+  }
+
+  #pi-cloud1,
+  #pi-cloud2,
+  #pi-cloud3 {
+    filter: brightness(var(--pi-cloud-dim));
+  }

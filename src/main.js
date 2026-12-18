@@ -13,6 +13,7 @@ import { setupSettings } from './settings/settings.js';
 import { setupSign } from './sign/sign.js';
 import { drawSky } from './sky/sky.js';
 import { playTransition } from './sky/transition.js';
+import { setupTimeDialog } from './time/time-dialog.js';
 import { setupTreasure } from './treasure/treasure.js';
 
 const gulls = createFlock(document); // before the colors are collected, so the copies get dark at night too
@@ -59,8 +60,17 @@ startGull(document, reducedMotion, () => darkness(shown.hour) < 0.6, sound, gull
 setupPirate(document, sound);
 setupCoconuts(document, reducedMotion, () => darkness(shown.hour) < 0.6, sound);
 setupTreasure(document, reducedMotion, sound);
+// the date and time dialog is an easter egg: a click on the sun or the moon opens it
+const timeDialog = setupTimeDialog(document, sound);
+for (const id of ['pi-sun', 'pi-moon']) {
+  document.getElementById(id).addEventListener('click', () => {
+    settings.close();
+    timeDialog.toggle();
+  });
+}
 setupSign(document, () => {
   sound.play('wood_knock');
+  timeDialog.close();
   settings.toggle();
 });
 setupDialog(document);

@@ -60,7 +60,7 @@ From back to front:
 - Soft twilight from 5 to 7 h and from 17 to 19 h.
 - At night, sea and animals are darkened by 65 % towards `#031030`. The island with palm tree, sign and chest (`#pi-island`) is darkened by only 40 % (`ISLAND_STRENGTH` in `src/sky/darkness.js`): it stays much brighter than the rest. Sky and horizon have their own night colors (`data-night`). Sun and moon stay bright.
 - With `#time=` or `#date=` the sky moves from the real time to the requested one when the page loads: sun, moon, darkness and moon phase. It takes the shorter way round the day and the lunar cycle, at most 3 seconds, a quarter of an hour takes half a second. Without animation it jumps straight there.
-- Time and date are in the URL fragment, so changing them does not reload the page: the sky moves on from what it currently shows. Removing them leads back to the real time. The settings dialog writes them too (see below).
+- Time and date are in the URL fragment, so changing them does not reload the page: the sky moves on from what it currently shows. Removing them leads back to the real time. The date and time dialog writes them too (see below).
 
 ### Moon
 
@@ -93,7 +93,7 @@ The shark is drawn in side view, with an open mouth and its body curved along th
 
 ### Clouds
 
-One to three clouds (`src/sky/clouds.js`, drawings in `clouds.svg`) drift across the sky from right to left, slowly: 40 to 200 seconds for the way, at different heights, sizes and speeds, some mirrored. The lower a cloud is, the closer to the horizon and the farther away: it is smaller (about half the size at the lowest) and slower. They pass in front of sun and moon and behind the seagulls. At the start one is always in the sky, the others with a good chance, each already on its way. When a cloud has gone, a new one comes after 3 to 33 seconds. At night they are dark grey, like everything else. With the animation switched off they stand still where they are.
+One to three clouds (`src/sky/clouds.js`, drawings in `clouds.svg`) drift across the sky from right to left, slowly: 40 to 200 seconds for the way, at different heights, sizes and speeds, some mirrored. The lower a cloud is, the closer to the horizon and the farther away: it is smaller (about half the size at the lowest) and slower. They pass in front of sun and moon and behind the seagulls. At the start one is always in the sky, the others with a good chance, each already on its way. When a cloud has gone, a new one comes after 3 to 33 seconds. At night they are dark grey, like everything else. With the animation switched off they stand still where they are. A click on a cloud darkens it for a second and it gets light again (easter egg; `CLOUDS` in `src/timing-configuration.js`): the darkness is a CSS number, `--pi-cloud-dim`, that the script animates and `brightness()` applies on top of the night colors (`src/sky/sky.css`). In the scene only what is listed there takes clicks, so the sun, the moon and the clouds are made clickable there.
 
 ## Things to click
 
@@ -122,20 +122,27 @@ The entries are in `src/treasure/projects.js`, the drawings in `src/treasure/thi
 
 ### Sign "Taka-Tuka" and the settings
 
-A wooden sign nailed to the palm trunk opens the settings (`src/settings/`), a click on the sign closes them again. The settings are a slightly transparent panel at the bottom right, above the legal links, without a backdrop: the scene stays visible and usable, so changes of date and time can be watched. Escape or the × closes it. The sign is a real button, so it works with keyboard and screen reader.
+A wooden sign nailed to the palm trunk opens the settings (`src/settings/`), a click on the sign closes them again. The settings are a slightly transparent panel at the bottom right, above the legal links, without a backdrop: the scene stays visible and usable, Escape or the × closes it. The sign is a real button, so it works with keyboard and screen reader.
 
 | Setting | Effect |
 |---|---|
 | About this website | Opens a dialog about the island and the idea behind the site. Text: `about` in `src/settings/settings.js`; a blank line starts a paragraph, a single line break is kept. |
 | Animation (button at the top right) | Switches waves, animals, the rolling skull, the footer links and the movement of the sky and the things from the chest off or on. It starts off if the system asks for reduced motion. |
 | Sound (button at the top right) | Switches the sounds on, off by default (see Sound below). |
+
+Animation and sound are two see-through round buttons at the top right of the page (`src/settings/toggles.html`, icons drawn by hand, so no icon license is needed). Animation shows a pause icon while things move and a play icon while they stand still; sound shows a speaker, struck through when off. They are faint when off and stronger when on.
+
+The version of the site is kept in one place, `version` in `package.json`, and shown at the bottom of the panel. Raise it there for a release. Which part follows from the commit messages since the last release: a breaking change (`!` or `BREAKING CHANGE`) raises the major number, a `feat` the minor, a `fix` the patch; below 1.0.0 a breaking change also only raises the minor. Then tag the commit, for example `git tag v1.11.0`.
+
+### Date and time (easter egg)
+
+A click on the sun or the moon opens a small panel for date and time (`src/time/`), at the same place as the settings; the sign and the sun or moon close the other one. It is meant to be found, so there is no button. The steppers move the sky live, so the change can be watched:
+
+| Control | Effect |
+|---|---|
 | Date `←` `→` | One day back or forward. |
 | Time `←` `→` and `←` `→` | One hour, and to the previous or next quarter of an hour (:00, :15, :30, :45; after :45 the hour moves on). Hours wrap around midnight without changing the day. |
 | Reset to now | Only shown while date or time are fixed. |
-
-Animation and sound are not in the panel but two see-through round buttons at the top right of the page (`src/settings/toggles.html`, icons drawn by hand, so no icon license is needed). Animation shows a pause icon while things move and a play icon while they stand still; sound shows a speaker, struck through when off. They are faint when off and stronger when on.
-
-The version of the site is kept in one place, `version` in `package.json`, and shown at the bottom of the panel. Raise it there for a release. Which part follows from the commit messages since the last release: a breaking change (`!` or `BREAKING CHANGE`) raises the major number, a `feat` the minor, a `fix` the patch; below 1.0.0 a breaking change also only raises the minor. Then tag the commit, for example `git tag v1.11.0`.
 
 Date and time are written into the URL fragment, exactly like `#date=...&time=...` in the section above, so a fixed moment can be shared as a link. Nothing is stored: after a reload everything is back to its start values.
 

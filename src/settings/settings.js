@@ -1,10 +1,7 @@
-// The settings dialog behind the "Taka-Tuka" sign: description, date and time. The animation and sound
-// switches are two buttons at the top right of the page.
-// Date and time are written into the URL fragment (#date=...&time=...), which main.js already follows.
+// The dialog behind the "Taka-Tuka" sign: description and version. The animation and sound switches are
+// two buttons at the top right of the page.
 import { version } from '../../package.json'; // the one place where the version is kept
-import { currentDate, currentHour } from '../sky/clock.js';
 import { showDialog } from '../shared/dialog.js';
-import { formatDate, fragment, hourOf, minuteOf, stepDay, stepHour, stepMinute } from './time.js';
 
 const about = {
   name: 'The taka-tuka Island',
@@ -25,8 +22,6 @@ const about = {
     ['FreeTimesThree', 'https://github.com/FreeTimesThree']
   ],
 };
-
-const pad = (n) => String(n).padStart(2, '0');
 
 // `motionQuery` is the system setting "reduce motion"; it only decides the starting value of the animation switch
 export function setupSettings(doc, motionQuery, sound) {
@@ -55,38 +50,7 @@ export function setupSettings(doc, motionQuery, sound) {
   animation.addEventListener('click', () => { state.animation = !state.animation; applyAnimation(); show(); });
   soundSwitch.addEventListener('click', () => { state.sound = !state.sound; sound.setEnabled(state.sound); show(); });
 
-  const now = () => ({ date: currentDate(location.hash), minutes: Math.round(currentHour(location.hash) * 60) % 1440 });
-  const fixed = () => /(^|[#&])(date|time)=/.test(location.hash);
-
-  function refresh() {
-    const { date, minutes } = now();
-    get('date-value').textContent = formatDate(date);
-    get('hour-value').textContent = pad(hourOf(minutes));
-    get('minute-value').textContent = pad(minuteOf(minutes));
-    get('setting-now').hidden = !fixed();
-  }
-
-  // every step fixes date and time in the URL, main.js moves the sky there
-  const go = (date, minutes) => { location.hash = fragment(date, minutes); refresh(); };
-  const step = (id, change) => get(id).addEventListener('click', () => {
-    sound.click();
-    const { date, minutes } = now();
-    change(date, minutes);
-  });
-  step('date-prev', (date, minutes) => go(stepDay(date, -1), minutes));
-  step('date-next', (date, minutes) => go(stepDay(date, 1), minutes));
-  step('hour-prev', (date, minutes) => go(date, stepHour(minutes, -1)));
-  step('hour-next', (date, minutes) => go(date, stepHour(minutes, 1)));
-  step('minute-prev', (date, minutes) => go(date, stepMinute(minutes, -1)));
-  step('minute-next', (date, minutes) => go(date, stepMinute(minutes, 1)));
-
-  get('setting-now').addEventListener('click', () => {
-    history.replaceState(null, '', location.pathname + location.search);
-    dispatchEvent(new HashChangeEvent('hashchange'));
-    refresh();
-  });
   get('setting-about').addEventListener('click', () => showDialog(doc, about));
-  addEventListener('hashchange', refresh);
   // not modal, so Escape does not close it by itself
   dialog.addEventListener('keydown', (e) => { if (e.key === 'Escape') { dialog.close(); } });
 
@@ -95,8 +59,8 @@ export function setupSettings(doc, motionQuery, sound) {
     // the sign opens the panel and closes it again
     toggle() {
       if (dialog.open) { return dialog.close(); }
-      refresh();
       dialog.show();
     },
+    close: () => dialog.close(),
   };
 }

@@ -1,4 +1,6 @@
 // One to three clouds drift across the sky from right to left, slowly. They keep coming.
+// A click on a cloud darkens it for a moment (easter egg).
+import { CLOUDS } from '../timing-configuration.js';
 
 const SLOTS = ['pi-cloud1', 'pi-cloud2', 'pi-cloud3']; // drawings that can be in the sky at the same time
 
@@ -42,6 +44,17 @@ export function startClouds(doc, reducedMotion, rand = Math.random) {
       cloud.setAttribute('display', 'none');
       setTimeout(() => fly(cloud, false), 3000 + rand() * 30000);
     };
+  }
+
+  // a click darkens the cloud and it gets light again (the CSS number --pi-cloud-dim, see clouds.css)
+  for (const id of SLOTS) {
+    const cloud = doc.getElementById(id);
+    cloud.addEventListener('click', () => {
+      cloud.animate(
+        [{ '--pi-cloud-dim': 1 }, { '--pi-cloud-dim': CLOUDS.dim, offset: 0.3 }, { '--pi-cloud-dim': 1 }],
+        { duration: 1000 * CLOUDS.flash, easing: 'ease-in-out' },
+      );
+    });
   }
 
   // one is always in the sky at the start, the others with a good chance

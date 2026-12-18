@@ -1,4 +1,4 @@
-<dialog id="settings-dialog" class="dialog" aria-labelledby="settings-title">
+<dialog id="settings-dialog" class="dialog panel" aria-labelledby="settings-title">
   <form method="dialog">
     <button class="dialog-close">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/></svg>
@@ -9,45 +9,6 @@
 
   <div class="setting">
     <button type="button" id="setting-about" class="pill">About this website</button>
-  </div>
-
-  <div class="setting" role="group" aria-labelledby="setting-date-label">
-    <span id="setting-date-label">Date</span>
-    <span class="steppers">
-      <span class="stepper">
-        <button type="button" id="date-prev" aria-label="Previous day">←</button>
-        <output id="date-value"></output>
-        <button type="button" id="date-next" aria-label="Next day">→</button>
-      </span>
-    </span>
-  </div>
-
-  <div class="setting" role="group" aria-labelledby="setting-time-label">
-    <span class="label">
-      <span id="setting-time-label">Time</span>
-      <!-- only there while date or time are fixed; keeps its place when it is hidden, so nothing jumps -->
-      <button type="button" id="setting-now" class="reset" title="Reset to now" hidden>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <title>Reset to now</title>
-          <path d="M4.7 13.4 A7.5 7.5 0 1 0 5.2 9.2"/>
-          <path d="M4.9 5.4 V9.2 H8.7"/>
-          <path d="M12 7.8 V12 L15.2 14.2"/>
-        </svg>
-        <span class="sr-only">Reset to now</span>
-      </button>
-    </span>
-    <span class="steppers">
-      <span class="stepper time">
-        <button type="button" id="hour-prev" aria-label="Previous hour">←</button>
-        <span><output id="hour-value" aria-label="Hour"></output><span aria-hidden="true">h</span></span>
-        <button type="button" id="hour-next" aria-label="Next hour">→</button>
-      </span>
-      <span class="stepper time">
-        <button type="button" id="minute-prev" aria-label="Previous quarter of an hour">←</button>
-        <span><output id="minute-value" aria-label="Minute"></output><span aria-hidden="true">min</span></span>
-        <button type="button" id="minute-next" aria-label="Next quarter of an hour">→</button>
-      </span>
-    </span>
   </div>
 
   <p class="version">This island has version <span id="app-version"></span></p>
