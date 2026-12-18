@@ -22,7 +22,6 @@ What is not done or not decided yet. What the website does today is described in
 
 ## Storm
 
-- The rain and the thunder have no sound yet. Two CC0 sounds are needed.
 - Should the lightning do something to the island, for example shake the palm or let a coconut fall?
 - Is the sea to get a little darker in the storm too? Only the sky and the clouds are.
 

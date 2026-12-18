@@ -52,7 +52,7 @@ export function boltPoints(from, to, random = Math.random, steps = 9) {
 
 const line = (points) => `M${points.map(({ x, y }) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(' L')}`;
 
-export function setupWeather(doc, reducedMotion, random = Math.random) {
+export function setupWeather(doc, reducedMotion, sound, random = Math.random) {
   const root = doc.documentElement;
   const storm = doc.getElementById('pi-storm');
   const tally = createTally({ random });
@@ -67,6 +67,7 @@ export function setupWeather(doc, reducedMotion, random = Math.random) {
     if (!raining) { return; }
     clearTimeout(timer);
     root.classList.remove('pi-raining');
+    sound?.setRain(false);
     // when the fade is over, the rain is taken out of the page, and clicks count again
     timer = setTimeout(() => {
       storm.setAttribute('display', 'none');
@@ -80,6 +81,7 @@ export function setupWeather(doc, reducedMotion, random = Math.random) {
     storm.removeAttribute('display');
     storm.getBoundingClientRect(); // so the fade starts from nothing
     root.classList.add('pi-raining');
+    sound?.setRain(true);
     timer = setTimeout(stop, 1000 * between(STORM.rain, random));
   }
 
@@ -89,15 +91,16 @@ export function setupWeather(doc, reducedMotion, random = Math.random) {
     const now = performance.now() / 1000;
     if (now - lastBolt < STORM.gap) { return; }
     lastBolt = now;
+    sound?.play('thunder', { delay: 0.3 }); // the sound comes a moment after the flash
     const above = cloud.getBoundingClientRect();
     const target = doc.getElementById('pi-coconut-hit').getBoundingClientRect();
     const hit = { x: target.x + target.width / 2, y: target.y + target.height / 2 };
-    // it leaves from under the cloud; a cloud far to the side would give a bolt that lies flat,
-    // so the start comes closer to the palm until the bolt falls steeply enough
-    const top = Math.min(above.bottom - above.height * 0.2, hit.y * 0.3); // a low cloud lets it come from the dark sky above it
-    const reach = Math.max(60, (hit.y - top) * 0.7);
+    // it leaves from under the clicked cloud if that gives a steep bolt; for a cloud far to the side or low at the horizon
+    // it would lie flat, so it comes from the top edge of the window instead (never from the middle of the sky)
+    const bottom = above.bottom - above.height * 0.2;
     const middle = above.x + above.width / 2;
-    const start = { x: hit.x + Math.max(-reach, Math.min(reach, middle - hit.x)), y: top };
+    const steep = hit.y - bottom > 120 && Math.abs(middle - hit.x) < (hit.y - bottom) * 0.9;
+    const start = steep ? { x: middle, y: bottom } : { x: hit.x + Math.max(-hit.y * 0.5, Math.min(hit.y * 0.5, middle - hit.x)), y: -10 };
     const { main, branch } = boltPoints(start, hit, random);
     const make = (name, attributes) => {
       const element = doc.createElementNS(SVG, name);

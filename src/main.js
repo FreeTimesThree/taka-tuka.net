@@ -56,7 +56,7 @@ setInterval(() => render(moment(location.hash)), 60_000);
 // rising and setting depend on the shape of the window
 addEventListener('resize', () => render(shown));
 startClouds(document, reducedMotion);
-setupWeather(document, reducedMotion);
+setupWeather(document, reducedMotion, sound);
 startAnimals(document, reducedMotion, sound);
 startGull(document, reducedMotion, () => darkness(shown.hour) < 0.6, sound, gulls);
 setupPirate(document, sound);

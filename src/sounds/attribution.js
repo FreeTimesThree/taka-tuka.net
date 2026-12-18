@@ -24,5 +24,7 @@ export const attribution = [
   { file: 'bee.mp3', title: 'Bumblebee bouncing against a window.wav', author: 'iainmccurdy', url: freesound(571477), license: 'CC-BY-4.0', changes: 'Cut to six seconds, faded in and out, converted to mono and MP3.' },
   { file: 'firework.mp3', title: 'fireworks.wav', author: 'soundmary', url: freesound(117617), license: 'CC0-1.0' },
   { file: 'grow.mp3', title: 'Whistle upwards', author: 'lbrito', url: freesound(809415), license: 'CC0-1.0' },
+  { file: 'rain.mp3', title: 'Ambient_Summer Rain_Storm_Urban_Dogs_People_Water Drops.wav', author: 'janstumpa', url: freesound(195710), license: 'CC0-1.0' },
+  { file: 'thunder.mp3', title: 'EQCloseLightningBolts20August2007', author: 'csengeri', url: freesound(39945), license: 'CC-BY-4.0', changes: 'Cut to four and a half seconds, faded in and out, converted to MP3.' },
   { file: 'wood_knock.mp3', title: 'Knock_wood', author: 'Weak_Hero', url: freesound(584941), license: 'CC0-1.0' },
 ];

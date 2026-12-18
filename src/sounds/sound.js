@@ -1,5 +1,5 @@
 // Sounds, played with the Web Audio API. Nothing is loaded before the sound is switched on.
-// Day: waves, and a call whenever the seagull flies by. Night: quieter waves and crickets.
+// Day: waves, and a call whenever the seagull flies by. Night: quieter waves and crickets. In a storm: rain.
 
 const files = import.meta.glob('./*.mp3', { query: '?url', import: 'default', eager: true });
 
@@ -10,6 +10,7 @@ export const LEVEL = {
   leaf_rustle: 1, wood_creak: 1.3, wood_close: 1.3, wood_knock: 0.9,
   treasure_out: 0.45, treasure_in: 0.6,
   bee: 1, firework: 0.35, grow: 1,
+  rain: 0.8, thunder: 0.5,
 };
 
 const CLICK = 0.5; // loudness of the tick for the buttons
@@ -23,7 +24,7 @@ export const ambient = (darkness) => ({
   cricket: darkness,
 });
 
-const EFFECTS = ['splash', 'shark_splash', 'fin', 'leaf_rustle', 'wood_creak', 'wood_close', 'wood_knock', 'treasure_out', 'treasure_in', 'bee', 'firework', 'grow'];
+const EFFECTS = ['splash', 'shark_splash', 'fin', 'leaf_rustle', 'wood_creak', 'wood_close', 'wood_knock', 'treasure_out', 'treasure_in', 'bee', 'firework', 'grow', 'thunder'];
 
 export function createSound(doc) {
   const AudioContext = globalThis.AudioContext ?? globalThis.webkitAudioContext;
@@ -31,7 +32,7 @@ export function createSound(doc) {
   const ready = new Map(); // name -> decoded sound
   const loops = new Map(); // name -> its gain, once it plays
   const started = new Set(); // names being loaded or playing
-  let context, master, enabled = false, darkness = 0;
+  let context, master, enabled = false, darkness = 0, raining = false;
 
   function load(name) {
     if (!buffers.has(name)) {
@@ -47,7 +48,7 @@ export function createSound(doc) {
   const fade = (gain, value) => gain.gain.setTargetAtTime(value, context.currentTime, FADE);
 
   function levels() {
-    const now = ambient(darkness);
+    const now = { ...ambient(darkness), rain: raining ? 1 : 0 };
     for (const [name, gain] of loops) { fade(gain, now[name] * LEVEL[name]); }
   }
 
@@ -67,9 +68,9 @@ export function createSound(doc) {
     levels();
   }
 
-  // the waves always, the crickets as soon as it gets dark, the seagull's call while it is day
+  // the waves always, the crickets as soon as it gets dark, the seagull's call while it is day, the rain while it rains
   async function startAmbient() {
-    await Promise.all([loop('sea'), darkness > 0.02 ? loop('cricket') : null, darkness < 0.98 ? load('seagull') : null]);
+    await Promise.all([loop('sea'), darkness > 0.02 ? loop('cricket') : null, darkness < 0.98 ? load('seagull') : null, raining ? loop('rain') : null]);
   }
 
   function play(name, { gain = 1, delay = 0 } = {}) {
@@ -135,6 +136,14 @@ export function createSound(doc) {
     }
   }
 
+  // the rain sounds while it rains; the file is only loaded when it rains for the first time
+  function setRain(on) {
+    raining = on;
+    if (!context) { return; }
+    levels();
+    if (enabled && on) { loop('rain'); }
+  }
+
   doc.addEventListener('visibilitychange', () => {
     if (!context || !enabled) {
       return;
@@ -147,5 +156,5 @@ export function createSound(doc) {
     }
   });
 
-  return { setEnabled, setDarkness, play, click };
+  return { setEnabled, setDarkness, setRain, play, click };
 }

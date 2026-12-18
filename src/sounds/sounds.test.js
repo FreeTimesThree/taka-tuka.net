@@ -16,6 +16,6 @@ describe('sound files', () => {
     expect(entry.author).toBeTruthy();
   });
   it('states changes where CC BY asks for it', () => {
-    for (const entry of attribution.filter((a) => a.license === 'CC-BY-4.0')) { expect(entry.changes).toBeTruthy(); }
+    for (const entry of attribution.filter((a) => a.license.startsWith('CC-BY'))) { expect(entry.changes).toBeTruthy(); }
   });
 });
