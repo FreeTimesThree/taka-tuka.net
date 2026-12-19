@@ -1,44 +1,3 @@
-  /* a small panel at the bottom right, above the legal links: no backdrop, the scene stays visible and usable */
-  .panel {
-    position: fixed;
-    inset: auto 1rem 3.5rem auto;
-    margin: 0;
-    z-index: 3;
-    width: min(28rem, calc(100vw - 2rem));
-    background: #fff6d5b8;
-  }
-
-  .panel .setting {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 0.75rem;
-    margin: 0 0 0.9rem;
-  }
-
-  .panel .setting>span:first-child {
-    min-width: 3.5rem;
-  }
-
-  .panel .pill {
-    padding: 4px 14px;
-    border: 0;
-    border-radius: 99px;
-    background: #8b5a2b;
-    color: #ffffff;
-    font: inherit;
-    cursor: pointer;
-  }
-
-  .panel .pill:hover {
-    background: #a46b35;
-  }
-
-  .panel :focus-visible {
-    outline: 3px solid #f4c430;
-    outline-offset: 2px;
-  }
-
   /* animation and sound: two see-through buttons at the top right; faint when off, stronger when on */
   #toggles {
     position: fixed;
@@ -101,11 +60,4 @@
   #setting-sound[aria-pressed="true"] .off,
   #setting-sound[aria-pressed="false"] .waves {
     display: none;
-  }
-
-  .panel .version {
-    margin: 0;
-    font-size: 0.8rem;
-    text-align: right;
-    color: #6b5a45;
   }

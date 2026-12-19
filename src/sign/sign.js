@@ -1,10 +1,5 @@
-// The "Taka-Tuka" sign on the palm tree opens the settings.
-import { cover } from '../shared/overlay.js';
-
-export function setupSign(doc, openSettings) {
-  const button = doc.getElementById('sign-button');
-  const place = () => cover(button, doc.getElementById('pi-sign'), 44);
-  button.addEventListener('click', openSettings);
-  addEventListener('resize', place);
-  place();
+// The "Taka-Tuka" sign on the palm tree is an easter egg: a click on it opens the text about the island.
+// There is no button, only a click area over the sign (the same text is on the page for screen readers, see about/).
+export function setupSign(doc, open) {
+  doc.getElementById('pi-sign-hit').addEventListener('click', open);
 }

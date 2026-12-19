@@ -17,3 +17,9 @@
   .dialog-close:focus-visible { outline: 3px solid #f4c430; outline-offset: 2px; }
   .dialog-close svg { width: 1.25rem; height: 1.25rem; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .dialog .version { margin: 0.75rem 0 0; font-size: 0.8rem; text-align: right; color: #6b5a45; }
+  /* the first thing to tab to: jumps over the buttons at the top to the projects; only seen with the focus on it */
+  .skip { position: fixed; top: 0.5rem; left: 0.5rem; z-index: 4; padding: 6px 14px; border-radius: 99px; background: #8b5a2b; color: #ffffff; font: 700 14px system-ui, sans-serif; }
+  .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; padding: 0; }
+  .sr-links { margin: 0; padding: 0; list-style: none; }
+  .sr-links .skip { top: auto; bottom: 0.5rem; }

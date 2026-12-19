@@ -4,8 +4,8 @@ What is not done or not decided yet. What the website does today is described in
 
 ## Content
 
-- `<main>` is empty; the projects are reached through the treasure chest.
-- The organisation freetimesthree (https://codeberg.org/freetimesthree) and why it was founded no longer have a place on the page.
+- `<main>` has only the about text (for screen readers) and the treasure chest; the projects are reached through the chest.
+- The repository of fest-plan is still on Codeberg (`src/treasure/projects.js`); the organisation is on GitHub (https://github.com/FreeTimesThree).
 
 ## Sound
 
@@ -28,7 +28,7 @@ What is not done or not decided yet. What the website does today is described in
 ## Usability
 
 - The things from the chest are small (about 30 px), which makes them hard to tap on a phone.
-- The palm tree and the skull cannot be operated with the keyboard.
+- The easter eggs (palm and skull, sign, sun and moon, coconuts, clouds) cannot be operated with the keyboard, on purpose. Sighted keyboard users cannot open the about dialog or the date and time panel.
 
 ## Questions
 

@@ -10,6 +10,7 @@ import { setupPirate } from './pirate/pirate.js';
 import { setupGlow } from './shared/glow.js';
 import { setupDialog } from './shared/dialog.js';
 import { setupSettings } from './settings/settings.js';
+import { setupAbout } from './about/about.js';
 import { setupSign } from './sign/sign.js';
 import { drawSky } from './sky/sky.js';
 import { playTransition } from './sky/transition.js';
@@ -65,15 +66,14 @@ setupTreasure(document, reducedMotion, sound);
 // the date and time dialog is an easter egg: a click on the sun or the moon opens it
 const timeDialog = setupTimeDialog(document, sound);
 for (const id of ['pi-sun', 'pi-moon']) {
-  document.getElementById(id).addEventListener('click', () => {
-    settings.close();
-    timeDialog.toggle();
-  });
+  document.getElementById(id).addEventListener('click', timeDialog.toggle);
 }
+// the sign is another one: it shows the text about the island
+const about = setupAbout(document);
 setupSign(document, () => {
   sound.play('wood_knock');
   timeDialog.close();
-  settings.toggle();
+  about.show();
 });
 setupDialog(document);
 setupGlow(document);

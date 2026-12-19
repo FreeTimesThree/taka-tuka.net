@@ -1,4 +1,31 @@
-  /* the steppers and the reset button of the date and time dialog (the panel itself is styled in settings.css) */
+  /* a small panel at the bottom right, above the legal links: no backdrop, the scene stays visible and usable */
+  .panel {
+    position: fixed;
+    inset: auto 1rem 3.5rem auto;
+    margin: 0;
+    z-index: 3;
+    width: min(28rem, calc(100vw - 2rem));
+    background: #fff6d5b8;
+  }
+
+  .panel .setting {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin: 0 0 0.9rem;
+  }
+
+  .panel .setting>span:first-child {
+    min-width: 3.5rem;
+  }
+
+  .panel :focus-visible {
+    outline: 3px solid #f4c430;
+    outline-offset: 2px;
+  }
+
+  /* the steppers and the reset button of the date and time dialog */
   /* label on the left, the steppers on the right; if the hour and minute steppers do not fit next to each other they go below each other */
   #time-dialog .setting {
     justify-content: space-between;

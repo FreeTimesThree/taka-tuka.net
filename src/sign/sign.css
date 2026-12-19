@@ -1,2 +1,5 @@
   /* Short Stack by Sorkin Type, SIL Open Font License (sign/OFL.txt); served by us, nothing is loaded from Google */
   @font-face { font-family: 'Short Stack'; src: url('./sign/ShortStack-Regular.ttf') format('truetype'); font-display: swap; }
+
+  /* the click area over the sign */
+  #pirate-island #pi-sign-hit { pointer-events: all; cursor: pointer; }

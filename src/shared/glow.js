@@ -7,6 +7,6 @@ export function setupGlow(doc) {
   const pulses = GLOW.starts.map((start) => `pi-pulse ${GLOW.pulse}s ease-in-out ${start}s ${GLOW.pulses}`);
   doc.documentElement.style.setProperty('--pi-glow-animation', pulses.join(', '));
   doc.addEventListener('click', (event) => {
-    if (event.target.closest?.('.overlay, #pi-palm, #pi-pirate, #pi-coconut-hit')) { doc.documentElement.classList.add('pi-found'); }
+    if (event.target.closest?.('.overlay, #pi-palm, #pi-pirate, #pi-coconut-hit, #pi-sign-hit')) { doc.documentElement.classList.add('pi-found'); }
   }, { capture: true });
 }
