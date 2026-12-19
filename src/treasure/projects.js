@@ -11,7 +11,7 @@ export const projects = [
     text: 'Software to plan and manage helpers on events like festivals or conferences. Still work in progress',
     links: [
       ['Website', 'https://fest-plan.eu'], 
-      ['Repository', 'https://codeberg.org/freetimesthree/festival-planner']
+      ['Repository', 'https://github.com/FreeTimesThree/festival-planner']
     ] 
   },
   { 

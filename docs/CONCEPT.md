@@ -5,7 +5,7 @@ What is not done or not decided yet. What the website does today is described in
 ## Content
 
 - `<main>` has only the about text (for screen readers) and the treasure chest; the projects are reached through the chest.
-- The repository of fest-plan is still on Codeberg (`src/treasure/projects.js`); the organisation is on GitHub (https://github.com/FreeTimesThree).
+- The organisation and its repositories are on GitHub (https://github.com/FreeTimesThree).
 
 ## Sound
 
